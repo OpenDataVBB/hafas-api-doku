@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VBB Fahrinfo-API 2.52</title>
-<meta name="description" content="Entwicklerdokumentation der VBB Fahrinfo-API (HAFAS ReST 2.52): Services, Parameter, Beispiele, Fehlerbehandlung und Changelog gegenüber 2.49.">
+<title>VBB Fahrinfo-API 2.52 · Demo 2.53</title>
+<meta name="description" content="Entwicklerdokumentation der VBB Fahrinfo-API (HAFAS ReST): Produktivsystem 2.52, Demosystem 2.53, Services, Parameter, Beispiele, Fehlerbehandlung und Changelogs.">
 <!-- Schriften lokal eingebunden (IBM Plex, SIL Open Font License 1.1, siehe fonts/OFL.txt) -->
 <style>
 @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); }
@@ -115,6 +115,7 @@ li { margin-bottom: 4px; }
 .b-chg { color: var(--chg); background: var(--chg-bg); }
 .b-del { color: var(--del); background: var(--del-bg); }
 .b-req { color: var(--req); background: var(--del-bg); }
+.b-demo { color: var(--accent); background: var(--accent-soft); }
 
 .tbl { overflow-x: auto; margin: 10px 0 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 table { border-collapse: collapse; width: 100%; font-size: 0.875rem; }
@@ -158,6 +159,46 @@ ul.cl li > .badge { justify-self: start; }
 
 footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; max-width: 80ch; }
 
+/* Statusanzeige: Verfügbarkeitskarten und Terminliste */
+.b-mut { color: var(--muted); background: var(--code-bg); }
+.btn { font: 500 0.82rem var(--font-body); color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 5px 12px; cursor: pointer; }
+.btn:hover { background: var(--accent-soft); }
+.btn[disabled] { opacity: 0.55; cursor: progress; }
+h3.sub { margin-top: 44px; }
+
+.sv-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 16px 0 14px; max-width: 980px; }
+.sv-sum { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; min-width: 0; }
+.sv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(258px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.sv { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 14px 16px; min-width: 0; }
+.sv-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.sv-head h3 { font-size: 1rem; margin: 0; }
+.sv .url { display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); overflow-wrap: anywhere; margin-top: 2px; }
+.sv .state { display: flex; align-items: center; gap: 9px; margin: 12px 0 0; font-weight: 600; font-size: 0.95rem; }
+.sv .fact { margin: 6px 0 0; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); overflow-wrap: anywhere; }
+.dot { width: 11px; height: 11px; border-radius: 50%; flex: none; background: var(--muted); }
+.s-ok .dot { background: var(--new); }      .s-ok .state { color: var(--new); }
+.s-warn .dot { background: var(--chg); }    .s-warn .state { color: var(--chg); }
+.s-down .dot { background: var(--del); }    .s-down .state { color: var(--del); }
+.s-wait .dot { background: var(--muted); }  .s-wait .state { color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .s-wait .dot { animation: pulse 1.1s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+}
+
+ol.tl { list-style: none; padding: 0; margin: 18px 0 8px; max-width: 980px; }
+ol.tl > li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 6px 20px; padding: 18px 0; border-top: 1px solid var(--line); margin: 0; }
+ol.tl > li:last-child { border-bottom: 1px solid var(--line); }
+.ev-when { font-family: var(--font-mono); font-size: 0.85rem; }
+.ev-when b { display: block; font-weight: 500; }
+.ev-when span { color: var(--muted); font-size: 0.78rem; }
+.ev-body h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.ev-body > p { max-width: 70ch; }
+.ev-body > p:last-child { margin-bottom: 0; }
+li.ev-past { opacity: 0.62; }
+dl.kv { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 4px 14px; margin: 10px 0 0; font-size: 0.875rem; }
+dl.kv dt { font-family: var(--font-display); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); padding-top: 3px; }
+dl.kv dd { margin: 0; min-width: 0; }
+
 @media (max-width: 960px) {
   .shell { grid-template-columns: minmax(0, 1fr); }
   nav.toc { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line);
@@ -165,6 +206,9 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
   nav.toc .lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 20px; }
   main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; }
   ul.cl li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  ol.tl > li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  dl.kv { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  dl.kv dd { margin-bottom: 8px; }
 }
 </style>
 </head>
@@ -172,13 +216,14 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
 <div class="shell">
 
 <nav class="toc" aria-label="Inhalt">
-  <div class="brand">VBB Fahrinfo-API<small>HAFAS ReST · Version 2.52</small></div>
+  <div class="brand">VBB Fahrinfo-API<small>HAFAS ReST · Produktiv 2.52 · Demo 2.53</small></div>
   <div class="lists">
     <div>
       <h4>Grundlagen</h4>
       <ul>
         <li><a href="#ueberblick">Überblick</a></li>
         <li><a href="#schnellstart">Schnellstart</a></li>
+        <li><a href="#systeme">Systeme und Versionen</a></li>
         <li><a href="#auth">Authentifizierung und Zugang</a></li>
         <li><a href="#konventionen">Allgemeine Konventionen</a></li>
         <li><a href="#ids">Haltestellen, Haltepunkte, IDs</a></li>
@@ -210,8 +255,17 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
       <ul>
         <li><a href="#fehler">Fehlerbehandlung</a></li>
         <li><a href="#praxis">Gute Praxis</a></li>
+        <li><a href="#changelog-253">Changelog 2.52 → 2.53</a></li>
         <li><a href="#changelog">Changelog 2.49 → 2.52</a></li>
+        <li><a href="#bekannte-fehler">Bekannte Fehler</a></li>
         <li><a href="#migration">Migrations-Checkliste</a></li>
+      </ul>
+      <h4>Status</h4>
+      <ul>
+        <li><a href="#status">Verfügbarkeit jetzt</a></li>
+        <li><a href="#termine">Anstehende Termine</a></li>
+        <li><a href="#melden">Störung melden</a></li>
+        <li><a href="#pruefung">Wie wird geprüft?</a></li>
       </ul>
     </div>
   </div>
@@ -221,13 +275,14 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
 <div class="col">
 
 <header class="hero" id="ueberblick">
-  <div class="eyebrow">Entwickler*innen-Dokumentation · Stand 03.11.2026</div>
+  <div class="eyebrow">Entwickler*innen-Dokumentation · Stand 19.11.2026</div>
   <h1>VBB Fahrinfo-API (HAFAS ReST 2.52)</h1>
-  <p class="lead">Die Fahrinfo-API liefert Soll- und Echtzeitdaten des öffentlichen Verkehrs in Berlin und Brandenburg: Haltestellensuche, Abfahrts- und Ankunftstafeln, Verbindungsauskunft, Fahrtverläufe, Fahrzeugpositionen, Störungsmeldungen und Tarifinformationen. Die Schnittstelle basiert auf der HAFAS ReST-API von HaCon und ersetzt zum 30.11.2026 den bisherigen Endpunkt <code>fahrinfo.vbb.de/restproxy</code> (Version 2.49).</p>
+  <p class="lead">Die Fahrinfo-API liefert Soll- und Echtzeitdaten des öffentlichen Verkehrs in Berlin und Brandenburg: Haltestellensuche, Abfahrts- und Ankunftstafeln, Verbindungsauskunft, Fahrtverläufe, Fahrzeugpositionen, Störungsmeldungen und Tarifinformationen. Die Schnittstelle basiert auf der HAFAS ReST-API von Hacon und ersetzt zum 30.11.2026 den bisherigen Endpunkt <code>fahrinfo.vbb.de/restproxy</code> (Version 2.49).</p>
   <dl class="facts">
     <div><dt>Basis-URL Produktiv</dt><dd>https://vbb.hafas.cloud/api/fahrinfo/latest</dd></div>
     <div><dt>Basis-URL Demo</dt><dd>https://vbb.demo.hafas.cloud/api/fahrinfo/latest</dd></div>
-    <div><dt>API-Version</dt><dd>dialectVersion 2.52 (Server 2.52.1)</dd></div>
+    <div><dt>Version Produktiv</dt><dd>2.52 unter /latest · 2.49 unter /previous</dd></div>
+    <div><dt>Version Demo</dt><dd>2.53 unter /latest · 2.49 unter /previous</dd></div>
     <div><dt>Formate</dt><dd>JSON, XML (Standard)</dd></div>
     <div><dt>Authentifizierung</dt><dd>accessId (Query-Parameter)</dd></div>
     <div><dt>Fahrplanperiode</dt><dd>25.10.2026 – 11.12.2027</dd></div>
@@ -239,8 +294,9 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
 
 <div class="prose">
 
+
 <h2 id="schnellstart">Schnellstart</h2>
-<p>Die meisten Anwendungen kommen mit drei Aufrufen aus: Ort finden, Abfahrten anzeigen, Verbindung suchen. Ersetzen Sie in allen Beispielen <code>$ACCESS_ID</code> durch Ihre persönliche Zugangskennung. Die Beispiele verwenden die Basis-URL des Produktivsystems; mit einer Kennung für das <a href="#zugang">Demosystem</a> ersetzen Sie <code>vbb.hafas.cloud</code> durch <code>vbb.demo.hafas.cloud</code>.</p>
+<p>Die meisten Anwendungen kommen mit drei Services aus: Orte finden, Abfahrten anzeigen und Verbindungen suchen. Ersetzen Sie in allen Beispielen <code>$ACCESS_ID</code> durch Ihre persönliche Zugangskennung. Die Beispiele verwenden die Basis-URL des Produktivsystems; für das <a href="#systeme">Demosystem</a> ersetzen Sie <code>vbb.hafas.cloud</code> durch <code>vbb.demo.hafas.cloud</code>.</p>
 
 <div class="steps">
   <div>
@@ -260,6 +316,51 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
   </div>
 </div>
 
+<h2 id="systeme">Systeme und Versionen</h2>
+<p>Die Fahrinfo-API läuft in zwei Umgebungen, und jede Umgebung stellt zwei Versionsstände nebeneinander bereit. Das <strong>Produktivsystem</strong> trägt die Anwendungen im Wirkbetrieb, das <strong>Demosystem</strong> ist zum Entwickeln und Testen da; im Pfad wählen Sie mit <code>latest</code> den aktuellen und mit <code>previous</code> den vorherigen Stand. Das Demosystem bekommt neue Versionen zuerst und läuft der Produktion damit voraus.</p>
+<div class="endpoint"><span class="m">GET</span><span class="p">https://vbb<b>[.demo]</b>.hafas.cloud/api/fahrinfo/<b>{latest|previous}</b>/{service}?accessId=…</span></div>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Produktivsystem<br><code>vbb.hafas.cloud</code></th><th>Demosystem<br><code>vbb.demo.hafas.cloud</code></th></tr></thead>
+<tbody>
+<tr><td><code>/api/fahrinfo/latest</code></td><td><code>dialectVersion 2.52</code><br>Server <code>2.52.2</code></td><td><code>dialectVersion 2.53</code> <span class="badge b-demo">voraus</span><br>Server <code>2.53.1</code></td></tr>
+<tr><td><code>/api/fahrinfo/previous</code></td><td><code>dialectVersion 2.49</code><br>Server <code>2.49.2</code></td><td><code>dialectVersion 2.49</code><br>Server <code>2.49.5</code></td></tr>
+<tr><td>XML-Schema</td><td class="wrap"><code>…/latest/xsd/rest-2.52.xsd</code><br><code>…/previous/xsd/rest-2.49.xsd</code></td><td class="wrap"><code>…/latest/xsd/rest-2.53.xsd</code><br><code>…/previous/xsd/rest-2.49.xsd</code></td></tr>
+<tr><td>Zweck</td><td>Stabiler privater oder öffentlicher Betrieb</td><td>Entwicklung, Tests, Ausprobieren</td></tr>
+<tr><td>Zugangskennung</td><td colspan="2">Dieselbe <code>accessId</code>; sie wird je System freigeschaltet, siehe <a href="#zugang">Zugang beantragen</a>.</td></tr>
+<tr><td>Anfragelimits</td><td>Individuell vereinbart</td><td>Strenger als im Produktivsystem</td></tr>
+<tr><td>Services</td><td colspan="2">In allen vier Kombinationen dieselben elf: <code>location.name</code>, <code>location.nearbystops</code>, <code>departureBoard</code>, <code>arrivalBoard</code>, <code>trip</code>, <code>recon</code>, <code>journeyDetail</code>, <code>gisroute</code>, <code>journeypos</code>, <code>himsearch</code>, <code>datainfo</code> – <code>datainfo</code> ist im Produktivsystem derzeit <a href="#bekannte-fehler">nicht freigeschaltet</a>.</td></tr>
+</tbody></table></div>
+<p>Stand der Versionsangaben: 19.11.2026. Die Unterschiede zwischen 2.52 und 2.53 sind gering und im <a href="#changelog-253">Changelog 2.52 → 2.53</a> einzeln aufgeführt, die zwischen 2.49 und 2.52 im <a href="#changelog">Changelog 2.49 → 2.52</a>. Wann das Produktivsystem auf 2.53 angehoben wird, ist nicht angekündigt; fragen Sie bei Bedarf unter <a href="mailto:api@vbb.de">api@vbb.de</a> nach.</p>
+
+<h3><code>latest</code> und <code>previous</code> im Pfad</h3>
+<p>Unter <code>previous</code> hält jede Umgebung den vorherigen Versionsstand bereit – derzeit in beiden Fällen die Dialektversion <strong>2.49</strong>, dieselbe, die die alte Schnittstelle <code>fahrinfo.vbb.de/restproxy</code> spricht. Geprüft am 12.11.2026:</p>
+<ul>
+  <li>Die WADL-Beschreibungen aller elf Services sind unter <code>/previous</code> in beiden Umgebungen bis auf die Basis-URL <strong>identisch</strong>. Unterschiedlich ist nur der Patch-Stand des Servers: <code>2.49.2</code> produktiv, <code>2.49.5</code> im Demosystem.</li>
+  <li>Das XML-Schema <code>rest-2.49.xsd</code> ist unter <code>vbb.hafas.cloud/…/previous</code>, unter <code>vbb.demo.hafas.cloud/…/previous</code> und auf der alten Schnittstelle <strong>Byte für Byte dasselbe</strong> (342.955 Bytes, gleiche Prüfsumme).</li>
+  <li><code>format=jsonp</code> und <code>jsonpCallback</code> gibt es unter <code>/previous</code> noch; unter <code>/latest</code> sind sie <a href="#changelog">entfallen</a>.</li>
+  <li>Die Parameter der Versionen 2.5x fehlen unter <code>/previous</code>: <code>globallineids</code>, <code>operators</code> in <code>location.name</code>, <code>duration</code> in <code>location.nearbystops</code>, <code>meta</code> in <code>recon</code> und <code>operatorGlobalIds</code>. Umgekehrt kennt <code>himsearch</code> dort noch <code>affectedJourneyMode</code> und <code>affectedJourneyStopMode</code>.</li>
+  <li><code>datainfo</code> führt die WADL auch unter <code>/previous</code>, obwohl es den Service auf der alten Schnittstelle nicht gibt.</li>
+</ul>
+<div class="note warn">
+<p><strong>Der Pfad ist keine Versionsangabe.</strong> <code>latest</code> und <code>previous</code> zeigen auf wechselnde Stände: Was heute unter <code>latest</code> liegt, rückt beim nächsten Versionssprung der Umgebung nach <code>previous</code> – so wie es 2.49 im Produktivsystem ergangen ist. Pfade mit fester Versionsnummer (<code>…/api/fahrinfo/2.52</code>) gibt es nicht. Wenn Ihre Anwendung auf eine bestimmte Dialektversion angewiesen ist, prüfen Sie <code>dialectVersion</code> in der Antwort, statt sich auf den Pfad zu verlassen.</p>
+</div>
+<div class="note">
+<p><strong>Gleicher Dialekt, andere Installation.</strong> <code>/previous</code> spricht zwar 2.49, läuft aber auf der neuen Installation und damit auf deren Datenbestand. Ob die Antworten dort denen der alten Schnittstelle entsprechen – etwa bei der <a href="#ids">Haltestellen-Hierarchie</a> –, ist nicht geprüft. Verlassen Sie sich nicht ungeprüft darauf. Wie lange <code>/previous</code> verfügbar bleibt, ist nicht zugesagt; klären Sie das vor einem produktiven Einsatz mit <a href="mailto:api@vbb.de">api@vbb.de</a>.</p>
+</div>
+
+<h3>Die Version einer Umgebung selbst feststellen</h3>
+<p>Jede Antwort nennt <code>serverVersion</code> und <code>dialectVersion</code> – auch jede Fehlerantwort. Für eine schnelle Prüfung genügt deshalb eine Anfrage ganz ohne Kennung:</p>
+<div class="code"><div class="lbl">Anfrage<button class="copy" type="button">Kopieren</button></div><pre>curl "https://vbb.demo.hafas.cloud/api/fahrinfo/latest/datainfo?format=json"</pre></div>
+<div class="code"><div class="lbl">Antwort (HTTP 400, umbrochen)</div><pre>&lt;Error serverVersion="2.53.1" dialectVersion="2.53"
+       errorCode="API_PARAM"
+       errorText="Missing value for required param accessId"
+       requestId="default-request-id"
+       xmlns="http://hacon.de/hafas/proxy/hafas-proxy"/&gt;</pre></div>
+<p>Ohne <code>accessId</code> antwortet der Server mit <code>400</code> und – unabhängig von <code>format=json</code> – mit XML; die Versionsangaben stehen trotzdem darin. Welche Parameter eine Umgebung kennt, zeigt ihre <a href="#wadl">WADL</a>: Dort trägt jeder Parameter die Version, seit der er existiert.</p>
+<p>Ein Tippfehler im Versionspfad fällt in beiden Umgebungen unterschiedlich auf: Das Produktivsystem antwortet mit <code>404</code>, das Demosystem mit einem leeren <code>401</code> samt Kopfzeile <code>WWW-Authenticate: Basic</code>. Das sieht nach einem Problem mit der Kennung aus, ist aber eine falsche URL – ein <code>401</code> der Schnittstelle selbst trägt immer einen Rumpf mit <code>errorCode: "API_AUTH"</code>.</p>
+
+<div class="note"><p><strong>Das Demosystem ersetzt das Produktivsystem nicht.</strong> Es hat strengere Anfragelimits, kann für Tests neu gestartet oder auf einen neuen Stand gehoben werden und ist nicht für den Dauerbetrieb gedacht. Anwendungen, die andere Menschen nutzen, gehören auf das Produktivsystem.</p></div>
+
 <h2 id="auth">Authentifizierung und Zugang</h2>
 <p>Jede Anfrage an einen Datendienst muss die persönliche Zugangskennung im Query-Parameter <code>accessId</code> enthalten (max. 128 Zeichen). Bestehende Kennungen aus der Version 2.49 gelten auch für die neue Schnittstelle.</p>
 <h3 id="zugang">Zugang beantragen</h3>
@@ -268,15 +369,17 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
 <thead><tr><th></th><th>Demosystem</th><th>Produktivsystem</th></tr></thead>
 <tbody>
 <tr><td>Basis-URL</td><td><code>https://vbb.demo.hafas.cloud/api/fahrinfo/latest</code></td><td><code>https://vbb.hafas.cloud/api/fahrinfo/latest</code></td></tr>
+<tr><td>Version unter <code>/latest</code></td><td><code>2.53</code></td><td><code>2.52</code></td></tr>
+<tr><td>Version unter <code>/previous</code></td><td><code>2.49</code></td><td><code>2.49</code></td></tr>
 <tr><td>Zweck</td><td>Entwicklung, Tests, Ausprobieren</td><td>Stabiler privater oder öffentlicher Betrieb</td></tr>
-<tr><td>Beantragung</td><td>Formlose E-Mail an <a href="mailto:api@vbb.de">api@vbb.de</a></td><td><a href="https://unternehmen.vbb.de/digitale-services/api/zugang-produktivsystem/">Formular auf unternehmen.vbb.de</a></td></tr>
+<tr><td>Beantragung</td><td>E-Mail an <a href="mailto:api@vbb.de">api@vbb.de</a></td><td><a href="https://unternehmen.vbb.de/digitale-services/api/zugang-produktivsystem/">Formular auf unternehmen.vbb.de</a></td></tr>
 <tr><td>Bedingungen</td><td>Keine vorherige Zustimmung nötig</td><td>Zustimmung zu vier Bedingungen (siehe unten)</td></tr>
 <tr><td>Anfragelimits</td><td>Strenger als im Produktivsystem</td><td>Individuell vereinbart</td></tr>
 </tbody></table></div>
 <h4>Demosystem</h4>
-<p>Für den Einstieg genügt eine formlose E-Mail an <a href="mailto:api@vbb.de">api@vbb.de</a>. Sie können die Schnittstelle dann unter <code>https://vbb.demo.hafas.cloud/api/fahrinfo/latest</code> sofort nutzen, ohne vorher Bedingungen zu akzeptieren. Das Demosystem bietet dieselben Services wie das Produktivsystem. Die Anfragelimits sind im Demosystem etwas strenger. Für den Betrieb einer Anwendung beantragen Sie anschließend den Zugang zum Produktivsystem.</p>
+<p>Für den Einstieg genügt eine E-Mail an <a href="mailto:api@vbb.de">api@vbb.de</a>. Sie erhalten von uns zeitnah eine Rückmeldunge und den Zugang zum Demosystem. Das Demosystem bietet dieselben Services wie das Produktivsystem, jedoch sind die Anfragelimits etwas strenger und der Versionsstand ist ein anderer (siehe <a href="#systeme">Systeme und Versionen</a>). Für den Betrieb einer Anwendung beantragen Sie anschließend den Zugang zum Produktivsystem.</p>
 <h4>Produktivsystem</h4>
-<p>Wenn Ihre Anwendung stabil läuft und privat oder öffentlich produktiv betrieben werden soll, beantragen Sie den Zugang zum Produktivsystem über das <a href="https://unternehmen.vbb.de/digitale-services/api/zugang-produktivsystem/">Formular auf unternehmen.vbb.de</a>. Geben Sie dort Name bzw. Firma und E-Mail-Adresse an sowie, falls vorhanden, Ihre aktuelle Kennung für das Demosystem. Die Zugangsinformationen erhalten Sie per E-Mail.</p>
+<p>Wenn Ihre Anwendung stabil läuft und privat oder öffentlich produktiv betrieben werden soll, beantragen Sie den Zugang zum Produktivsystem über das <a href="https://unternehmen.vbb.de/digitale-services/api/zugang-produktivsystem/">Formular auf unternehmen.vbb.de</a>. Geben Sie dort Name bzw. Firma und E-Mail-Adresse an sowie Ihre aktuelle Kennung für das Demosystem. Die Infromation über die Freischaltung für das Produktivsystem erhalten Sie wieder per E-Mail.</p>
 <p>Mit dem Antrag stimmen Sie vier Bedingungen zu:</p>
 <div class="tbl"><table>
 <thead><tr><th>Bedingung</th><th>Inhalt</th></tr></thead>
@@ -303,7 +406,7 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
 
 <h3>Aufbau einer Anfrage</h3>
 <div class="endpoint"><span class="m">GET</span><span class="p">https://vbb.hafas.cloud/api/fahrinfo/latest/<b>{service}</b>?accessId=…&amp;{parameter}</span></div>
-<p>Alle Parameter werden als URL-Query übergeben und müssen URL-kodiert sein (insbesondere <code>|</code>, <code>@</code>, <code>×</code>, Leerzeichen und Umlaute in IDs und Kontexten). Empfohlen ist <code>GET</code>; <code>POST</code> mit Query-Parametern wird ebenfalls angenommen.</p>
+<p>Alle Parameter werden als URL-Query übergeben und müssen URL-kodiert sein (insbesondere <code>|</code>, <code>@</code>, <code>×</code>, Leerzeichen und Umlaute in IDs und Kontexten). Empfohlen ist <code>GET</code>; <code>POST</code> mit Query-Parametern wird ebenfalls angenommen. Host und Versionspfad (<code>latest</code> oder <code>previous</code>) wählen Sie nach <a href="#systeme">Systeme und Versionen</a>.</p>
 
 <h3>Parameter, die jeder Service kennt</h3>
 <div class="tbl"><table>
@@ -430,6 +533,13 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
 <tr><td><code>SCH</code></td><td>Busverkehr Gerd Schmidt</td><td><code>VET</code></td><td>Vetter GmbH</td></tr>
 </tbody></table></div>
 
+<h3>Globale Unternehmens-IDs <span class="badge b-demo">ab 2.53</span></h3>
+<p>Neben Kürzel und Name kann ein Unternehmen eine Liste globaler, systemübergreifender IDs tragen: <code>Operator[].globalId[]</code> in <a href="#datainfo"><code>datainfo</code></a>, je Eintrag mit <code>id</code> und <code>type</code> – aufgebaut wie die <a href="#linien">globalen Linien-IDs</a>. Ab Version 2.53 filtern <code>departureBoard</code>, <code>arrivalBoard</code> und <code>trip</code> mit dem Parameter <code>operatorGlobalIds</code> darauf:</p>
+<div class="code"><div class="lbl">Nur Fahrten eines Unternehmens<button class="copy" type="button">Kopieren</button></div><pre>…/departureBoard?accessId=$ACCESS_ID&amp;id=900100003&amp;format=json
+   &amp;operatorGlobalIds=A%C3%97<i>&lt;globale-ID-aus-datainfo&gt;</i></pre></div>
+<p>Mehrere IDs trennen Sie durch Komma, ein vorangestelltes <code>!</code> schließt ein Unternehmen aus, der Wert darf höchstens 1024&nbsp;Zeichen lang sein. Das Typpräfix (getrennt durch <code>×</code>, U+00D7, URL-kodiert <code>%C3%97</code>) ist hier – anders als bei <code>globallineids</code> – laut WADL optional.</p>
+<div class="note"><p><strong>Vorher nachsehen.</strong> Welche globalen IDs ein Unternehmen hat und ob das Feld in Ihrer Umgebung überhaupt befüllt ist, zeigt eine Abfrage von <a href="#datainfo"><code>datainfo</code></a>. Das Feld gehört zu den Schema-Erweiterungen, die noch nicht überall gefüllt sind. Den Filter selbst gibt es nur im <a href="#systeme">Demosystem</a>; im Produktivsystem (2.52) wird er stillschweigend ignoriert und Sie erhalten ein ungefiltertes Ergebnis. Für den Alltag bleibt <code>operators</code> mit Kürzel oder Name die einfachere Wahl.</p></div>
+
 <h2 id="echtzeit">Echtzeit</h2>
 <p>Wo Echtzeitdaten vorliegen, stehen sie neben den Solldaten in Feldern mit Präfix <code>rt</code>:</p>
 <div class="tbl"><table>
@@ -451,6 +561,7 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
 <ul>
   <li>Der Feed braucht keine Zugangskennung und steht unter der Lizenz CC-BY 4.0.</li>
   <li>CORS ist aktiviert. Der Feed wird mit <code>ETag</code> und auf Anfrage gzip- oder zstd-komprimiert ausgeliefert.</li>
+  <li>Anfragen mit dem Standard-<code>User-Agent</code> verbreiteter HTTP-Clients weist der Feed mit <code>403</code> ab. Senden Sie einen eigenen, aussagekräftigen <code>User-Agent</code> mit Kontaktmöglichkeit und bitten Sie per <code>Accept-Encoding</code> um Komprimierung. Unbekannte Query-Parameter führen ebenfalls zu <code>403</code>.</li>
   <li>Die Zahl der Abrufe ist begrenzt. Das aktuelle Limit, Statusmeldungen (Atom-Feed <code>/news.atom.xml</code>) und Hinweise zur Nutzung stehen auf <a href="https://production.gtfsrt.vbb.de">production.gtfsrt.vbb.de</a>.</li>
   <li>Der Quellcode liegt auf GitHub unter <a href="https://github.com/OpenDataVBB">OpenDataVBB</a>.</li>
 </ul>
@@ -548,7 +659,7 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
 <tr><td><code>originCoordLong</code> <span class="badge b-req">Pflicht</span></td><td>double</td><td>–</td><td>Längengrad des Mittelpunkts.</td></tr>
 <tr><td><code>r</code></td><td>int</td><td class="num">1000</td><td>Suchradius in Metern.</td></tr>
 <tr><td><code>maxNo</code></td><td>int</td><td class="num">10</td><td>Maximale Trefferzahl, 1–1000.</td></tr>
-<tr><td><code>type</code></td><td>string</td><td><code>S</code></td><td><code>S</code> Haltestellen · <code>P</code> POI · <code>SP</code> beides.</td></tr>
+<tr><td><code>type</code></td><td>string</td><td><code>S</code></td><td><code>S</code> Bahnhöfe · <code>P</code> POI · <code>SE</code> Haltestellen & Entrypoints · <code>SP</code> Bahnhöfe & POI · <code>PE</code> Entrypoints & POI · <code>SPE</code> Alle drei Kategorien</td></tr>
 <tr><td><code>products</code></td><td>int</td><td>–</td><td>Produkt-Bitmaske.</td></tr>
 <tr><td><code>date</code>, <code>time</code></td><td>string</td><td>jetzt</td><td>Bezugszeitpunkt für zeitabhängige Verfügbarkeit.</td></tr>
 <tr><td><code>duration</code> <span class="badge b-new">neu</span></td><td>int</td><td class="num">40320</td><td>Zeitraum in Minuten (1–40320), für den die Verfügbarkeit eines Orts geprüft wird.</td></tr>
@@ -602,6 +713,7 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
 <tr><td><code>lines</code></td><td>string</td><td>–</td><td>Liniennamen, z.&nbsp;B. <code>U5,S3</code>; <code>!M4</code> schließt aus.</td></tr>
 <tr><td><code>globallineids</code> <span class="badge b-new">neu</span></td><td>string</td><td>–</td><td>Globale Linien-IDs mit Typpräfix, siehe <a href="#linien">Linien</a>.</td></tr>
 <tr><td><code>operators</code></td><td>string</td><td>–</td><td>Unternehmen (Kürzel oder Name), Negation mit <code>!</code>.</td></tr>
+<tr><td><code>operatorGlobalIds</code> <span class="badge b-demo">ab 2.53</span></td><td>string</td><td>–</td><td>Globale Unternehmens-IDs im Format <code>[Typ×]ID</code> (Typpräfix optional), kommagetrennt, Negation mit <code>!</code>, max. 1024 Zeichen. Nur im <a href="#systeme">Demosystem</a>, siehe <a href="#betreiber">Verkehrsunternehmen</a>.</td></tr>
 <tr><td><code>categories</code></td><td>string</td><td>–</td><td>Kategorien (<code>catOut</code>), Negation mit <code>!</code>.</td></tr>
 <tr><td><code>direction</code></td><td>string</td><td>–</td><td>Nur Fahrten, die über diese Haltestelle (ID) fahren.</td></tr>
 <tr><td><code>platforms</code></td><td>string</td><td>–</td><td>Nur diese Gleise/Steige, kommagetrennt.</td></tr>
@@ -680,6 +792,7 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
   <li><code>type</code>: <code>ARR</code> (Standard), <code>ARR_MAST</code>, <code>ARR_STATION</code>, <code>ARR_EQUIVS</code>.</li>
   <li>Die Antwort enthält <code>Arrival[]</code> statt <code>Departure[]</code>; statt <code>direction</code> steht die Herkunft in <code>origin</code>.</li>
   <li>Der Parameter <code>direction</code> filtert hier auf Fahrten, die von der angegebenen Haltestelle kommen.</li>
+  <li>Wie die Abfahrtstafel kennt auch die Ankunftstafel ab 2.53 den Filter <code>operatorGlobalIds</code> – derzeit also nur im <a href="#systeme">Demosystem</a>.</li>
 </ul>
 </div>
 <div class="code"><div class="lbl">Beispielanfrage<button class="copy" type="button">Kopieren</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/arrivalBoard?accessId=$ACCESS_ID&amp;id=900100003&amp;duration=30&amp;maxJourneys=3&amp;format=json"</pre></div>
@@ -726,7 +839,7 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
 <tr><td><code>originCoordType</code>, <code>destCoordType</code></td><td>enum</td><td>–</td><td><code>A</code>, <code>ALL</code>, <code>C</code>, <code>P</code>, <code>S</code></td></tr>
 <tr><td><code>viaId</code></td><td>string</td><td>–</td><td>Haltestelle, über die gefahren werden muss.</td></tr>
 <tr><td><code>viaWaitTime</code></td><td>int</td><td class="num">0</td><td>Aufenthalt am Via-Halt in Minuten.</td></tr>
-<tr><td><code>via</code></td><td>string</td><td>–</td><td>Mehrere Via-Punkte, durch <code>;</code> getrennt (komplexe Struktur).</td></tr>
+<tr><td><code>via</code></td><td>string</td><td>–</td><td>Mehrere Via-Punkte, durch <code>;</code> getrennt (komplexe Struktur). <a href="#bekannte-fehler">Höchstens drei werden ausgewertet</a>.</td></tr>
 <tr><td><code>viaGis</code></td><td>string</td><td>–</td><td>Via-Orte für Individualverkehrsabschnitte.</td></tr>
 <tr><td><code>avoidId</code>, <code>avoid</code></td><td>string</td><td>–</td><td>Haltestelle(n), an denen nicht umgestiegen werden soll.</td></tr>
 <tr class="grp"><td colspan="4">Zeit und Umfang</td></tr>
@@ -740,6 +853,7 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
 <tr><td><code>products</code></td><td>int</td><td>–</td><td>Produkt-Bitmaske.</td></tr>
 <tr><td><code>lines</code>, <code>lineids</code>, <code>globallineids</code> <span class="badge b-new">neu</span></td><td>string</td><td>–</td><td>Linienfilter (Name / lineId / GlobalId mit Präfix), Negation mit <code>!</code>.</td></tr>
 <tr><td><code>operators</code>, <code>categories</code>, <code>categoryFlags</code></td><td>string</td><td>–</td><td>Unternehmen, Kategorien, Kategorie-Flags.</td></tr>
+<tr><td><code>operatorGlobalIds</code> <span class="badge b-demo">ab 2.53</span></td><td>string</td><td>–</td><td>Globale Unternehmens-IDs, kommagetrennt, Negation mit <code>!</code>, max. 1024 Zeichen. Nur im <a href="#systeme">Demosystem</a>, siehe <a href="#betreiber">Verkehrsunternehmen</a>.</td></tr>
 <tr><td><code>attributes</code>, <code>sattributes</code>, <code>fattributes</code></td><td>string</td><td>–</td><td>Fahrt-, Haltestellen- und Fußweg-Attribute.</td></tr>
 <tr><td><code>mobilityProfile</code></td><td>string</td><td>–</td><td>Mobilitätsprofil für die <a href="#trip-barrierefrei">barrierefreie Suche</a>: <code>limitedBarrierfree</code> (bedingt barrierefrei) oder <code>completeBarrierfree</code> (voll barrierefrei).</td></tr>
 <tr><td><code>groupFilter</code></td><td>string</td><td>–</td><td>Vordefinierte Filter der Installation.</td></tr>
@@ -750,8 +864,8 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
 <tr><td><code>includeDrt</code></td><td>bool</td><td>true</td><td>Bedarfsverkehre (Rufbus, On-Demand) einbeziehen.</td></tr>
 <tr class="grp"><td colspan="4">Umstiege</td></tr>
 <tr><td><code>maxChange</code></td><td>int</td><td>–</td><td>Maximale Anzahl Umstiege, 0–11.</td></tr>
-<tr><td><code>minChangeTime</code>, <code>maxChangeTime</code></td><td>int</td><td>–</td><td>Minimale / maximale Umstiegszeit in Minuten.</td></tr>
-<tr><td><code>addChangeTime</code></td><td>int</td><td>–</td><td>Zusätzliche Minuten an jedem Umstieg.</td></tr>
+<tr><td><code>minChangeTime</code>, <code>maxChangeTime</code></td><td>int</td><td>–</td><td>Minimale / maximale Umstiegszeit in Minuten. <a href="#bekannte-fehler">Wirken nicht wie beschrieben</a>.</td></tr>
+<tr><td><code>addChangeTime</code></td><td>int</td><td>–</td><td>Zusätzliche Minuten an jedem Umstieg. <a href="#bekannte-fehler">Wirkt stärker als die Minutenangabe</a>.</td></tr>
 <tr><td><code>changeTimePercent</code></td><td>int</td><td class="num">100</td><td>Umstiegszeiten skalieren; <code>200</code> verdoppelt sie (langsameres Gehen).</td></tr>
 <tr><td><code>withICTAlternatives</code></td><td>bool</td><td>false</td><td>Alternativen mit individuellen Umstiegszeiten suchen.</td></tr>
 <tr><td><code>blockedEdges</code>, <code>blockingList</code>, <code>avoidPaths</code></td><td>string</td><td>–</td><td>Netzabschnitte oder Pfadeigenschaften ausschließen.</td></tr>
@@ -762,7 +876,7 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
 <tr><td><code>originTaxi</code>, <code>destTaxi</code>, <code>totalTaxi</code></td><td>string</td><td>–</td><td>Taxiabschnitte.</td></tr>
 <tr><td><code>originPark</code>, <code>destPark</code></td><td>string</td><td>–</td><td>Park+Ride.</td></tr>
 <tr><td><code>originMeta</code>, <code>destMeta</code>, <code>totalMeta</code></td><td>string</td><td>–</td><td>Vordefinierte Profile für Individualverkehr.</td></tr>
-<tr><td><code>includeIv</code>, <code>ivOnly</code></td><td>bool</td><td>false</td><td>Reine Individualverkehrsrouten zusätzlich bzw. ausschließlich.</td></tr>
+<tr><td><code>includeIv</code>, <code>ivOnly</code></td><td>bool</td><td>false</td><td>Reine Individualverkehrsrouten zusätzlich bzw. ausschließlich, siehe <a href="#trip-fussweg">Reine Fußwege</a>.</td></tr>
 <tr><td><code>gisProducts</code></td><td>string</td><td>–</td><td>Sharing-Anbieter ausschließen (<code>!code</code>).</td></tr>
 <tr><td><code>allowFootpathEquivalences</code></td><td>bool</td><td>true</td><td>Bei abgeschaltetem Fußweg gleichwertige, per Fußpfad verbundene Haltestellen erlauben.</td></tr>
 <tr class="grp"><td colspan="4">Ausgabe</td></tr>
@@ -885,6 +999,40 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
   <li>Für langsameres Gehen lassen sich die Umstiegszeiten zusätzlich mit <code>changeTimePercent</code> verlängern.</li>
 </ul>
 <div class="note warn"><p><strong>Profilnamen exakt schreiben.</strong> Ein unbekannter Wert in <code>mobilityProfile</code> wird ohne Fehlermeldung ignoriert; die Antwort ist dann eine normale, nicht barrierefreie Verbindungssuche. Auch <code>baim=1</code> allein ändert die Suche nicht. Entscheidend ist das Profil.</p></div>
+
+<h3 id="trip-fussweg">Reine Fußwege</h3>
+<p><code>trip</code> kann neben ÖPNV-Verbindungen auch reine Fußwege berechnen, mit Wegbeschreibung Schritt für Schritt:</p>
+<ul>
+  <li><code>ivOnly=1</code> liefert ausschließlich den Fußweg.</li>
+  <li><code>includeIv=1</code> liefert den Fußweg als zusätzliche Verbindung neben den ÖPNV-Verbindungen, etwa um „zu Fuß 38 Min.“ als Alternative anzuzeigen.</li>
+  <li>Mit <code>totalWalk=1,0,10000</code> begrenzen Sie die Länge des Fußwegs (hier auf 10&nbsp;km).</li>
+</ul>
+</div>
+<div class="code"><div class="lbl">Beispielanfrage: zu Fuß vom Brandenburger Tor zum Alexanderplatz<button class="copy" type="button">Kopieren</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/trip?accessId=$ACCESS_ID\
+&amp;originCoordLat=52.5163&amp;originCoordLong=13.3777&amp;destCoordLat=52.5219&amp;destCoordLong=13.4132\
+&amp;ivOnly=1&amp;totalWalk=1,0,10000&amp;format=json"</pre></div>
+<div class="code"><div class="lbl">Beispielantwort (gekürzt)</div><pre>{
+  "Trip": [ {
+    "idx": 0, "tripId": "C-0", "duration": "PT38M", "dist": 2708,
+    "LegList": { "Leg": [ {
+      "type": "WALK", "name": "Fußweg", "duration": "PT38M", "dist": 2708,
+      "Origin":      { "name": "52.516300, 13.377700", "type": "ADR", "time": "09:00:00", "date": "2026-11-04" },
+      "Destination": { "name": "52.521900, 13.413200", "type": "ADR", "time": "09:38:00" },
+      "GisRef": { "ref": "¶G|1|G@F|A=2@O=52.516300, 13.377700@…" },
+      "GisRoute": { "dist": 2708, "durS": "PT38M", "seg": [
+        { "man": "FR", "manTx": "Start", "dist": 154, "ori": "E" },
+        { "man": "HR", "manTx": "Leicht rechts abbiegen", "dist": 48, "ori": "SE" },
+        { "man": "RI", "manTx": "Rechts abbiegen", "dist": 12, "ori": "S" },
+        { "man": "LE", "manTx": "Links abbiegen auf Unter den Linden", "dist": 1264, "ori": "E" },
+        "… 18 weitere Anweisungen …",
+        { "man": "TO", "manTx": "Ankunft", "dist": 0, "ori": "N" }
+      ] }
+    } ] }
+  } ]
+}</pre></div>
+<div class="prose">
+<p><code>man</code> ist der Manöver-Code (<code>FR</code> Start, <code>RI</code>/<code>LE</code> rechts/links, <code>HR</code>/<code>HL</code> leicht rechts/links, <code>TO</code> Ankunft), <code>manTx</code> der anzeigbare Text, <code>dist</code> die Länge bis zur nächsten Anweisung in Metern und <code>ori</code> die Himmelsrichtung. Mit <code>poly=1</code> erhalten Sie zusätzlich die Linie für die Kartendarstellung.</p>
+<div class="note warn"><p><strong>Radrouten: ja, Rad als Zubringer: nein.</strong> Reine Radrouten funktionieren seit November 2026 wieder: <code>ivOnly=1&amp;totalBike=1&amp;totalWalk=0</code> liefert einen Abschnitt vom Typ <code>BIKE</code>, <code>ivOnly=1</code> allein Fußweg und Radroute nebeneinander. Das Rad als Zu- oder Abbringer zum ÖPNV dagegen nicht: <code>destBike=1</code> liefert nur Fußwege, und <code>originBike=1</code> endet in <code>HTTP 500</code>. Siehe <a href="#bekannte-fehler">Bekannte Fehler</a>.</p></div>
 </div>
 
 <!-- ============================ journeyDetail ============================ -->
@@ -1033,7 +1181,7 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
 <tr class="grp"><td colspan="4">Ausgabe</td></tr>
 <tr><td><code>orderBy</code></td><td>string</td><td>–</td><td><code>EVT_BEG_ASC</code>, <code>EVT_BEG_DESC</code>, <code>EVT_END_ASC/DESC</code>, <code>PRIO_ASC/DESC</code>, <code>LMOD_ASC/DESC</code>, <code>HID_ASC/DESC</code>, kommagetrennt kombinierbar.</td></tr>
 <tr><td><code>hierarchicalView</code></td><td>bool</td><td>false</td><td>Übergeordnete Meldungen mit Unterelementen.</td></tr>
-<tr><td><code>affectedJourneyMode</code>, <code>affectedJourneyStopMode</code></td><td>string</td><td>–</td><td>Ausgabe betroffener Fahrten und ihrer Halte.</td></tr>
+<tr><td><code>affectedJourneyMode</code>, <code>affectedJourneyStopMode</code></td><td>string</td><td>–</td><td>Ausgabe betroffener Fahrten und ihrer Halte. <strong>Ab 2.53 entfallen</strong>, im <a href="#systeme">Demosystem</a> also nicht mehr vorhanden – siehe <a href="#changelog-253">Changelog 2.52 → 2.53</a>.</td></tr>
 <tr><td><code>poly</code>, <code>polyEnc</code></td><td></td><td>false</td><td>Geometrie betroffener Abschnitte.</td></tr>
 </tbody></table></div>
 <div class="code"><div class="lbl">Beispielanfrage: Meldungen zur S3 im November<button class="copy" type="button">Kopieren</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/himsearch?accessId=$ACCESS_ID&amp;lines=S3&amp;dateB=2026-11-03&amp;dateE=2026-11-30&amp;orderBy=PRIO_DESC&amp;format=json"</pre></div>
@@ -1066,6 +1214,7 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
 <h2 id="datainfo">datainfo: Stammdaten der Installation <span class="badge b-new">neu</span></h2>
 <div class="endpoint"><span class="m">GET</span><span class="p">/latest/<b>datainfo</b></span></div>
 <div class="prose"><p>Liefert die Stammdaten, die Sie für Filter und Darstellung brauchen: Verkehrsunternehmen, Produkte mit Farben, Produktkategorien, Regionen sowie die Fahrplanperiode. Keine weiteren Parameter außer den <a href="#konventionen">allgemeinen</a>.</p></div>
+<div class="note warn"><p><strong>Im Produktivsystem derzeit gesperrt.</strong> <code>datainfo</code> antwortet unter <code>vbb.hafas.cloud</code> mit <code>HTTP 401</code> und <code>errorCode: "API_AUTH"</code> – unter <code>/latest</code> wie unter <code>/previous</code>, obwohl die Übersichtsseite den Service führt. Im Demosystem funktioniert er. Laden Sie die Stammdaten solange von dort. Siehe <a href="#bekannte-fehler">Bekannte Fehler</a>.</p></div>
 <div class="code"><div class="lbl">Beispielanfrage<button class="copy" type="button">Kopieren</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/datainfo?accessId=$ACCESS_ID&amp;format=json"</pre></div>
 <div class="code"><div class="lbl">Beispielantwort (gekürzt)</div><pre>{
   "Operator": [
@@ -1096,9 +1245,14 @@ footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line);
 <tbody>
 <tr><td>Übersicht aller Services</td><td class="wrap"><code>https://vbb.hafas.cloud/api/fahrinfo/latest/</code></td></tr>
 <tr><td>WADL eines Service</td><td class="wrap"><code>https://vbb.hafas.cloud/api/fahrinfo/latest/{service}?wadl</code>, z.&nbsp;B. <code>…/trip?wadl</code></td></tr>
+<tr><td>Liste der Schemata</td><td class="wrap"><code>https://vbb.hafas.cloud/api/fahrinfo/latest/xsd</code></td></tr>
 <tr><td>XML-Schema</td><td class="wrap"><code>https://vbb.hafas.cloud/api/fahrinfo/latest/xsd/rest-2.52.xsd</code></td></tr>
+<tr><td>XML-Schema im <a href="#systeme">Demosystem</a> <span class="badge b-demo">2.53</span></td><td class="wrap"><code>https://vbb.demo.hafas.cloud/api/fahrinfo/latest/xsd/rest-2.53.xsd</code></td></tr>
+<tr><td>XML-Schema des Vorgängerstands</td><td class="wrap"><code>https://vbb.hafas.cloud/api/fahrinfo/previous/xsd/rest-2.49.xsd</code></td></tr>
 </tbody></table></div>
-<div class="prose"><p>Die Service-Namen in der WADL-URL entsprechen den Pfaden: <code>arrivalBoard</code>, <code>datainfo</code>, <code>departureBoard</code>, <code>gisroute</code>, <code>himsearch</code>, <code>journeyDetail</code>, <code>journeypos</code>, <code>location.nearbystops</code>, <code>location.name</code>, <code>trip</code>. Jeder Parameter trägt in der WADL die Versionsnummer, seit der er existiert.</p></div>
+<div class="prose"><p>Jeder Versionspfad liefert nur das Schema seiner eigenen Version: <code>rest-2.53.xsd</code> gibt es ausschließlich unter <code>latest</code> im Demosystem, <code>rest-2.52.xsd</code> ausschließlich unter <code>latest</code> im Produktivsystem, <code>rest-2.49.xsd</code> unter <code>previous</code> in beiden; jeder andere Pfad antwortet mit <code>404</code>. Für das Demosystem ersetzen Sie in allen URLs dieser Tabelle <code>vbb.hafas.cloud</code> durch <code>vbb.demo.hafas.cloud</code>, für den Vorgängerstand <code>latest</code> durch <code>previous</code> – auch in den WADL-URLs, deren Parameterlisten sich je nach Versionsstand unterscheiden.</p>
+<p>Die Service-Namen in der WADL-URL entsprechen den Pfaden: <code>arrivalBoard</code>, <code>datainfo</code>, <code>departureBoard</code>, <code>gisroute</code>, <code>himsearch</code>, <code>journeyDetail</code>, <code>journeypos</code>, <code>location.nearbystops</code>, <code>location.name</code>, <code>recon</code>, <code>trip</code>. Jeder Parameter trägt in der WADL die Versionsnummer, seit der er existiert – so erkennen Sie auch, welche Parameter erst ab 2.53 zur Verfügung stehen.</p>
+<div class="note"><p><strong>Fehlender Schrägstrich im Produktivsystem.</strong> Auf <code>vbb.hafas.cloud</code> endet die Basis-URL im WADL-Attribut <code>resources base</code> ohne Schrägstrich, und in den Verweisen der Übersichtsseiten <code>/latest/</code>, <code>/previous/</code> und <code>…/xsd</code> fehlt er ebenfalls: <code>…/fahrinfo/latesttrip?wadl</code> statt <code>…/fahrinfo/latest/trip?wadl</code>. Angeklickt führen die Links ins Leere, und ein aus der WADL generierter Client ruft falsche Pfade auf. Setzen Sie die URL von Hand zusammen. Das hängt am Host, nicht an der Version: Im Demosystem stimmen die Links in beiden Versionspfaden, im Produktivsystem in keinem.</p></div></div>
 
 <hr class="sep">
 
@@ -1167,11 +1321,41 @@ Content-Type: application/json; charset=UTF-8
 
 <hr class="sep">
 
+<!-- ======================= Changelog 2.52 → 2.53 ======================= -->
+<h2 id="changelog-253">Changelog: 2.52 → 2.53 (Demosystem)</h2>
+<div class="prose">
+<div class="cl-ver"><span class="v">2.52.1 → 2.53.1</span><span class="eyebrow">nur Demosystem · Stand 20.11.2026</span></div>
+<p>Das <a href="#systeme">Demosystem</a> läuft auf 2.53, das Produktivsystem auf 2.52. Grundlage dieser Liste ist ein Vergleich der WADL-Beschreibungen aller elf Services und der XML-Schemata beider Umgebungen am 12.11.2026. Abgesehen von der jeweiligen Basis-URL und den folgenden Punkten sind die Beschreibungen Zeichen für Zeichen identisch – eine Umstellung Ihrer Anwendung ist für 2.53 nicht nötig.</p>
+</div>
+
+<h3>Neu</h3>
+<ul class="cl">
+  <li><span class="badge b-new">neu</span><div><strong>Parameter <code>operatorGlobalIds</code></strong> in <a href="#departureboard"><code>departureBoard</code></a>, <a href="#arrivalboard"><code>arrivalBoard</code></a> und <a href="#trip"><code>trip</code></a>. Filtert auf <a href="#betreiber">globale Unternehmens-IDs</a> im Format <code>[Typ×]ID</code>, kommagetrennt, Negation mit <code>!</code>, max. 1024&nbsp;Zeichen. Bisher ließ sich nur über <code>operators</code> (Kürzel oder Name) filtern.</div></li>
+</ul>
+
+<h3>Entfernt</h3>
+<ul class="cl">
+  <li><span class="badge b-del">entfernt</span><div><strong><code>affectedJourneyMode</code> und <code>affectedJourneyStopMode</code></strong> in <a href="#himsearch"><code>himsearch</code></a>. Beide steuerten die Ausgabe betroffener Fahrten und ihrer Halte; es gab sie seit 2.5. Wer sie weiterhin mitsendet, bekommt keinen Fehler – unbekannte Parameter werden <a href="#konventionen">stillschweigend ignoriert</a>. Prüfen Sie in diesem Fall, ob die Antwort noch die erwarteten Angaben zu betroffenen Fahrten enthält.</div></li>
+</ul>
+
+<h3>Geändert</h3>
+<ul class="cl">
+  <li><span class="badge b-chg">geändert</span><div><strong>Umweltwerte (<code>EcoType</code>).</strong> Neues Attribut <code>duration</code> mit dem Typ <code>xs:duration</code> (ISO&nbsp;8601, z.&nbsp;B. <code>PT12M</code>). Das bisherige <code>dur</code> ist im Schema als veraltet gekennzeichnet („Deprecated. Use the duration instead with correct formatting“) und bleibt vorerst erhalten.</div></li>
+  <li><span class="badge b-chg">geändert</span><div><strong>Sharing-Angebote (<code>McpInformationType</code>).</strong> <code>lastUpdateTime</code> und <code>lastUpdateDate</code> sind keine Pflichtattribute mehr. Behandeln Sie beide als optional.</div></li>
+  <li><span class="badge b-chg">geändert</span><div><strong><code>location.nearbystops</code>, Parameter <code>duration</code>.</strong> Die WADL nennt keinen Standardwert mehr; in 2.52 stand dort <code>40320</code>. Die Beschreibung des Parameters ist unverändert. Wenn Sie sich auf den Zeitraum verlassen, geben Sie ihn ausdrücklich an.</div></li>
+  <li><span class="badge b-chg">geändert</span><div><strong>Versionsangaben.</strong> Antworten des Demosystems tragen <code>serverVersion: "2.53.1"</code> und <code>dialectVersion: "2.53"</code>, das XML-Schema liegt unter <code>…/xsd/rest-2.53.xsd</code>. Code, der auf Versionsnummern prüft, muss beide Stände vertragen.</div></li>
+</ul>
+
+<div class="note">
+<p><strong>Was dieser Vergleich abdeckt – und was nicht.</strong> Verglichen wurden die maschinenlesbaren Beschreibungen beider Umgebungen (WADL je Service, XML-Schema), nicht die Antworten selbst. Ob das Demosystem darüber hinaus andere Daten, einen anderen Fahrplanstand oder abweichendes Verhalten zeigt, finden Sie am verlässlichsten heraus, indem Sie dieselbe Anfrage gegen beide Basis-URLs stellen und die Antworten vergleichen.</p>
+</div>
+
 <!-- ============================ Changelog ============================ -->
 <h2 id="changelog">Changelog: 2.49 → 2.52</h2>
 <div class="prose">
 <div class="cl-ver"><span class="v">2.49.5 → 2.52.1</span><span class="eyebrow">Umstellung am 30.11.2026</span></div>
 <p>Die bisherige Schnittstelle unter <code>https://fahrinfo.vbb.de/restproxy/latest</code> (Version 2.49) wird am <strong>30.11.2026</strong> durch <code>https://vbb.hafas.cloud/api/fahrinfo/latest</code> (Version 2.52) ersetzt. Stellen Sie Ihre Anwendung bis zu diesem Datum um; die neue Schnittstelle ist bereits jetzt erreichbar. Pfade, Service-Namen und die meisten Parameter bleiben gleich, die Zugangskennung gilt weiter. Grundlage dieses Changelogs ist ein Vergleich der WADL- und XSD-Beschreibungen beider Versionen sowie paralleler Abfragen am 03.11.2026.</p>
+<p>Der Dialekt 2.49 bleibt daneben auf der neuen Installation erreichbar: unter dem Versionspfad <code>/previous</code> beider Umgebungen, mit demselben XML-Schema wie die alte Schnittstelle (siehe <a href="#systeme">Systeme und Versionen</a>). Das ersetzt die Umstellung nicht – wie lange <code>/previous</code> verfügbar bleibt, ist nicht zugesagt, und der Datenbestand dahinter ist der der neuen Installation.</p>
 </div>
 
 <h3>Breaking Changes</h3>
@@ -1207,6 +1391,7 @@ Content-Type: application/json; charset=UTF-8
   <li><span class="badge b-del">entfernt</span><div><code>format=jsonp</code>, <code>jsonpCallback</code> (alle Services).</div></li>
   <li><span class="badge b-del">entfernt</span><div><strong><code>requestId</code> in jeder Antwort.</strong> 2.49 lieferte immer eine generierte <code>requestId</code>. 2.52 liefert sie nur noch, wenn Sie selbst <code>requestId</code> mitsenden; zur Nachverfolgung dient der Header <code>X-Request-ID</code>.</div></li>
   <li><span class="badge b-del">entfernt</span><div><strong><code>Occupancy</code></strong> (Auslastung <code>FIRST</code>/<code>SECOND</code> mit <code>raw</code>) ist in Tafeln, Verbindungen, Fahrtverläufen und Fahrzeugpositionen derzeit nicht enthalten; die Anbindung ist voraussichtlich zum Wechsel vorgesehen. Siehe <a href="#offen">offene Punkte</a>.</div></li>
+  <li><span class="badge b-chg">geändert</span><div><strong>Rad als Zu- und Abbringer in <code>trip</code></strong> (<code>originBike</code>, <code>destBike</code>) funktioniert nicht: <code>destBike=1</code> liefert nur Fußwege, <code>originBike=1</code> endet in <code>HTTP 500</code>. Reine Radrouten (<code>totalBike</code>, Abschnittstyp <code>BIKE</code>) fielen bis November 2026 ebenfalls aus und sind inzwischen wieder da. Siehe <a href="#bekannte-fehler">Bekannte Fehler</a>.</div></li>
   <li><span class="badge b-del">entfernt</span><div><strong><code>rtPlatform</code>/<code>rtTrack</code> an Ankünften</strong> in Stichproben nicht mehr enthalten; Sollgleis <code>track</code>/<code>platform</code> bleibt.</div></li>
   <li><span class="badge b-del">entfernt</span><div><strong>Technische Meldung <code>backendInfo</code></strong> in <code>TechnicalMessages</code>.</div></li>
   <li><span class="badge b-del">entfernt</span><div><strong><code>gisroute</code>:</strong> <code>Trip.duration</code>, <code>Trip.dist</code>, <code>Trip.ctxRecon</code>, <code>Trip.checksum</code>, <code>TripStatus</code> sowie <code>edgeHashR</code>/<code>edgeHashS</code> auf Trip-Ebene; Dauer und Distanz stehen weiterhin am Abschnitt (<code>Leg.duration</code>, <code>Leg.dist</code>).</div></li>
@@ -1214,7 +1399,7 @@ Content-Type: application/json; charset=UTF-8
 
 <h3>Geändertes Verhalten</h3>
 <ul class="cl">
-  <li><span class="badge b-chg">geändert</span><div><strong>Umgebungssuche.</strong> <code>location.nearbystops</code> liefert Haltepunkte statt Haltestellen und in Stichproben deutlich weniger Treffer als 2.49 (Alexanderplatz, 500&nbsp;m: 2 statt 10 Treffer). Der Fehler ist gemeldet und wird behoben; siehe <a href="#offen">offene Punkte</a>.</div></li>
+  <li><span class="badge b-chg">geändert</span><div><strong>Umgebungssuche.</strong> <code>location.nearbystops</code> liefert Haltepunkte statt Haltestellen und in Stichproben deutlich weniger Treffer als 2.49 (Alexanderplatz, 500&nbsp;m: 2 statt 10 Treffer). Der Fehler ist gemeldet und wird behoben; siehe <a href="#bekannte-fehler">Bekannte Fehler</a>.</div></li>
   <li><span class="badge b-chg">geändert</span><div><strong>Verspätete Fahrten auf Tafeln.</strong> Abfahrten mit Sollzeit vor dem Anfragezeitpunkt, deren Echtzeit danach liegt, werden aufgenommen.</div></li>
   <li><span class="badge b-chg">geändert</span><div><strong>Treffer und Ranking</strong> in <code>location.name</code> unterscheiden sich durch die neue Haltestellenstruktur (andere <code>weight</code>-Werte, andere Reihenfolge).</div></li>
   <li><span class="badge b-chg">geändert</span><div><strong>Koordinatennamen</strong> in <code>trip</code>: <code>originCoordName</code>/<code>destCoordName</code> wird übernommen; 2.49 ersetzte ihn häufig durch einen nahegelegenen POI („Berlin, Brandenburger Tor“).</div></li>
@@ -1223,18 +1408,45 @@ Content-Type: application/json; charset=UTF-8
 </ul>
 
 <div class="note warn" id="offen">
-<p><strong>Offene Punkte (Stand 03.11.2026)</strong></p>
+<p><strong>Noch nicht angeschlossene Daten (Stand 20.11.2026)</strong></p>
 <ul>
-  <li><strong>Störungsmeldungen:</strong> <code>himsearch</code> liefert im neuen System derzeit nur eine Testmeldung (2.49: 862 aktive Meldungen). Die produktiven Meldungen werden zum Wechsel am 30.11.2026 angeschlossen.</li>
-  <li><strong>Umgebungssuche:</strong> <code>location.nearbystops</code> liefert unabhängig von <code>r</code> nur Haltepunkte der nächstgelegenen Haltestelle, an manchen Koordinaten kein Ergebnis. Der Fehler ist gemeldet und wird behoben.</li>
+  <li><strong>Störungsmeldungen:</strong> <code>himsearch</code> liefert im neuen System derzeit nur eine Testmeldung; die bisherige Schnittstelle führte am 19.11.2026 zur selben Zeit 726 aktive Meldungen. Die produktiven Meldungen werden zum Wechsel am 30.11.2026 angeschlossen.</li>
   <li><strong>Auslastung:</strong> Auslastungsdaten (<code>Occupancy</code>) fehlen derzeit. Sie werden voraussichtlich ebenfalls zum Wechsel am 30.11.2026 angeschlossen.</li>
 </ul>
+<p>Alles Weitere, was auffällt, steht in <a href="#bekannte-fehler">Bekannte Fehler</a>.</p>
+</div>
+
+<h2 id="bekannte-fehler">Bekannte Fehler</h2>
+<div class="prose">
+<p>Diese Punkte sind dem Hersteller gemeldet und am 19.11.2026 im Produktivsystem (2.52.2) und im Demosystem (2.53.1) nachgeprüft. Sofern nichts anderes dabeisteht, treten sie in beiden Umgebungen auf. Die Spalte „Das hilft“ nennt, was Sie in Ihrer Anwendung tun können, solange der Punkt offen ist.</p>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>Was passiert</th><th>Das hilft</th><th>Stand</th></tr></thead>
+<tbody>
+<tr><td><strong>Zugangskennung in den Response-Headern.</strong> Jede erfolgreiche Antwort gibt alle Query-Parameter als HTTP-Header zurück, auch <code>accessId</code>, dazu den <code>User-Agent</code> des Clients.</td><td>Antworten mitsamt Headern nicht protokollieren, zwischenspeichern oder weitergeben.</td><td><span class="badge b-del">offen</span></td></tr>
+<tr><td><strong>Client-IP in der Antwort.</strong> <code>X-Forwarded-For</code> und <code>X-Real-IP</code> enthalten die öffentliche IP-Adresse des Anfragenden.</td><td>Header vor dem Speichern verwerfen.</td><td><span class="badge b-del">offen</span></td></tr>
+<tr><td><strong>CORS widersprüchlich.</strong> <code>Access-Control-Allow-Origin: *</code> zusammen mit <code>Access-Control-Allow-Credentials: true</code>; angekündigt werden auch <code>PUT</code> und <code>DELETE</code>.</td><td>Browseraufrufe ohne Credentials senden, dann greift die Regel nicht.</td><td><span class="badge b-del">offen</span></td></tr>
+<tr><td><strong>Fußwege ohne Entfernung.</strong> Abschnitte vom Typ <code>WALK</code> zwischen zwei Haltestellen tragen kein <code>dist</code> – auch nicht über <a href="#gisroute"><code>gisroute</code></a>. Nur Zu- und Abgänge von Adressen und Koordinaten haben es.</td><td>Länge von Umsteigewegen nicht anzeigen, nur die Dauer. Gesamtstrecken nicht bilden.</td><td><span class="badge b-del">offen</span></td></tr>
+<tr><td><strong>HTTP 500 bei Rad-Parametern.</strong> <code>includeIv=1&amp;totalBike=1&amp;originBike=1&amp;destBike=1</code> endet in <code>INT_ERR</code>, die Antwort trägt kein <code>X-Request-ID</code>.</td><td>Diese Kombination meiden, HTTP 500 abfangen.</td><td><span class="badge b-del">offen</span></td></tr>
+<tr><td><strong>Unbekanntes <code>mobilityProfile</code> wird ignoriert.</strong> Ein Tippfehler liefert still eine normale, nicht barrierefreie Suche.</td><td>Nur <code>limitedBarrierfree</code> und <code>completeBarrierfree</code> senden und den Wert vorher prüfen.</td><td><span class="badge b-del">offen</span></td></tr>
+<tr><td><strong>Mehr als drei Via-Punkte werden verworfen.</strong> Ab dem vierten Eintrag in <code>via</code> ohne Fehler und ohne Hinweis; die Antwort sieht gültig aus.</td><td>Höchstens drei Via-Punkte übergeben.</td><td><span class="badge b-del">offen</span></td></tr>
+<tr><td><strong>Umstiege unter der Mindestumsteigezeit.</strong> <code>trip</code> liefert Umstiege, die die <code>minimumChangeDuration</code> der Haltestelle unterschreiten – teils eine Minute bei ausgewiesenen zehn.</td><td><code>minimumChangeDuration</code> der Haltestelle nicht als Zusicherung behandeln. Der ankommende Abschnitt trägt in <code>Leg.minimumChangeDuration</code> den Wert, mit dem gerechnet wurde.</td><td><span class="badge b-del">offen</span></td></tr>
+<tr><td><strong>Umsteigezeit nicht steuerbar.</strong> <code>addChangeTime</code> und <code>minChangeTime</code> entfernen weit mehr Umstiege als die Minutenangabe erwarten lässt; <code>maxChangeTime</code> wirkt gar nicht.</td><td>Umstiege nach der Antwort selbst filtern. <code>changeTimePercent</code> wirkt nachvollziehbar.</td><td><span class="badge b-del">offen</span></td></tr>
+<tr><td><strong>Status im <code>via</code>-Eintrag ohne Wirkung.</strong> <code>EXR</code>, <code>NEXR</code> und frei erfundene Werte liefern dasselbe Ergebnis, ohne Fehler.</td><td>Auf das Feld nicht verlassen.</td><td><span class="badge b-del">offen</span></td></tr>
+<tr><td><strong>Fernverkehr ohne Linie.</strong> Bei ICE, IC, EC und RJ fehlen <code>Product.line</code> und <code>lineId</code>; gesetzt sind <code>name</code>, <code>num</code> und <code>displayNumber</code>. Als Betreiber steht dort „DB Regio AG“.</td><td>Im Fernverkehr <code>name</code> bzw. <code>num</code> verwenden, <code>operator</code> nicht anzeigen.</td><td><span class="badge b-mut">in Klärung</span></td></tr>
+<tr><td><strong><code>datainfo</code> im Produktivsystem gesperrt.</strong> HTTP 401 mit <code>API_AUTH</code> unter <code>/latest</code> und <code>/previous</code>, obwohl die Übersichtsseite den Service führt. Im Demosystem funktioniert er.</td><td>Stammdaten aus dem Demosystem laden oder fest hinterlegen.</td><td><span class="badge b-del">offen</span></td></tr>
+<tr><td><strong>Umgebungssuche zu knapp.</strong> <code>location.nearbystops</code> liefert unabhängig von <code>r</code> nur Haltepunkte der nächstgelegenen Haltestelle, an manchen Koordinaten gar nichts.</td><td>Radius großzügig wählen, Ergebnisse nach <code>mainMastExtId</code> gruppieren.</td><td><span class="badge b-del">offen</span></td></tr>
+<tr><td><strong>Radrouten.</strong> <code>trip</code> lieferte bis November 2026 keine Radrouten.</td><td>–</td><td><span class="badge b-new">behoben 19.11.2026</span></td></tr>
+<tr><td><strong>Links der Übersichtsseite.</strong> Unter <code>/latest/</code> fehlte in allen Links der Schrägstrich vor dem Service-Namen.</td><td>–</td><td><span class="badge b-new">behoben</span></td></tr>
+</tbody></table></div>
+<div class="prose">
+<p>Etwas Neues entdeckt? Schreiben Sie an <a href="mailto:api@vbb.de">api@vbb.de</a> – am besten mit der vollständigen Anfrage, dem Zeitpunkt und dem <code>X-Request-ID</code> aus der Antwort, siehe <a href="#melden">Störung melden</a>.</p>
 </div>
 
 <h2 id="migration">Migrations-Checkliste</h2>
 <div class="prose">
 <ol>
-  <li>Basis-URL austauschen. Die <code>accessId</code> bleibt gleich.</li>
+  <li>Basis-URL austauschen. Die <code>accessId</code> bleibt gleich. Ziel ist <code>/api/fahrinfo/latest</code>; den Pfad <code>/api/fahrinfo/previous</code> (Dialekt 2.49) höchstens als kurzfristige Rückfallebene einplanen, nicht als Dauerlösung – siehe <a href="#systeme">Systeme und Versionen</a>.</li>
   <li>JSONP-Aufrufe auf <code>format=json</code> umstellen (CORS ist aktiv).</li>
   <li>Überall, wo Sie Haltestellen aus Antworten mit gespeicherten IDs vergleichen, <code>mainMastExtId</code> statt <code>stopExtId</code>/<code>extId</code> verwenden (Fallback auf <code>extId</code>, wenn <code>hasMainMast</code> fehlt).</li>
   <li>Ergebnisse von <code>location.nearbystops</code> nach <code>mainMastExtId</code> gruppieren.</li>
@@ -1242,6 +1454,8 @@ Content-Type: application/json; charset=UTF-8
   <li>Gespeicherte <code>ctxRecon</code>, Fahrtreferenzen und Blätter-Kontexte verwerfen und neu erzeugen.</li>
   <li>Abhängigkeiten von <code>requestId</code> in Antworten und <code>backendInfo</code> entfernen. <code>Occupancy</code> als optional behandeln, bis die Auslastung angeschlossen ist.</li>
   <li>Fehlerbehandlung um <code>Content-Type</code>-Prüfung ergänzen (XML-Fehler bei JSON-Anfragen).</li>
+  <li>Wenn Ihre Anwendung das Rad als Zu- oder Abbringer anbietet (<code>originBike</code>, <code>destBike</code>): Den Fall abfangen, solange er <a href="#bekannte-fehler">nicht funktioniert</a>. Reine Radrouten funktionieren.</li>
+  <li>Die <a href="#bekannte-fehler">bekannten Fehler</a> durchgehen und prüfen, welche davon Ihre Anwendung berühren – besonders die fehlende Entfernung an Umsteigefußwegen und die Umsteigezeit-Parameter.</li>
   <li>Optional: Linienfilter auf <code>globallineids</code> umstellen, Stammdaten über <code>datainfo</code> laden statt hart zu kodieren.</li>
   <li>Alte und neue Schnittstelle parallel abfragen und Ergebnisse vergleichen, bevor Sie umschalten.</li>
   <li>Spätestens am 30.11.2026 produktiv auf die neue Basis-URL umschalten.</li>
@@ -1249,8 +1463,182 @@ Content-Type: application/json; charset=UTF-8
 <p>Fragen zur Umstellung richten Sie an <a href="mailto:api@vbb.de">api@vbb.de</a>.</p>
 </div>
 
+<hr class="sep">
+
+<!-- ============================ Status ============================ -->
+<h2 id="status">Verfügbarkeit jetzt</h2>
+<div class="prose">
+<p>Die Anzeige prüft bei jedem Seitenaufruf, ob die Schnittstellen antworten. Die Prüfung läuft in Ihrem Browser und direkt gegen die Schnittstelle, ohne Zugangskennung und ohne Zwischenstation – <a href="#pruefung">wie genau, steht weiter unten</a>.</p>
+</div>
+
+<div class="sv-bar">
+  <p class="sv-sum s-wait" id="summary" aria-live="polite">
+    <span class="dot"></span><span id="summary-text">Prüfung läuft …</span>
+  </p>
+  <span><button class="btn" type="button" id="recheck">Erneut prüfen</button></span>
+</div>
+
+<div class="sv-grid" id="checks">
+  <article class="sv s-wait"
+           data-label="Produktivsystem 2.52"
+           data-base="https://vbb.hafas.cloud/api/fahrinfo/latest"
+           data-probe="/datainfo?wadl"
+           data-expect="200"
+           data-contains="wadl.dev.java.net">
+    <div class="sv-head"><h3>Produktivsystem</h3><span class="badge b-mut">2.52</span></div>
+    <code class="url">vbb.hafas.cloud/api/fahrinfo/latest</code>
+    <p class="state"><span class="dot"></span><span class="state-text">wird geprüft …</span></p>
+    <p class="fact"></p>
+  </article>
+
+  <article class="sv s-wait"
+           data-label="Demosystem 2.53"
+           data-base="https://vbb.demo.hafas.cloud/api/fahrinfo/latest"
+           data-probe="/datainfo?wadl"
+           data-expect="200"
+           data-contains="wadl.dev.java.net">
+    <div class="sv-head"><h3>Demosystem</h3><span class="badge b-demo">2.53</span></div>
+    <code class="url">vbb.demo.hafas.cloud/api/fahrinfo/latest</code>
+    <p class="state"><span class="dot"></span><span class="state-text">wird geprüft …</span></p>
+    <p class="fact"></p>
+  </article>
+
+  <article class="sv s-wait"
+           data-label="Produktivsystem /previous"
+           data-base="https://vbb.hafas.cloud/api/fahrinfo/previous"
+           data-probe="/datainfo?wadl"
+           data-expect="200"
+           data-contains="wadl.dev.java.net">
+    <div class="sv-head"><h3>Produktiv · previous</h3><span class="badge b-mut">2.49</span></div>
+    <code class="url">vbb.hafas.cloud/api/fahrinfo/previous</code>
+    <p class="state"><span class="dot"></span><span class="state-text">wird geprüft …</span></p>
+    <p class="fact"></p>
+  </article>
+
+  <article class="sv s-wait"
+           data-label="Demosystem /previous"
+           data-base="https://vbb.demo.hafas.cloud/api/fahrinfo/previous"
+           data-probe="/datainfo?wadl"
+           data-expect="200"
+           data-contains="wadl.dev.java.net">
+    <div class="sv-head"><h3>Demo · previous</h3><span class="badge b-mut">2.49</span></div>
+    <code class="url">vbb.demo.hafas.cloud/api/fahrinfo/previous</code>
+    <p class="state"><span class="dot"></span><span class="state-text">wird geprüft …</span></p>
+    <p class="fact"></p>
+  </article>
+
+  <article class="sv s-wait"
+           data-label="Alte Schnittstelle 2.49"
+           data-base="https://fahrinfo.vbb.de/restproxy/latest"
+           data-probe="/location.name?wadl"
+           data-expect="200"
+           data-contains="wadl.dev.java.net">
+    <div class="sv-head"><h3>Alte Schnittstelle</h3><span class="badge b-chg">2.49</span></div>
+    <code class="url">fahrinfo.vbb.de/restproxy/latest</code>
+    <p class="state"><span class="dot"></span><span class="state-text">wird geprüft …</span></p>
+    <p class="fact"></p>
+  </article>
+
+  <article class="sv s-wait"
+           data-label="GTFS-Realtime-Feed"
+           data-base="https://production.gtfsrt.vbb.de"
+           data-probe="/data"
+           data-method="HEAD"
+           data-nocache="header"
+           data-expect="200,204">
+    <div class="sv-head"><h3>GTFS-Realtime</h3><span class="badge b-mut">Feed</span></div>
+    <code class="url">production.gtfsrt.vbb.de/data</code>
+    <p class="state"><span class="dot"></span><span class="state-text">wird geprüft …</span></p>
+    <p class="fact"></p>
+  </article>
+</div>
+
+<div class="prose">
+<noscript>
+  <div class="note info">
+    <p><strong>Ohne JavaScript keine Live-Prüfung.</strong> Sie können die Erreichbarkeit selbst testen; erwartet wird <code>HTTP 200</code> mit einem WADL-Dokument:</p>
+    <p><code>curl -i "https://vbb.hafas.cloud/api/fahrinfo/latest/datainfo?wadl"</code></p>
+  </div>
+</noscript>
+
+<div class="note info">
+  <p><strong>Was die Anzeige bedeutet.</strong> Grün heißt: Die Schnittstelle nimmt Anfragen an und antwortet in der erwarteten Form. Sie sagt nichts über die Qualität der Auskunft und nichts über Ihre eigene Zugangskennung aus – ein gesperrtes oder nicht freigeschaltetes Konto erkennen Sie nur an einer eigenen Anfrage mit Ihrer Kennung (<a href="#fehler"><code>API_AUTH</code></a>).</p>
+  <p>Gemessen wird aus <em>Ihrem</em> Netz. Wenn hier alles rot ist, liegt die Ursache häufig im eigenen Zugang: Firewall, Proxy, Inhaltsblocker oder DNS. Einen Anspruch auf unterbrechungsfreie Verfügbarkeit gibt es nicht; planen Sie Ausfälle in Ihrer Anwendung ein (<a href="#praxis">Gute Praxis</a>).</p>
+</div>
+</div>
+
+<h2 id="termine">Anstehende Termine</h2>
+<div class="prose">
+<p>Angekündigte Arbeiten an den Schnittstellen und Termine, die Ihre Anwendung betreffen. Kurzfristige Störungen werden hier nicht gepflegt – dafür ist die <a href="#status">Verfügbarkeitsanzeige</a> da.</p>
+</div>
+
+<ol class="tl" id="termine-liste">
+  <li class="ev" data-start="2026-11-19T12:00" data-end="2026-11-19T20:00">
+    <div class="ev-when"><b>Do 19.11.2026</b><span>nachmittags, mehrere Stunden</span></div>
+    <div class="ev-body">
+      <h3>Lasttest auf der neuen Umgebung <span class="badge b-chg ev-state">angekündigt</span></h3>
+      <p>Am Nachmittag des 19.11.2026 wird die neue Umgebung einem Lasttest unterzogen. Das Produktivsystem 2.52 steht in dieser Zeit für mehrere Stunden <strong>nicht zur Verfügung</strong>. Zu erwarten sind Zeitüberschreitungen sowie Antworten mit <code>5xx</code>-Status.</p>
+      <dl class="kv">
+        <dt>Betroffen</dt><dd>Produktivsystem 2.52, <code>vbb.hafas.cloud</code></dd>
+        <dt>Nicht betroffen</dt><dd>Alte Schnittstelle 2.49 (<code>fahrinfo.vbb.de/restproxy</code>), GTFS-Fahrplandaten und GTFS-Realtime-Feed</dd>
+        <dt>Was tun?</dt><dd>Migrationstests und Abnahmen auf einen anderen Tag legen. In der Anwendung Zeitüberschreitungen abfangen, <a href="#praxis">mit Backoff wiederholen</a> und auf zwischengespeicherte Solldaten zurückfallen, statt Fehler durchzureichen.</dd>
+      </dl>
+    </div>
+  </li>
+
+  <li class="ev" data-start="2026-11-30T00:00" data-end="2026-11-30T23:59">
+    <div class="ev-when"><b>Mo 30.11.2026</b><span>ganztägig</span></div>
+    <div class="ev-body">
+      <h3>Umstellung auf 2.52 <span class="badge b-chg ev-state">angekündigt</span></h3>
+      <p>Die bisherige Schnittstelle <code>fahrinfo.vbb.de/restproxy/latest</code> (Version 2.49) wird durch <code>vbb.hafas.cloud/api/fahrinfo/latest</code> (Version 2.52) ersetzt. Die neue Schnittstelle ist bereits jetzt erreichbar, die Zugangskennung gilt weiter.</p>
+      <dl class="kv">
+        <dt>Betroffen</dt><dd>Alle Anwendungen, die noch <code>fahrinfo.vbb.de/restproxy</code> abfragen</dd>
+        <dt>Was tun?</dt><dd>Bis zu diesem Datum umstellen – <a href="#migration">Migrations-Checkliste</a> und <a href="#changelog">Changelog 2.49 → 2.52</a>.</dd>
+      </dl>
+    </div>
+  </li>
+</ol>
+
+<div class="prose">
+<h3 class="sub" id="abgeschlossen">Vergangene Termine</h3>
+<p>Abgeschlossene Termine bleiben hier eine Weile ausgegraut stehen und werden dann entfernt. Zurzeit sind keine abgeschlossenen Termine verzeichnet.</p>
+</div>
+
+<h2 id="melden">Störung melden</h2>
+<div class="prose">
+<p>Wenn die Schnittstelle oben antwortet, Ihre Anwendung aber trotzdem Fehler bekommt, melden Sie das an <a href="mailto:api@vbb.de">api@vbb.de</a>. Hilfreich für die Bearbeitung sind:</p>
+<ul>
+  <li>die vollständige Anfrage-URL <strong>ohne</strong> <code>accessId</code>,</li>
+  <li>der Zeitpunkt der Anfrage mit Zeitzone,</li>
+  <li>Ihre <code>requestId</code> und der Wert des Antwort-Headers <code>X-Request-ID</code>,</li>
+  <li><code>errorCode</code> und <code>errorText</code> der Antwort sowie der HTTP-Status,</li>
+  <li>ob der Fehler dauerhaft oder nur zeitweise auftritt.</li>
+</ul>
+<p>Fehler in dieser Dokumentation bitte als Issue im <a href="https://github.com/opendatavbb/hafas-api-doku">Repository</a>.</p>
+</div>
+
+<h2 id="pruefung">Wie die Verfügbarkeit geprüft wird</h2>
+<div class="prose">
+<p>Für jede Karte sendet Ihr Browser genau eine Anfrage an eine Ressource, die <a href="#wadl">ohne Zugangskennung erreichbar</a> ist: die WADL-Beschreibung eines Services. Erwartet wird <code>HTTP 200</code> mit einem WADL-Dokument. Diese Prüfung sendet keine Kennung und hinterlässt deshalb auch keine fehlgeschlagenen Anmeldeversuche in den Protokollen. Der GTFS-Realtime-Feed wird mit <code>HEAD</code> geprüft, damit nicht der ganze Feed geladen wird.</p>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>Anzeige</th><th>Antwort</th><th>Bedeutung</th></tr></thead>
+<tbody>
+<tr><td><span class="badge b-new">verfügbar</span></td><td class="num">200 bzw. 204 mit WADL</td><td>Die Schnittstelle antwortet wie erwartet.</td></tr>
+<tr><td><span class="badge b-chg">unerwartet</span></td><td class="num">2xx ohne WADL, 3xx, 4xx</td><td>Es antwortet etwas, aber nicht die erwartete Schnittstelle – oft ein Portal, Proxy oder eine Anmeldeseite im eigenen Netz.</td></tr>
+<tr><td><span class="badge b-del">Störung</span></td><td class="num">5xx</td><td>Die Schnittstelle ist erreichbar, kann die Anfrage aber nicht bearbeiten.</td></tr>
+<tr><td><span class="badge b-del">nicht erreichbar</span></td><td class="num">keine Antwort</td><td>Verbindung abgewiesen, Namensauflösung fehlgeschlagen oder Zeitüberschreitung nach 10 Sekunden.</td></tr>
+</tbody></table></div>
+<div class="prose">
+<p>Geprüft wird beim Laden der Seite, auf Klick und – solange der Tab im Vordergrund ist – alle 60 Sekunden. Es werden keine Daten an Dritte übertragen, keine Cookies gesetzt und keine Messwerte gespeichert. Dass die Schnittstelle antwortet, heißt nicht, dass die Fahrplanberechnung dahinter fehlerfrei arbeitet; das lässt sich ohne Zugangskennung nicht prüfen. Dieselben Prüfungen auf der Kommandozeile – der GTFS-RT-Feed verlangt dabei einen <a href="#gtfs-rt">eigenen <code>User-Agent</code></a>:</p>
+</div>
+<div class="code"><div class="lbl">Prüfung mit curl<button class="copy" type="button">Kopieren</button></div><pre>curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" "https://vbb.hafas.cloud/api/fahrinfo/latest/datainfo?wadl"
+curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" "https://vbb.demo.hafas.cloud/api/fahrinfo/latest/datainfo?wadl"
+curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" "https://fahrinfo.vbb.de/restproxy/latest/location.name?wadl"
+curl -sI -o /dev/null -w "%{http_code} %{time_total}s\n" -A "meine-anwendung/1.0 (kontakt@example.org)" "https://production.gtfsrt.vbb.de/data"</pre></div>
+
 <footer>
-  VBB Fahrinfo-API, HAFAS ReST 2.52 · Dokumentationsstand 03.11.2026 · Kontakt: <a href="mailto:api@vbb.de">api@vbb.de</a> · Diese Dokumentation steht unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> (Quellenangabe: „VBB Fahrinfo-API – Dokumentation, VBB, CC BY 4.0“), die Code-Beispiele unter <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de">CC0 1.0</a>. · Die Beispielantworten stammen aus Live-Abfragen und sind gekürzt; Zeiten und IDs ändern sich mit dem Fahrplan.
+  VBB Fahrinfo-API, HAFAS ReST 2.52 · Dokumentationsstand 20.11.2026 · Kontakt: <a href="mailto:api@vbb.de">api@vbb.de</a> · Diese Dokumentation steht unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> (Quellenangabe: „VBB Fahrinfo-API – Dokumentation, VBB, CC BY 4.0“), die Code-Beispiele unter <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de">CC0 1.0</a>. · Die Beispielantworten stammen aus Live-Abfragen und sind gekürzt; Zeiten und IDs ändern sich mit dem Fahrplan.
 </footer>
 
 </div><!-- /col -->
@@ -1274,6 +1662,230 @@ document.querySelectorAll('.copy').forEach(function (btn) {
     } catch (e) { fallback(); }
   });
 });
+</script>
+
+<script>
+/* Verfügbarkeitsanzeige: prüft die Schnittstellen aus dem Browser der Lesenden */
+(function () {
+  'use strict';
+
+  var TIMEOUT = 10000;     // Abbruch einer Prüfung in Millisekunden
+  var INTERVAL = 60000;    // automatische Wiederholung, nur im Vordergrund
+  var SLOW = 2500;         // ab hier wird die Antwortzeit als langsam ausgewiesen
+
+  var grid = document.getElementById('checks');
+  var summary = document.getElementById('summary');
+  var summaryText = document.getElementById('summary-text');
+  var button = document.getElementById('recheck');
+  if (!grid || !summary || !button) { return; }
+  var cards = [].slice.call(grid.querySelectorAll('.sv'));
+  var running = false;
+  var timer = null;
+
+  function setState(el, state) {
+    el.classList.remove('s-ok', 's-warn', 's-down', 's-wait');
+    el.classList.add('s-' + state);
+  }
+
+  function stamp() {
+    return (window.performance && performance.now) ? performance.now() : Date.now();
+  }
+
+  function time(ms) {
+    return ms < 1000 ? Math.round(ms) + ' ms' : (ms / 1000).toFixed(1) + ' s';
+  }
+
+  function clock(d) {
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+
+  function probe(card) {
+    var url = card.getAttribute('data-base') + card.getAttribute('data-probe');
+    var method = card.getAttribute('data-method') || 'GET';
+    var expect = (card.getAttribute('data-expect') || '200').split(',');
+    var contains = card.getAttribute('data-contains');
+    var stateText = card.querySelector('.state-text');
+    var fact = card.querySelector('.fact');
+    var started = stamp();
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var cut = setTimeout(function () { if (controller) { controller.abort(); } }, TIMEOUT);
+
+    setState(card, 'wait');
+    stateText.textContent = 'wird geprüft …';
+
+    // Antworten am Cache vorbeiholen, ohne einen CORS-Vorabflug auszulösen:
+    // data-nocache="param" hängt einen Zeitstempel an (die HAFAS-Services ignorieren
+    // unbekannte Parameter, erlauben im Preflight aber kein Cache-Control),
+    // data-nocache="header" nutzt cache: no-store (für Endpunkte, die unbekannte
+    // Parameter abweisen, Cache-Control im Preflight aber zulassen).
+    var nocache = card.getAttribute('data-nocache') || 'param';
+    if (nocache === 'param') { url += (url.indexOf('?') > -1 ? '&' : '?') + '_=' + Date.now(); }
+
+    var options = { method: method, redirect: 'follow', referrerPolicy: 'no-referrer' };
+    if (nocache === 'header') { options.cache = 'no-store'; }
+    if (controller) { options.signal = controller.signal; }
+
+    return fetch(url, options).then(function (res) {
+      clearTimeout(cut);
+      var took = stamp() - started;
+      var code = String(res.status);
+      var shape = contains
+        ? res.text().then(function (t) { return t.indexOf(contains) > -1; }, function () { return false; })
+        : Promise.resolve(true);
+
+      return shape.then(function (valid) {
+        var parts = ['HTTP ' + code, time(took)];
+        if (contains && !valid) { parts.push('keine WADL-Antwort'); }
+        parts.push('geprüft ' + clock(new Date()));
+        fact.textContent = parts.join(' · ');
+
+        if (expect.indexOf(code) > -1 && valid) {
+          setState(card, 'ok');
+          stateText.textContent = took > SLOW ? 'verfügbar, langsam' : 'verfügbar';
+          return took > SLOW ? 'warn' : 'ok';
+        }
+        if (res.status >= 500) {
+          setState(card, 'down');
+          stateText.textContent = 'Störung';
+          return 'down';
+        }
+        setState(card, 'warn');
+        stateText.textContent = 'antwortet unerwartet';
+        return 'warn';
+      });
+    }, function (err) {
+      clearTimeout(cut);
+      var aborted = err && (err.name === 'AbortError');
+      setState(card, 'down');
+      stateText.textContent = aborted ? 'keine Antwort' : 'nicht erreichbar';
+      fact.textContent = (aborted ? 'Zeitüberschreitung nach ' + (TIMEOUT / 1000) + ' s' : 'Verbindung fehlgeschlagen')
+        + ' · geprüft ' + clock(new Date());
+      return 'down';
+    });
+  }
+
+  function maintenanceNow() {
+    var now = new Date();
+    var hit = null;
+    [].forEach.call(document.querySelectorAll('#termine-liste .ev'), function (ev) {
+      var start = new Date(ev.getAttribute('data-start'));
+      var end = new Date(ev.getAttribute('data-end'));
+      if (!isNaN(start) && !isNaN(end) && now >= start && now <= end) {
+        var h = ev.querySelector('h3');
+        hit = h ? h.textContent.replace(/\s+/g, ' ').replace(/\s*(angekündigt|läuft gerade|abgeschlossen)\s*$/, '').trim() : 'Wartung';
+      }
+    });
+    return hit;
+  }
+
+  function finish() {
+    running = false;
+    button.disabled = false;
+    grid.setAttribute('aria-busy', 'false');
+  }
+
+  function runAll() {
+    if (running) { return; }
+    running = true;
+    button.disabled = true;
+    grid.setAttribute('aria-busy', 'true');
+    setState(summary, 'wait');
+    summaryText.textContent = 'Prüfung läuft …';
+
+    Promise.all(cards.map(probe)).then(function (results) {
+      var down = [], warn = [];
+      results.forEach(function (r, i) {
+        var label = cards[i].getAttribute('data-label');
+        if (r === 'down') { down.push(label); } else if (r === 'warn') { warn.push(label); }
+      });
+
+      var text;
+      if (down.length === cards.length) {
+        setState(summary, 'down');
+        text = 'Keine Schnittstelle antwortet – bitte auch den eigenen Netzzugang prüfen';
+      } else if (down.length) {
+        setState(summary, 'down');
+        text = (down.length === 1 ? 'Störung: ' : 'Störungen: ') + down.join(', ');
+      } else if (warn.length) {
+        setState(summary, 'warn');
+        text = 'Auffällig: ' + warn.join(', ');
+      } else {
+        setState(summary, 'ok');
+        text = 'Alle Schnittstellen antworten';
+      }
+
+      var m = maintenanceNow();
+      if (m) { text += ' · angekündigte Arbeiten laufen gerade: ' + m; }
+      summaryText.textContent = text;
+    }).then(finish, finish);
+  }
+
+  function schedule() {
+    clearInterval(timer);
+    timer = setInterval(function () {
+      if (!document.hidden) { runAll(); }
+    }, INTERVAL);
+  }
+
+  // Zustand der Termine aus data-start / data-end ableiten
+  [].forEach.call(document.querySelectorAll('#termine-liste .ev'), function (ev) {
+    var badge = ev.querySelector('.ev-state');
+    if (!badge) { return; }
+    var now = new Date();
+    var start = new Date(ev.getAttribute('data-start'));
+    var end = new Date(ev.getAttribute('data-end'));
+    if (isNaN(start) || isNaN(end)) { return; }
+    if (now > end) {
+      badge.textContent = 'abgeschlossen';
+      badge.className = 'badge b-mut ev-state';
+      ev.classList.add('ev-past');
+    } else if (now >= start) {
+      badge.textContent = 'läuft gerade';
+      badge.className = 'badge b-del ev-state';
+    } else {
+      badge.textContent = 'angekündigt';
+      badge.className = 'badge b-chg ev-state';
+    }
+  });
+
+  if (!('fetch' in window)) {
+    cards.forEach(function (card) {
+      setState(card, 'warn');
+      card.querySelector('.state-text').textContent = 'Browser zu alt für die Prüfung';
+    });
+    setState(summary, 'warn');
+    summaryText.textContent = 'Dieser Browser unterstützt die Prüfung nicht';
+    button.disabled = true;
+    return;
+  }
+
+  var armed = false;
+  function start() {
+    if (armed) { return; }
+    armed = true;
+    runAll();
+    schedule();
+  }
+
+  button.addEventListener('click', function () { armed = true; runAll(); schedule(); });
+  document.addEventListener('visibilitychange', function () {
+    if (armed && !document.hidden) { runAll(); }
+  });
+
+  // Erst prüfen, wenn der Abschnitt gelesen wird: wer nur die Service-Beschreibungen
+  // liest, löst keine Anfragen an die Schnittstellen aus.
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      var seen = false;
+      entries.forEach(function (e) { if (e.isIntersecting) { seen = true; } });
+      if (seen) { io.disconnect(); start(); }
+    }, { rootMargin: '300px' });
+    io.observe(grid);
+  } else {
+    start();
+  }
+})();
 </script>
 </body>
 </html>
