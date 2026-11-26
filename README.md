@@ -10,7 +10,7 @@ Entwicklerdokumentation der VBB Fahrinfo-API (HAFAS ReST 2.52) für Fahrplanausk
 |---|---|
 | Basis-URL Produktivsystem | `https://vbb.hafas.cloud/api/fahrinfo/latest` |
 | Basis-URL Demosystem | `https://vbb.demo.hafas.cloud/api/fahrinfo/latest` |
-| Version | HAFAS ReST 2.52 |
+| Version | HAFAS ReST 2.53 |
 | Zugang Demosystem | formlose E-Mail an [api@vbb.de](mailto:api@vbb.de), ohne vorherige Zustimmung zu Bedingungen |
 | Zugang Produktivsystem | über das [Antragsformular](https://unternehmen.vbb.de/digitale-services/api/zugang-produktivsystem/) mit Zustimmung zu vier Bedingungen |
 | Anfragelimits | Produktivsystem: je Kennung individuell vereinbart; Demosystem: etwas strenger |
