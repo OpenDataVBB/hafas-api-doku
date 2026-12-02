@@ -231,6 +231,7 @@ dl.kv dd { margin: 0; min-width: 0; }
         <li><a href="#produkte">Produktklassen</a></li>
         <li><a href="#betreiber">Verkehrsunternehmen</a></li>
         <li><a href="#echtzeit">Echtzeit</a></li>
+        <li><a href="#auslastung">Auslastung</a></li>
         <li><a href="#hinweise">Hinweise (Notes)</a></li>
       </ul>
     </div>
@@ -258,12 +259,12 @@ dl.kv dd { margin: 0; min-width: 0; }
         <li><a href="#changelog-253">Changelog 2.52 → 2.53</a></li>
         <li><a href="#changelog">Changelog 2.49 → 2.52</a></li>
         <li><a href="#bekannte-fehler">Bekannte Fehler</a></li>
-        <li><a href="#migration">Migrations-Checkliste</a></li>
+        <li><a href="#migration">Von 2.49 auf 2.53</a></li>
       </ul>
       <h4>Status</h4>
       <ul>
         <li><a href="#status">Verfügbarkeit jetzt</a></li>
-        <li><a href="#termine">Anstehende Termine</a></li>
+        <li><a href="#termine">Termine</a></li>
         <li><a href="#melden">Störung melden</a></li>
         <li><a href="#pruefung">Wie wird geprüft?</a></li>
       </ul>
@@ -275,19 +276,19 @@ dl.kv dd { margin: 0; min-width: 0; }
 <div class="col">
 
 <header class="hero" id="ueberblick">
-  <div class="eyebrow">Entwickler*innen-Dokumentation · Stand 26.11.2026</div>
+  <div class="eyebrow">Entwickler*innen-Dokumentation · Stand 02.12.2026</div>
   <h1>VBB Fahrinfo-API (HAFAS ReST 2.53)</h1>
-  <p class="lead">Die Fahrinfo-API liefert Soll- und Echtzeitdaten des öffentlichen Verkehrs in Berlin und Brandenburg: Haltestellensuche, Abfahrts- und Ankunftstafeln, Verbindungsauskunft, Fahrtverläufe, Fahrzeugpositionen, Störungsmeldungen und Tarifinformationen. Die Schnittstelle basiert auf der HAFAS ReST-API von Hacon und ersetzt zum 30.11.2026 den bisherigen Endpunkt <code>fahrinfo.vbb.de/restproxy</code> (Version 2.49).</p>
+  <p class="lead">Die Fahrinfo-API liefert Soll- und Echtzeitdaten des öffentlichen Verkehrs in Berlin und Brandenburg: Haltestellensuche, Abfahrts- und Ankunftstafeln, Verbindungsauskunft, Fahrtverläufe, Fahrzeugpositionen, Störungsmeldungen und Tarifinformationen. Die Schnittstelle basiert auf der HAFAS ReST-API von Hacon. Der Umzug auf das neue System ist am 30.11.2026 abgeschlossen worden; <code>vbb.hafas.cloud/api/fahrinfo/latest</code> ist seither die Schnittstelle für den Wirkbetrieb.</p>
   <dl class="facts">
     <div><dt>Basis-URL Produktiv</dt><dd>https://vbb.hafas.cloud/api/fahrinfo/latest</dd></div>
     <div><dt>Basis-URL Demo</dt><dd>https://vbb.demo.hafas.cloud/api/fahrinfo/latest</dd></div>
-    <div><dt>Version Produktiv</dt><dd>2.53 (Server 2.53.1) unter /latest · 2.49 (Server 2.49.5) unter /previous</dd></div>
-    <div><dt>Version Demo</dt><dd>2.53 (Server 2.53.1) unter /latest · 2.49 (Server 2.49.5) unter /previous</dd></div>
+    <div><dt>Version Produktiv</dt><dd>2.53 (Server 2.53.2) unter /latest · 2.49 (Server 2.49.7) unter /previous</dd></div>
+    <div><dt>Version Demo</dt><dd>2.53 (Server 2.53.2) unter /latest · 2.49 (Server 2.49.7) unter /previous</dd></div>
     <div><dt>Formate</dt><dd>JSON, XML (Standard)</dd></div>
     <div><dt>Authentifizierung</dt><dd>accessId (Query-Parameter)</dd></div>
-    <div><dt>Fahrplanperiode</dt><dd>25.10.2026 – 11.12.2027</dd></div>
+    <div><dt>Fahrplanperiode</dt><dd>28.11.2026 – 11.12.2027</dd></div>
     <div><dt>Abgedeckt</dt><dd>38 Unternehmen · 7 Produktklassen</dd></div>
-    <div><dt>Umstellung</dt><dd>30.11.2026</dd></div>
+    <div><dt>Echtzeit</dt><dd>Störungsmeldungen und Auslastung angeschlossen</dd></div>
     <div><dt>Kontakt</dt><dd><a href="mailto:api@vbb.de">api@vbb.de</a></dd></div>
   </dl>
 </header>
@@ -322,36 +323,35 @@ dl.kv dd { margin: 0; min-width: 0; }
 <div class="tbl"><table>
 <thead><tr><th></th><th>Produktivsystem<br><code>vbb.hafas.cloud</code></th><th>Demosystem<br><code>vbb.demo.hafas.cloud</code></th></tr></thead>
 <tbody>
-<tr><td><code>/api/fahrinfo/latest</code></td><td><code>dialectVersion 2.53</code><br>Server <code>2.53.1</code></td><td><code>dialectVersion 2.53</code><br>Server <code>2.53.1</code></td></tr>
-<tr><td><code>/api/fahrinfo/previous</code></td><td><code>dialectVersion 2.49</code><br>Server <code>2.49.5</code></td><td><code>dialectVersion 2.49</code><br>Server <code>2.49.5</code></td></tr>
+<tr><td><code>/api/fahrinfo/latest</code></td><td><code>dialectVersion 2.53</code><br>Server <code>2.53.2</code></td><td><code>dialectVersion 2.53</code><br>Server <code>2.53.2</code></td></tr>
+<tr><td><code>/api/fahrinfo/previous</code></td><td><code>dialectVersion 2.49</code><br>Server <code>2.49.7</code></td><td><code>dialectVersion 2.49</code><br>Server <code>2.49.7</code></td></tr>
 <tr><td>XML-Schema</td><td class="wrap"><code>…/latest/xsd/rest-2.53.xsd</code><br><code>…/previous/xsd/rest-2.49.xsd</code></td><td class="wrap"><code>…/latest/xsd/rest-2.53.xsd</code><br><code>…/previous/xsd/rest-2.49.xsd</code></td></tr>
 <tr><td>Zweck</td><td>Stabiler privater oder öffentlicher Betrieb</td><td>Entwicklung, Tests, Ausprobieren</td></tr>
 <tr><td>Zugangskennung</td><td colspan="2">Dieselbe <code>accessId</code>; sie wird je System freigeschaltet, siehe <a href="#zugang">Zugang beantragen</a>.</td></tr>
 <tr><td>Anfragelimits</td><td>Individuell vereinbart</td><td>Strenger als im Produktivsystem</td></tr>
 <tr><td>Services</td><td colspan="2">In allen vier Kombinationen dieselben elf: <code>location.name</code>, <code>location.nearbystops</code>, <code>departureBoard</code>, <code>arrivalBoard</code>, <code>trip</code>, <code>recon</code>, <code>journeyDetail</code>, <code>gisroute</code>, <code>journeypos</code>, <code>himsearch</code>, <code>datainfo</code> – <code>datainfo</code> ist im Produktivsystem derzeit <a href="#bekannte-fehler">nicht freigeschaltet</a>.</td></tr>
 </tbody></table></div>
-<p>Stand der Versionsangaben: 26.11.2026. An diesem Tag sind alle vier Kombinationen erneut abgefragt worden; sie antworten unverändert mit den Ständen in der Tabelle. Das Produktivsystem wurde zwischen dem 19. und dem 23.11.2026 von 2.52 auf 2.53 angehoben; beide Umgebungen antworten seither mit <code>serverVersion 2.53.1</code> und <code>dialectVersion 2.53</code>, und auch unter <code>previous</code> stimmt der Patch-Stand überein. Die Unterschiede zwischen 2.52 und 2.53 sind gering und im <a href="#changelog-253">Changelog 2.52 → 2.53</a> einzeln aufgeführt, die zwischen 2.49 und 2.52 im <a href="#changelog">Changelog 2.49 → 2.52</a>.</p>
-<p>Dass die beiden Umgebungen unter <code>latest</code> auf demselben Stand sind, lässt sich auch an ihren Beschreibungen ablesen (geprüft am 26.11.2026): Die WADL-Beschreibungen aller elf Services sind bis auf die Basis-URL <strong>identisch</strong>, und das Schema <code>rest-2.53.xsd</code> ist in beiden Umgebungen Byte für Byte dasselbe (352.238&nbsp;Bytes, gleiche Prüfsumme). Die höchste Versionsangabe, die eine WADL unter <code>latest</code> an einem Parameter führt, ist <code>2.53</code> – einen neueren Dialekt hält derzeit keine der beiden Umgebungen bereit. Schemata älterer Stände liegen unter <code>latest</code> nicht mehr: <code>rest-2.52.xsd</code> antwortet mit <code>404</code>.</p>
+<p>Stand der Versionsangaben: 02.12.2026. An diesem Tag sind alle vier Kombinationen erneut abgefragt worden. Beide Umgebungen antworten unter <code>latest</code> mit <code>dialectVersion 2.53</code> und <code>serverVersion 2.53.2</code>, unter <code>previous</code> mit <code>2.49</code> und <code>2.49.7</code>; die Patch-Stände sind zwischen den Umgebungen gleich. Gegenüber dem Stand vor dem Umzug sind die Patch-Nummern gestiegen (vorher <code>2.53.1</code> bzw. <code>2.49.5</code>), die Dialektversionen sind unverändert. Die Unterschiede zwischen 2.52 und 2.53 sind gering und im <a href="#changelog-253">Changelog 2.52 → 2.53</a> einzeln aufgeführt, die zwischen 2.49 und 2.52 im <a href="#changelog">Changelog 2.49 → 2.52</a>.</p>
+<p>Dass die beiden Umgebungen unter <code>latest</code> auf demselben Stand sind, lässt sich auch an ihren Beschreibungen ablesen (geprüft am 02.12.2026): Die WADL-Beschreibungen aller elf Services sind bis auf die Basis-URL <strong>identisch</strong>, und das Schema <code>rest-2.53.xsd</code> ist in beiden Umgebungen Byte für Byte dasselbe (352.238&nbsp;Bytes, gleiche Prüfsumme). Die höchste Versionsangabe, die eine WADL unter <code>latest</code> an einem Parameter führt, ist <code>2.53</code> – einen neueren Dialekt hält derzeit keine der beiden Umgebungen bereit. Schemata älterer Stände liegen unter <code>latest</code> nicht mehr: <code>rest-2.52.xsd</code> antwortet mit <code>404</code>.</p>
 
 <h3><code>latest</code> und <code>previous</code> im Pfad</h3>
-<p>Unter <code>previous</code> hält jede Umgebung den vorherigen Versionsstand bereit – derzeit in beiden Fällen die Dialektversion <strong>2.49</strong>, dieselbe, die die alte Schnittstelle <code>fahrinfo.vbb.de/restproxy</code> spricht. Geprüft am 12.11.2026:</p>
+<p>Unter <code>previous</code> hält jede Umgebung den vorherigen Versionsstand bereit – derzeit in beiden Fällen die Dialektversion <strong>2.49</strong>. Geprüft am 02.12.2026:</p>
 <ul>
-  <li>Die WADL-Beschreibungen aller elf Services sind unter <code>/previous</code> in beiden Umgebungen bis auf die Basis-URL <strong>identisch</strong>. Beim ersten Vergleich unterschied sich noch der Patch-Stand des Servers (<code>2.49.2</code> produktiv, <code>2.49.5</code> im Demosystem); seit der Anhebung des Produktivsystems melden beide <code>2.49.5</code> (geprüft am 23.11.2026, am 26.11.2026 erneut bestätigt).</li>
-  <li>Das XML-Schema <code>rest-2.49.xsd</code> ist unter <code>vbb.hafas.cloud/…/previous</code>, unter <code>vbb.demo.hafas.cloud/…/previous</code> und auf der alten Schnittstelle <strong>Byte für Byte dasselbe</strong> (342.955 Bytes, gleiche Prüfsumme – am 26.11.2026 erneut bestätigt).</li>
+  <li>Die WADL-Beschreibungen aller elf Services sind unter <code>/previous</code> in beiden Umgebungen bis auf die Basis-URL <strong>identisch</strong>, und beide melden denselben Patch-Stand <code>2.49.7</code>.</li>
+  <li>Das XML-Schema <code>rest-2.49.xsd</code> ist unter <code>vbb.hafas.cloud/…/previous</code> und unter <code>vbb.demo.hafas.cloud/…/previous</code> <strong>Byte für Byte dasselbe</strong> (342.955 Bytes, gleiche Prüfsumme).</li>
   <li><code>format=jsonp</code> und <code>jsonpCallback</code> gibt es unter <code>/previous</code> noch; unter <code>/latest</code> sind sie <a href="#changelog">entfallen</a>.</li>
   <li>Die Parameter der Versionen 2.5x fehlen unter <code>/previous</code>: <code>globallineids</code>, <code>operators</code> in <code>location.name</code>, <code>duration</code> in <code>location.nearbystops</code>, <code>meta</code> in <code>recon</code> und <code>operatorGlobalIds</code>. Umgekehrt kennt <code>himsearch</code> dort noch <code>affectedJourneyMode</code> und <code>affectedJourneyStopMode</code>.</li>
-  <li><code>datainfo</code> führt die WADL auch unter <code>/previous</code>, obwohl es den Service auf der alten Schnittstelle nicht gibt.</li>
 </ul>
 <div class="note warn">
 <p><strong>Der Pfad ist keine Versionsangabe.</strong> <code>latest</code> und <code>previous</code> zeigen auf wechselnde Stände: Was heute unter <code>latest</code> liegt, rückt beim nächsten Versionssprung der Umgebung nach <code>previous</code> – so wie es 2.49 und zuletzt 2.52 im Produktivsystem ergangen ist. Wenn Ihre Anwendung auf eine bestimmte Dialektversion angewiesen ist, prüfen Sie <code>dialectVersion</code> in der Antwort, statt sich auf den Pfad zu verlassen.</p>
 </div>
 <div class="note">
-<p><strong>Gleicher Dialekt, andere Installation.</strong> <code>/previous</code> spricht zwar 2.49, läuft aber auf der neuen Installation und damit auf deren Datenbestand. Ob die Antworten dort denen der alten Schnittstelle entsprechen – etwa bei der <a href="#ids">Haltestellen-Hierarchie</a> –, ist nicht geprüft. Verlassen Sie sich nicht ungeprüft darauf. Wie lange <code>/previous</code> verfügbar bleibt, ist nicht zugesagt; klären Sie das vor einem produktiven Einsatz mit <a href="mailto:api@vbb.de">api@vbb.de</a>.</p>
+<p><strong><code>/previous</code> ist eine Rückfallebene, keine Dauerlösung.</strong> Der Pfad spricht zwar den Dialekt 2.49, läuft aber auf dem neuen System und damit auf dessen Datenbestand: Antworten können sich inhaltlich von dem unterscheiden, was eine 2.49-Anwendung bisher gesehen hat – etwa bei der <a href="#ids">Haltestellen-Hierarchie</a>. Wie lange <code>/previous</code> verfügbar bleibt, ist nicht zugesagt. Planen Sie den Umstieg auf <code>/latest</code> ein und klären Sie einen längeren Einsatz von <code>/previous</code> vorab mit <a href="mailto:api@vbb.de">api@vbb.de</a>.</p>
 </div>
 
 <h3 id="versionspfade">Versionsnummern im Pfad funktionieren nicht</h3>
-<p>Auf der neuen Schnittstelle sind <code>latest</code> und <code>previous</code> die <strong>einzigen</strong> gültigen Versionspfade. Eine Dialektversion als Pfadbestandteil – <code>…/api/fahrinfo/2.53/…</code> oder <code>…/api/fahrinfo/2.49/…</code> – wird nicht bedient, und zwar auch dann nicht, wenn genau diese Version unter <code>latest</code> bzw. <code>previous</code> läuft. Schicken Sie Ihre Anfragen deshalb ausschließlich an <code>/latest</code> oder <code>/previous</code>.</p>
-<p>Das ist vor allem für Bestandslinks wichtig: Die alte Schnittstelle kennt Versionspfade sehr wohl, und ihre Service-Übersicht verweist sogar ausdrücklich auf <code>…/restproxy/2.49/{service}?wadl</code>. Wer solche URLs übernimmt und nur den Host austauscht, bekommt keine Fehlermeldung der Schnittstelle, sondern eine des Webservers. Geprüft am 26.11.2026:</p>
+<p><code>latest</code> und <code>previous</code> sind die <strong>einzigen</strong> gültigen Versionspfade. Eine Dialektversion als Pfadbestandteil – <code>…/api/fahrinfo/2.53/…</code> oder <code>…/api/fahrinfo/2.49/…</code> – wird nicht bedient, und zwar auch dann nicht, wenn genau diese Version unter <code>latest</code> bzw. <code>previous</code> läuft. Schicken Sie Ihre Anfragen deshalb ausschließlich an <code>/latest</code> oder <code>/previous</code>.</p>
+<p>Das ist vor allem für Bestandslinks wichtig: Ältere Anwendungen und Dokumente führen häufig URLs mit Versionsnummer im Pfad. Wer solche URLs übernimmt und nur den Host austauscht, bekommt keine Fehlermeldung der Schnittstelle, sondern eine des Webservers. Geprüft am 02.12.2026:</p>
 <div class="tbl"><table>
 <thead><tr><th>Angefragter Pfad</th><th>Produktivsystem<br><code>vbb.hafas.cloud</code></th><th>Demosystem<br><code>vbb.demo.hafas.cloud</code></th></tr></thead>
 <tbody>
@@ -359,7 +359,6 @@ dl.kv dd { margin: 0; min-width: 0; }
 <tr><td><code>/api/fahrinfo/previous/{service}</code></td><td colspan="2">Antwort der Schnittstelle – der richtige Weg</td></tr>
 <tr><td><code>/api/fahrinfo/2.53/{service}</code></td><td><code>404</code>, HTML-Seite des Webservers</td><td><code>401</code> ohne Rumpf, <code>WWW-Authenticate: Basic</code></td></tr>
 <tr><td><code>/api/fahrinfo/2.49/{service}</code></td><td><code>404</code>, HTML-Seite des Webservers</td><td><code>401</code> ohne Rumpf, <code>WWW-Authenticate: Basic</code></td></tr>
-<tr><td class="wrap">alte Schnittstelle <code>fahrinfo.vbb.de/restproxy/2.49/{service}</code></td><td colspan="2">antwortet noch, entfällt aber mit der <a href="#termine">Abschaltung am 30.11.2026</a></td></tr>
 </tbody></table></div>
 <p>Beide Fehlerbilder sehen nach etwas anderem aus, als sie sind. Das <code>404</code> des Produktivsystems kommt vom Webserver, nicht von HAFAS: Es trägt <code>Content-Type: text/html</code> und weder <code>serverVersion</code> und <code>dialectVersion</code> noch einen <code>errorCode</code>. Fehlerbehandlungen, die jede Antwort als XML oder JSON der Schnittstelle lesen, laufen hier ins Leere – prüfen Sie den <code>Content-Type</code>, bevor Sie parsen. Das leere <code>401</code> des Demosystems wiederum sieht nach einem Problem mit der Zugangskennung aus, ist aber ebenfalls nur eine unbekannte URL; ein echtes <code>401</code> der Schnittstelle trägt immer einen Rumpf mit <code>errorCode: "API_AUTH"</code>.</p>
 <div class="note warn">
@@ -369,7 +368,7 @@ dl.kv dd { margin: 0; min-width: 0; }
 <h3>Die Version einer Umgebung selbst feststellen</h3>
 <p>Jede Antwort nennt <code>serverVersion</code> und <code>dialectVersion</code> – auch jede Fehlerantwort. Für eine schnelle Prüfung genügt deshalb eine Anfrage ganz ohne Kennung:</p>
 <div class="code"><div class="lbl">Anfrage<button class="copy" type="button">Kopieren</button></div><pre>curl "https://vbb.demo.hafas.cloud/api/fahrinfo/latest/datainfo?format=json"</pre></div>
-<div class="code"><div class="lbl">Antwort (HTTP 400, umbrochen)</div><pre>&lt;Error serverVersion="2.53.1" dialectVersion="2.53"
+<div class="code"><div class="lbl">Antwort (HTTP 400, umbrochen)</div><pre>&lt;Error serverVersion="2.53.2" dialectVersion="2.53"
        errorCode="API_PARAM"
        errorText="Missing value for required param accessId"
        requestId="default-request-id"
@@ -380,7 +379,7 @@ dl.kv dd { margin: 0; min-width: 0; }
 <div class="note"><p><strong>Das Demosystem ersetzt das Produktivsystem nicht.</strong> Es hat strengere Anfragelimits, kann für Tests neu gestartet oder auf einen neuen Stand gehoben werden und ist nicht für den Dauerbetrieb gedacht. Anwendungen, die andere Menschen nutzen, gehören auf das Produktivsystem.</p></div>
 
 <h2 id="auth">Authentifizierung und Zugang</h2>
-<p>Jede Anfrage an einen Datendienst muss die persönliche Zugangskennung im Query-Parameter <code>accessId</code> enthalten (max. 128 Zeichen). Bestehende Kennungen aus der Version 2.49 gelten auch für die neue Schnittstelle.</p>
+<p>Jede Anfrage an einen Datendienst muss die persönliche Zugangskennung im Query-Parameter <code>accessId</code> enthalten (max. 128 Zeichen). Kennungen, die vor dem Umzug ausgegeben wurden, gelten unverändert weiter; eine neue Kennung ist dafür nicht nötig.</p>
 <h3 id="zugang">Zugang beantragen</h3>
 <p>Der Zugang erfolgt in zwei Stufen: Zum Entwickeln und Testen erhalten Sie eine Kennung für das Demosystem, für den laufenden Betrieb Ihrer Anwendung den Zugang zum Produktivsystem.</p>
 <div class="tbl"><table>
@@ -441,7 +440,7 @@ dl.kv dd { margin: 0; min-width: 0; }
 <div class="tbl"><table>
 <thead><tr><th>Art</th><th>Format</th><th>Beispiel</th></tr></thead>
 <tbody>
-<tr><td>Datum</td><td><code>YYYY-MM-DD</code></td><td><code>date=2026-11-03</code></td></tr>
+<tr><td>Datum</td><td><code>YYYY-MM-DD</code></td><td><code>date=2026-12-03</code></td></tr>
 <tr><td>Uhrzeit</td><td><code>hh:mm[:ss]</code>, 24&nbsp;h, Sekunden werden ignoriert</td><td><code>time=07:45</code></td></tr>
 <tr><td>Zeitzone</td><td>Alle Zeiten sind lokale Zeit Europe/Berlin</td><td><code>"time":"09:52:00"</code></td></tr>
 <tr><td>Dauer (Antwort)</td><td>ISO 8601</td><td><code>"duration":"PT12M"</code></td></tr>
@@ -456,10 +455,10 @@ dl.kv dd { margin: 0; min-width: 0; }
 <h3>Antwortformat</h3>
 <p>Jede erfolgreiche JSON-Antwort enthält neben den Nutzdaten diese Metadaten:</p>
 <div class="code"><div class="lbl">Metadaten (Auszug)</div><pre>{
-  "TechnicalMessages": { "TechnicalMessage": [ { "key": "requestTime", "value": "2026-11-03 09:49:46" } ] },
-  "serverVersion": "2.53.1",
+  "TechnicalMessages": { "TechnicalMessage": [ { "key": "requestTime", "value": "2026-12-02 09:49:46" } ] },
+  "serverVersion": "2.53.2",
   "dialectVersion": "2.53",
-  "planRtTs": "2026-11-03T09:49:24.000+01:00"
+  "planRtTs": "2026-12-02T09:49:24.000+01:00"
 }</pre></div>
 <p><code>planRtTs</code> ist der Zeitstempel des zuletzt eingespielten Echtzeitstands. Listen erscheinen in JSON immer als Array, auch bei nur einem Element. Felder ohne Wert werden weggelassen, nicht als <code>null</code> geliefert; behandeln Sie daher jedes Feld als optional.</p>
 <p>Jede Antwort trägt außerdem einen Header <code>X-Request-ID</code>. Geben Sie diesen Wert bei Supportanfragen an.</p>
@@ -526,7 +525,7 @@ dl.kv dd { margin: 0; min-width: 0; }
 <p>Der Filter <code>categories</code> arbeitet mit den Kategorie-Codes (<code>catOut</code>), z.&nbsp;B. <code>categories=!Bus</code> für alles außer Bus. Linienfarben einzelner Linien (z.&nbsp;B. S3 <code>#0066AD</code>) stehen pro Produkt in <code>icon.backgroundColor</code>.</p>
 
 <h2 id="betreiber">Verkehrsunternehmen</h2>
-<p>Der Filter <code>operators</code> akzeptiert das Kürzel (<code>nameS</code>) oder den vollen Namen. Die numerische <code>id</code> wird nicht als Filterwert erkannt. Die aktuelle Liste liefert <a href="#datainfo"><code>datainfo</code></a>; Stand 03.11.2026:</p>
+<p>Der Filter <code>operators</code> akzeptiert das Kürzel (<code>nameS</code>) oder den vollen Namen. Die numerische <code>id</code> wird nicht als Filterwert erkannt. Die aktuelle Liste liefert <a href="#datainfo"><code>datainfo</code></a>; Stand 02.12.2026 – 38 Unternehmen, gegenüber dem Stand vor dem Umzug unverändert:</p>
 <div class="tbl"><table>
 <thead><tr><th>Kürzel</th><th>Name</th><th>Kürzel</th><th>Name</th></tr></thead>
 <tbody>
@@ -556,7 +555,7 @@ dl.kv dd { margin: 0; min-width: 0; }
 <div class="code"><div class="lbl">Nur Fahrten eines Unternehmens<button class="copy" type="button">Kopieren</button></div><pre>…/departureBoard?accessId=$ACCESS_ID&amp;id=900100003&amp;format=json
    &amp;operatorGlobalIds=A%C3%97<i>&lt;globale-ID-aus-datainfo&gt;</i></pre></div>
 <p>Mehrere IDs trennen Sie durch Komma, ein vorangestelltes <code>!</code> schließt ein Unternehmen aus, der Wert darf höchstens 1024&nbsp;Zeichen lang sein. Das Typpräfix (getrennt durch <code>×</code>, U+00D7, URL-kodiert <code>%C3%97</code>) ist hier – anders als bei <code>globallineids</code> – laut WADL optional.</p>
-<div class="note"><p><strong>Vorher nachsehen.</strong> Welche globalen IDs ein Unternehmen hat und ob das Feld in Ihrer Umgebung überhaupt befüllt ist, zeigt eine Abfrage von <a href="#datainfo"><code>datainfo</code></a>. Das Feld gehört zu den Schema-Erweiterungen, die noch nicht überall gefüllt sind. Den Filter selbst kennen seit der Anhebung des Produktivsystems auf 2.53 <a href="#systeme">beide Umgebungen</a>; unter <code>previous</code> (2.49) wird er stillschweigend ignoriert und Sie erhalten ein ungefiltertes Ergebnis. Für den Alltag bleibt <code>operators</code> mit Kürzel oder Name die einfachere Wahl.</p></div>
+<div class="note"><p><strong>Derzeit ohne Nutzen: das Feld ist leer.</strong> In <code>datainfo</code> trägt am 02.12.2026 <strong>kein</strong> Unternehmen eine globale ID – <code>globalId</code> gehört zu den Schema-Erweiterungen, die noch nicht befüllt sind. Den Filter kennen zwar <a href="#systeme">beide Umgebungen</a> unter <code>latest</code>, filtern lässt sich damit aber erst, wenn das Feld Werte hat; unter <code>previous</code> (2.49) wird er stillschweigend ignoriert und Sie erhalten ein ungefiltertes Ergebnis. Prüfen Sie den Stand mit einer Abfrage von <a href="#datainfo"><code>datainfo</code></a>. Für den Alltag ist <code>operators</code> mit Kürzel oder Name die richtige Wahl.</p></div>
 
 <h2 id="echtzeit">Echtzeit</h2>
 <p>Wo Echtzeitdaten vorliegen, stehen sie neben den Solldaten in Feldern mit Präfix <code>rt</code>:</p>
@@ -575,6 +574,22 @@ dl.kv dd { margin: 0; min-width: 0; }
   <li>Mit <code>rtMode</code> steuern Sie die Echtzeitberücksichtigung: <code>OFF</code> (reiner Fahrplan), <code>SERVER_DEFAULT</code>, bei <code>trip</code>/<code>journeyDetail</code> zusätzlich <code>FULL</code>, <code>INFOS</code>, <code>REALTIME</code>.</li>
 </ul>
 <p>Tafeln berücksichtigen verspätete Fahrten: Eine um 09:46 geplante, auf 09:52 verspätete Abfahrt erscheint auch bei einer Anfrage um 09:50.</p>
+
+<h3 id="auslastung">Auslastung <span class="badge b-new">seit 30.11.2026</span></h3>
+<p>Abfahrten, Ankünfte, Fahrtabschnitte und Fahrtverläufe tragen die erwartete Auslastung als Liste <code>Occupancy</code> – je Wagenklasse ein Eintrag. Mit dem Umzug auf das neue System ist diese Anbindung in Betrieb gegangen; vorher fehlte das Feld.</p>
+<div class="code"><div class="lbl">Occupancy an einer Abfahrt</div><pre>"Occupancy": [
+  { "name": "FIRST",  "s": "M", "raw": 12, "vRt": 0 },
+  { "name": "SECOND", "s": "M", "raw": 12, "vRt": 0 }
+]</pre></div>
+<div class="tbl"><table>
+<thead><tr><th>Feld</th><th>Bedeutung</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td>Wagenklasse: <code>FIRST</code> oder <code>SECOND</code>. Im Nahverkehr tragen beide meist denselben Wert.</td></tr>
+<tr><td><code>s</code></td><td>Status für die Anzeige: <code>L</code> gering, <code>M</code> mittel, <code>H</code> hoch, <code>U</code> unbekannt, <code>NA</code> nicht verfügbar.</td></tr>
+<tr><td><code>raw</code></td><td>Rohwert hinter dem Status, nur zum Vergleich innerhalb einer Antwort geeignet.</td></tr>
+<tr><td><code>vRt</code></td><td><code>0</code>: Prognose aus Planwerten. Echtzeitwerte stehen in <code>sRt</code> und <code>rawRt</code>, sobald sie vorliegen.</td></tr>
+</tbody></table></div>
+<p>Stichprobe am 02.12.2026 an der Abfahrtstafel S+U Alexanderplatz (196 Abfahrten): 184 Abfahrten mit Auslastung, Werte <code>L</code> und <code>M</code>, Produkte S-Bahn, U-Bahn, Tram und Bus; <code>vRt</code> überall <code>0</code>. Behandeln Sie <code>Occupancy</code> deshalb als optional und als Prognose, nicht als Messwert – und blenden Sie die Anzeige bei <code>U</code> und <code>NA</code> aus.</p>
 <div class="note" id="gtfs-rt"><p><strong>Alternative: GTFS-Realtime-Feed.</strong> Wenn Sie Echtzeitdaten für das gesamte Netz brauchen, statt einzelne Tafeln, Verbindungen oder Fahrten abzufragen, nutzen Sie den GTFS-RT-Feed des VBB unter <a href="https://production.gtfsrt.vbb.de/data"><code>https://production.gtfsrt.vbb.de/data</code></a>. Er ergänzt den GTFS-Fahrplandatensatz des VBB um Echtzeitdaten. Den Fahrplandatensatz mit den reinen Solldaten laden Sie immer aktuell über <a href="https://vbb.de/gtfs"><code>vbb.de/gtfs</code></a>.</p>
 <ul>
   <li>Der Feed braucht keine Zugangskennung und steht unter der Lizenz CC-BY 4.0.</li>
@@ -658,7 +673,7 @@ dl.kv dd { margin: 0; min-width: 0; }
     { "StopLocation": { "extId": "900023172", "name": "S+U Zoologischer Garten/Jebensstr. (Berlin)", "products": 8, "isMainMast": true } },
     { "StopLocation": { "extId": "900066102", "name": "S Botanischer Garten (Berlin)", "products": 9, "isMainMast": true } }
   ],
-  "serverVersion": "2.53.1",
+  "serverVersion": "2.53.2",
   "dialectVersion": "2.53"
 }</pre></div>
 <div class="prose">
@@ -758,9 +773,9 @@ dl.kv dd { margin: 0; min-width: 0; }
       "lon": 13.411339,
       "lat": 52.521032,
       "time": "09:46:00",
-      "date": "2026-11-03",
+      "date": "2026-12-02",
       "rtTime": "09:52:00",
-      "rtDate": "2026-11-03",
+      "rtDate": "2026-12-02",
       "prognosisType": "PROGNOSED",
       "track": "Pos. 15",
       "platform": { "type": "PL", "text": "Pos. 15" },
@@ -769,7 +784,7 @@ dl.kv dd { margin: 0; min-width: 0; }
       "reachable": true,
       "entry": true,
       "JourneyStatus": "P",
-      "JourneyDetailRef": { "ref": "1|76836|0|86|3112026" },
+      "JourneyDetailRef": { "ref": "1|76836|0|86|2122026" },
       "ProductAtStop": {
         "name": "M4",
         "displayNumber": "M4",
@@ -782,6 +797,10 @@ dl.kv dd { margin: 0; min-width: 0; }
         "operator": "Berliner Verkehrsbetriebe",
         "icon": { "backgroundColor": { "hex": "#CC0000" }, "foregroundColor": { "hex": "#FFFFFF" } }
       },
+      "Occupancy": [
+        { "name": "FIRST", "s": "L", "raw": 11, "vRt": 0 },
+        { "name": "SECOND", "s": "L", "raw": 11, "vRt": 0 }
+      ],
       "Notes": { "Note": [
         { "key": "FB", "type": "A", "value": "Fahrradmitnahme möglich", "priority": 350 },
         { "key": "bf", "type": "A", "value": "barrierefrei", "priority": 920 },
@@ -789,15 +808,16 @@ dl.kv dd { margin: 0; min-width: 0; }
       ] }
     }
   ],
-  "serverVersion": "2.53.1",
+  "serverVersion": "2.53.2",
   "dialectVersion": "2.53",
-  "planRtTs": "2026-11-03T09:49:24.000+01:00"
+  "planRtTs": "2026-12-02T09:49:24.000+01:00"
 }</pre></div>
 <div class="prose">
 <ul>
   <li>Mit der ID einer Haltestelle (<code>900100003</code>) enthält die Tafel alle Steige des Knotens, auch Tram- und Busstationen in der Umgebung, sofern sie zur Haltestelle gehören. Für einen einzelnen Bahnsteig fragen Sie die Haltepunkt-ID mit <code>type=DEP_MAST</code> ab.</li>
   <li><code>JourneyDetailRef.ref</code> verwenden Sie für <a href="#journeydetail"><code>journeyDetail</code></a>.</li>
   <li>Sortiert wird nach Sollzeit. Wer nach tatsächlicher Abfahrt sortieren möchte, sortiert clientseitig nach <code>rtTime</code> (falls vorhanden, sonst <code>time</code>).</li>
+  <li>Hinweistexte kommen in der mit <code>lang</code> gewählten Sprache; mit <code>lang=en</code> steht dort „Handicap accessible“ statt „barrierefrei“.</li>
 </ul>
 </div>
 
@@ -810,7 +830,7 @@ dl.kv dd { margin: 0; min-width: 0; }
   <li><code>type</code>: <code>ARR</code> (Standard), <code>ARR_MAST</code>, <code>ARR_STATION</code>, <code>ARR_EQUIVS</code>.</li>
   <li>Die Antwort enthält <code>Arrival[]</code> statt <code>Departure[]</code>; statt <code>direction</code> steht die Herkunft in <code>origin</code>.</li>
   <li>Der Parameter <code>direction</code> filtert hier auf Fahrten, die von der angegebenen Haltestelle kommen.</li>
-  <li>Wie die Abfahrtstafel kennt auch die Ankunftstafel ab 2.53 den Filter <code>operatorGlobalIds</code> – derzeit also nur im <a href="#systeme">Demosystem</a>.</li>
+  <li>Wie die Abfahrtstafel kennt auch die Ankunftstafel ab 2.53 den Filter <code>operatorGlobalIds</code>, in <a href="#systeme">beiden Umgebungen</a> unter <code>latest</code>.</li>
 </ul>
 </div>
 <div class="code"><div class="lbl">Beispielanfrage<button class="copy" type="button">Kopieren</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/arrivalBoard?accessId=$ACCESS_ID&amp;id=900100003&amp;duration=30&amp;maxJourneys=3&amp;format=json"</pre></div>
@@ -822,14 +842,14 @@ dl.kv dd { margin: 0; min-width: 0; }
       "stopExtId": "300306026",
       "mainMastExtId": "900100026",
       "time": "09:46:00",
-      "date": "2026-11-03",
+      "date": "2026-12-02",
       "rtTime": "09:52:00",
-      "rtDate": "2026-11-03",
+      "rtDate": "2026-12-02",
       "track": "Pos. 15",
       "origin": "Zingster Str. (Berlin)",
       "reachable": true,
       "entry": true,
-      "JourneyDetailRef": { "ref": "1|76836|0|86|3112026" },
+      "JourneyDetailRef": { "ref": "1|76836|0|86|2122026" },
       "ProductAtStop": { "name": "M4", "catOut": "Tram", "cls": "4", "operatorCode": "BVG" }
     }
   ]
@@ -925,7 +945,7 @@ dl.kv dd { margin: 0; min-width: 0; }
       "idx": 0,
       "tripId": "C-0",
       "duration": "PT51M",
-      "Origin": { "name": "Brandenburger Tor", "type": "ADR", "time": "09:57:00", "date": "2026-11-03" },
+      "Origin": { "name": "Brandenburger Tor", "type": "ADR", "time": "09:57:00", "date": "2026-12-02" },
       "Destination": { "name": "52.390600, 13.064500", "type": "ADR", "time": "10:48:00" },
       "LegList": { "Leg": [
         { "type": "WALK", "name": "Fußweg", "dist": 295, "duration": "PT4M",
@@ -935,7 +955,7 @@ dl.kv dd { margin: 0; min-width: 0; }
         { "type": "JNY", "name": "S26", "direction": "S Blankenburg (Berlin)", "duration": "PT1M",
           "Origin":      { "name": "S+U Brandenburger Tor (Berlin)", "extId": "300223072", "time": "10:01:00", "track": "2" },
           "Destination": { "name": "S+U Friedrichstr. Bhf (Berlin)", "extId": "300005612", "time": "10:02:00" },
-          "JourneyDetailRef": { "ref": "1|8579|6|86|3112026|C:B" },
+          "JourneyDetailRef": { "ref": "1|8579|6|86|2122026|C:B" },
           "Product": [ { "name": "S26", "catOut": "S", "cls": "1", "LineInfo": { "GlobalIds": [ "…" ] } } ],
           "minimumChangeDuration": "PT0S" },
         { "type": "WALK", "name": "Fußweg", "dist": 81, "duration": "PT2M",
@@ -944,7 +964,7 @@ dl.kv dd { margin: 0; min-width: 0; }
         { "type": "JNY", "name": "S7", "direction": "S Potsdam Hauptbahnhof", "duration": "PT38M",
           "Origin": { "extId": "300005466", "time": "10:04:00", "track": "6" },
           "Destination": { "name": "S Potsdam Hauptbahnhof", "extId": "300501057", "time": "10:42:00" },
-          "JourneyDetailRef": { "ref": "1|4700|0|86|3112026|C:B" } },
+          "JourneyDetailRef": { "ref": "1|4700|0|86|2122026|C:B" } },
         { "type": "WALK", "name": "Fußweg", "dist": 296, "duration": "PT6M" }
       ] },
       "TariffResult": { "fareSetItem": [
@@ -962,7 +982,7 @@ dl.kv dd { margin: 0; min-width: 0; }
   ],
   "scrB": "3|OB|MTµ14µ16433µ…",
   "scrF": "3|OF|MTµ14µ16438µ…",
-  "serverVersion": "2.53.1",
+  "serverVersion": "2.53.2",
   "dialectVersion": "2.53"
 }</pre></div>
 <div class="prose">
@@ -1034,7 +1054,7 @@ dl.kv dd { margin: 0; min-width: 0; }
     "idx": 0, "tripId": "C-0", "duration": "PT38M", "dist": 2708,
     "LegList": { "Leg": [ {
       "type": "WALK", "name": "Fußweg", "duration": "PT38M", "dist": 2708,
-      "Origin":      { "name": "52.516300, 13.377700", "type": "ADR", "time": "09:00:00", "date": "2026-11-04" },
+      "Origin":      { "name": "52.516300, 13.377700", "type": "ADR", "time": "09:00:00", "date": "2026-12-03" },
       "Destination": { "name": "52.521900, 13.413200", "type": "ADR", "time": "09:38:00" },
       "GisRef": { "ref": "¶G|1|G@F|A=2@O=52.516300, 13.377700@…" },
       "GisRoute": { "dist": 2708, "durS": "PT38M", "seg": [
@@ -1049,8 +1069,8 @@ dl.kv dd { margin: 0; min-width: 0; }
   } ]
 }</pre></div>
 <div class="prose">
-<p><code>man</code> ist der Manöver-Code (<code>FR</code> Start, <code>RI</code>/<code>LE</code> rechts/links, <code>HR</code>/<code>HL</code> leicht rechts/links, <code>TO</code> Ankunft), <code>manTx</code> der anzeigbare Text, <code>dist</code> die Länge bis zur nächsten Anweisung in Metern und <code>ori</code> die Himmelsrichtung. Mit <code>poly=1</code> erhalten Sie zusätzlich die Linie für die Kartendarstellung.</p>
-<div class="note warn"><p><strong>Radrouten: ja, Rad als Zubringer: nein.</strong> Reine Radrouten funktionieren seit November 2026 wieder: <code>ivOnly=1&amp;totalBike=1&amp;totalWalk=0</code> liefert einen Abschnitt vom Typ <code>BIKE</code>, <code>ivOnly=1</code> allein Fußweg und Radroute nebeneinander. Das Rad als Zu- oder Abbringer zum ÖPNV dagegen nicht: <code>destBike=1</code> liefert nur Fußwege, und <code>originBike=1</code> endet in <code>HTTP 500</code>. Siehe <a href="#bekannte-fehler">Bekannte Fehler</a>.</p></div>
+<p><code>man</code> ist der Manöver-Code (<code>FR</code> Start, <code>RI</code>/<code>LE</code> rechts/links, <code>HR</code>/<code>HL</code> leicht rechts/links, <code>TO</code> Ankunft), <code>manTx</code> der anzeigbare Text, <code>dist</code> die Länge bis zur nächsten Anweisung in Metern und <code>ori</code> die Himmelsrichtung. Die Anweisungstexte kommen in der mit <code>lang</code> gewählten Sprache. Mit <code>poly=1</code> erhalten Sie zusätzlich die Linie für die Kartendarstellung.</p>
+<div class="note warn"><p><strong>Radrouten: ja, Rad als Zubringer: nein.</strong> Reine Radrouten funktionieren: <code>ivOnly=1&amp;totalBike=1&amp;totalWalk=0</code> liefert einen Abschnitt vom Typ <code>BIKE</code> (Stichprobe am 02.12.2026: Brandenburger Tor – Alexanderplatz, 2.811&nbsp;m in 16&nbsp;Minuten), <code>ivOnly=1</code> allein Fußweg und Radroute nebeneinander. Das Rad als Zu- oder Abbringer zum ÖPNV dagegen nicht: <code>originBike=1</code> und <code>destBike=1</code> werden stillschweigend ignoriert – die Antwort enthält keinen <code>BIKE</code>-Abschnitt, aber auch keinen Fehler. Der frühere <code>HTTP 500</code> bei <code>originBike=1</code> tritt nicht mehr auf. Siehe <a href="#bekannte-fehler">Bekannte Fehler</a>.</p></div>
 </div>
 
 <!-- ============================ journeyDetail ============================ -->
@@ -1068,10 +1088,10 @@ dl.kv dd { margin: 0; min-width: 0; }
 <tr><td><code>showPassingPoints</code></td><td>bool</td><td>false</td><td>Auch Durchfahrten ohne Halt.</td></tr>
 <tr><td><code>rtMode</code>, <code>baim</code></td><td></td><td></td><td>Wie bei <a href="#trip"><code>trip</code></a>.</td></tr>
 </tbody></table></div>
-<div class="code"><div class="lbl">Beispielanfrage<button class="copy" type="button">Kopieren</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/journeyDetail?accessId=$ACCESS_ID&amp;id=1%7C1954%7C5%7C86%7C3112026&amp;format=json"</pre></div>
+<div class="code"><div class="lbl">Beispielanfrage<button class="copy" type="button">Kopieren</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/journeyDetail?accessId=$ACCESS_ID&amp;id=1%7C1954%7C5%7C86%7C2122026&amp;format=json"</pre></div>
 <div class="code"><div class="lbl">Beispielantwort (gekürzt)</div><pre>{
-  "ref": "1|1954|5|86|3112026|C:B",
-  "dayOfOperation": "2026-11-03",
+  "ref": "1|1954|5|86|2122026|C:B",
+  "dayOfOperation": "2026-12-02",
   "reachable": true,
   "JourneyStatus": "P",
   "Directions": { "Direction": [ { "value": "S Spandau Bhf (Berlin)", "flag": "1", "routeIdxFrom": 0, "routeIdxTo": 29 } ] },
@@ -1086,13 +1106,13 @@ dl.kv dd { margin: 0; min-width: 0; }
     { "name": "S Spandau Bhf (Berlin)", "routeIdx": 29, "arrTime": "10:26:00" }
   ] },
   "ServiceDays": [ {
-    "planningPeriodBegin": "2026-10-25", "planningPeriodEnd": "2027-12-11",
-    "sDaysR": "nicht täglich", "sDaysI": "3. bis 25. Nov 2026 Mo - Fr",
+    "planningPeriodBegin": "2026-11-28", "planningPeriodEnd": "2027-12-11",
+    "sDaysR": "nicht täglich", "sDaysI": "2. bis 24. Dez 2026 Mo - Fr",
     "sDaysB": "1CF9F3E70000…"
   } ]
 }</pre></div>
 <div class="prose">
-<div class="note warn"><p><strong>Referenzen sind nicht dauerhaft.</strong> <code>JourneyDetailRef.ref</code> gilt nur für den Betriebstag und den aktuellen Datenstand und ist nicht zwischen Systemen austauschbar. Referenzen aus der alten Schnittstelle 2.49 werden mit <code>400 SVC_PARAM</code> abgelehnt. Holen Sie die Referenz immer frisch aus einer aktuellen Antwort.</p></div>
+<div class="note warn"><p><strong>Referenzen sind nicht dauerhaft.</strong> <code>JourneyDetailRef.ref</code> gilt nur für den Betriebstag und den aktuellen Datenstand und ist nicht zwischen Systemen austauschbar. Referenzen im Format des Dialekts 2.49 – etwa aus <code>/previous</code> oder aus gespeicherten Daten – werden unter <code>/latest</code> mit <code>400 SVC_PARAM</code> abgelehnt. Holen Sie die Referenz immer frisch aus einer aktuellen Antwort.</p></div>
 </div>
 
 <!-- ============================ gisroute ============================ -->
@@ -1152,7 +1172,7 @@ dl.kv dd { margin: 0; min-width: 0; }
     "direction": "S Spandau Bhf (Berlin)",
     "lon": 13.400831, "lat": 52.522407,
     "trainCategory": "S-4",
-    "JourneyDetailRef": { "ref": "1|1954|5|86|3112026" },
+    "JourneyDetailRef": { "ref": "1|1954|5|86|2122026" },
     "Product": { "name": "S3", "catOut": "S", "lineId": "de:VBB:11000000|S-Bahn|S3:S3-B" },
     "JourneyPath": { "JourneyPathItem": [
       { "progressInTime": 0,    "progressInPercent": 10, "dirGeo": 16, "state": "O",
@@ -1162,7 +1182,7 @@ dl.kv dd { margin: 0; min-width: 0; }
     ] },
     "Stops": { "Stop": [ { "name": "S Erkner Bhf", "depTime": "09:14:00" }, "…" ] }
   } ],
-  "planningPeriodBegin": "2026-10-25",
+  "planningPeriodBegin": "2026-11-28",
   "planningPeriodEnd": "2027-12-11"
 }</pre></div>
 <div class="prose">
@@ -1202,10 +1222,10 @@ dl.kv dd { margin: 0; min-width: 0; }
 <tr><td><code>affectedJourneyMode</code>, <code>affectedJourneyStopMode</code></td><td>string</td><td>–</td><td>Ausgabe betroffener Fahrten und ihrer Halte. <strong>Ab 2.53 entfallen</strong>, unter <code>latest</code> also in <a href="#systeme">beiden Umgebungen</a> nicht mehr vorhanden – siehe <a href="#changelog-253">Changelog 2.52 → 2.53</a>.</td></tr>
 <tr><td><code>poly</code>, <code>polyEnc</code></td><td></td><td>false</td><td>Geometrie betroffener Abschnitte.</td></tr>
 </tbody></table></div>
-<div class="code"><div class="lbl">Beispielanfrage: Meldungen zur S3 im November<button class="copy" type="button">Kopieren</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/himsearch?accessId=$ACCESS_ID&amp;lines=S3&amp;dateB=2026-11-03&amp;dateE=2026-11-30&amp;orderBy=PRIO_DESC&amp;format=json"</pre></div>
+<div class="code"><div class="lbl">Beispielanfrage: Meldungen zur S3 im Dezember<button class="copy" type="button">Kopieren</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/himsearch?accessId=$ACCESS_ID&amp;lines=S3&amp;dateB=2026-12-02&amp;dateE=2026-12-31&amp;orderBy=PRIO_DESC&amp;format=json"</pre></div>
 <div class="code"><div class="lbl">Beispielantwort (gekürzt, eine Meldung)</div><pre>{
   "Message": [ {
-    "id": "HIM_FREETEXT_351247",
+    "id": "HIM_FREETEXT_355023",
     "act": true,
     "head": "Bauarbeiten.",
     "text": "Der Zug fällt zwischen Bad Schandau und Schöna aus. Bitte prüfen Sie Ihre Reiseverbindung kurz vor der Abfahrt des Zuges.",
@@ -1214,17 +1234,17 @@ dl.kv dd { margin: 0; min-width: 0; }
     "messageCategory": [ { "id": 1, "name": "Baustelle" } ],
     "priority": 5,
     "icon": "him_gen_constr",
-    "sDate": "2026-11-03", "sTime": "06:47:00",
-    "eDate": "2026-11-05", "eTime": "19:25:00",
-    "modDate": "2026-07-21", "modTime": "22:08:42",
-    "channel": [ { "name": "TIMETABLE", "validFromDate": "2026-07-21", "validToDate": "2026-11-05" } ],
+    "sDate": "2026-12-02", "sTime": "06:47:00",
+    "eDate": "2026-12-09", "eTime": "19:25:00",
+    "modDate": "2026-11-21", "modTime": "22:08:42",
+    "channel": [ { "name": "TIMETABLE", "validFromDate": "2026-11-21", "validToDate": "2026-12-09" } ],
     "affectedProduct": [ { "name": "S3", "cls": "1", "operatorCode": "DBS" } ],
     "affectedStops": { "StopLocation": [ { "extId": "900245026", "name": "Dahlewitz, Bahnhof" } ] },
-    "event": [ { "sDate": "2026-10-25", "eDate": "2026-11-05", "sTime": "06:47:00", "eTime": "19:25:00" } ]
+    "event": [ { "sDate": "2026-11-28", "eDate": "2026-12-09", "sTime": "06:47:00", "eTime": "19:25:00" } ]
   } ]
 }</pre></div>
 <div class="prose">
-<div class="note"><p><strong>Datenstand vor der Umstellung.</strong> Bis zum Wechsel am 30.11.2026 liefert <code>himsearch</code> nur eine Testmeldung. Die produktiven Störungsmeldungen werden zum Wechsel angeschlossen. Bis dahin liefert eine Anfrage wie oben im neuen System keine solchen Meldungen.</p></div>
+<div class="note info"><p><strong>Produktive Meldungen sind angeschlossen.</strong> Mit dem Umzug am 30.11.2026 liefert <code>himsearch</code> die echten Störungs- und Baustellenmeldungen; die Testmeldung aus der Aufbauphase ist weg. Stichprobe am 02.12.2026 im Produktivsystem: 488 Meldungen für den Zeitraum 02.–09.12.2026.</p></div>
 <div class="note warn"><p><strong>Immer filtern.</strong> Eine Anfrage ohne Filter liefert sämtliche aktiven Meldungen und kann mehrere Megabyte groß werden. Schränken Sie mindestens nach Linie, Haltestelle, Zeitraum oder Bounding Box ein.</p></div>
 </div>
 
@@ -1232,7 +1252,7 @@ dl.kv dd { margin: 0; min-width: 0; }
 <h2 id="datainfo">datainfo: Stammdaten der Installation <span class="badge b-new">neu</span></h2>
 <div class="endpoint"><span class="m">GET</span><span class="p">/latest/<b>datainfo</b></span></div>
 <div class="prose"><p>Liefert die Stammdaten, die Sie für Filter und Darstellung brauchen: Verkehrsunternehmen, Produkte mit Farben, Produktkategorien, Regionen sowie die Fahrplanperiode. Keine weiteren Parameter außer den <a href="#konventionen">allgemeinen</a>.</p></div>
-<div class="note warn"><p><strong>Im Produktivsystem derzeit gesperrt.</strong> <code>datainfo</code> antwortet unter <code>vbb.hafas.cloud</code> mit <code>HTTP 401</code> und <code>errorCode: "API_AUTH"</code> – unter <code>/latest</code> wie unter <code>/previous</code>, obwohl die Übersichtsseite den Service führt. Im Demosystem funktioniert er. Laden Sie die Stammdaten solange von dort. Siehe <a href="#bekannte-fehler">Bekannte Fehler</a>.</p></div>
+<div class="note warn"><p><strong>Im Produktivsystem weiterhin gesperrt.</strong> <code>datainfo</code> antwortet unter <code>vbb.hafas.cloud</code> mit <code>HTTP 401</code> und <code>errorCode: "API_AUTH"</code> – unter <code>/latest</code> wie unter <code>/previous</code>, obwohl die Übersichtsseite den Service führt und die WADL ihn beschreibt. Im Demosystem funktioniert er. Am 02.12.2026 erneut geprüft, auch nach dem Umzug unverändert. Laden Sie die Stammdaten solange von dort. Siehe <a href="#bekannte-fehler">Bekannte Fehler</a>.</p></div>
 <div class="code"><div class="lbl">Beispielanfrage<button class="copy" type="button">Kopieren</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/datainfo?accessId=$ACCESS_ID&amp;format=json"</pre></div>
 <div class="code"><div class="lbl">Beispielantwort (gekürzt)</div><pre>{
   "Operator": [
@@ -1246,9 +1266,9 @@ dl.kv dd { margin: 0; min-width: 0; }
   ],
   "ProductCategory": [ { "name": "S-Bahn", "cls": "1", "Product": [ … ] } ],
   "Region": [ { "name": "DRT_BVG__N95", "extId": 1000 } ],
-  "begin": "2026-10-25",
+  "begin": "2026-11-28",
   "end": "2027-12-11",
-  "serverVersion": "2.53.1",
+  "serverVersion": "2.53.2",
   "dialectVersion": "2.53"
 }</pre></div>
 <div class="prose"><p>Die Daten ändern sich selten. Laden Sie sie beim Start Ihrer Anwendung und cachen Sie sie für einen Tag.</p></div>
@@ -1270,7 +1290,7 @@ dl.kv dd { margin: 0; min-width: 0; }
 </tbody></table></div>
 <div class="prose"><p>Jeder Versionspfad liefert nur das Schema seiner eigenen Version: <code>rest-2.53.xsd</code> unter <code>latest</code> in beiden Umgebungen, <code>rest-2.49.xsd</code> unter <code>previous</code> in beiden; jeder andere Pfad – auch das bis zur Anhebung des Produktivsystems dort liegende <code>rest-2.52.xsd</code> – antwortet mit <code>404</code>. Für das Demosystem ersetzen Sie in allen URLs dieser Tabelle <code>vbb.hafas.cloud</code> durch <code>vbb.demo.hafas.cloud</code>, für den Vorgängerstand <code>latest</code> durch <code>previous</code> – auch in den WADL-URLs, deren Parameterlisten sich je nach Versionsstand unterscheiden.</p>
 <p>Die Service-Namen in der WADL-URL entsprechen den Pfaden: <code>arrivalBoard</code>, <code>datainfo</code>, <code>departureBoard</code>, <code>gisroute</code>, <code>himsearch</code>, <code>journeyDetail</code>, <code>journeypos</code>, <code>location.nearbystops</code>, <code>location.name</code>, <code>recon</code>, <code>trip</code>. Jeder Parameter trägt in der WADL die Versionsnummer, seit der er existiert – so erkennen Sie auch, welche Parameter erst ab 2.53 zur Verfügung stehen.</p>
-<div class="note"><p><strong>Fehlender Schrägstrich im Produktivsystem – behoben.</strong> Auf <code>vbb.hafas.cloud</code> endete die Basis-URL im WADL-Attribut <code>resources base</code> ohne Schrägstrich, und in den Verweisen der Übersichtsseiten fehlte er ebenfalls: <code>…/fahrinfo/latesttrip?wadl</code> statt <code>…/fahrinfo/latest/trip?wadl</code>. Angeklickt führten die Links ins Leere, und ein aus der WADL generierter Client rief falsche Pfade auf. Mit der <a href="#systeme">Anhebung des Produktivsystems auf 2.53</a> ist das erledigt: <code>resources base</code> endet dort jetzt auf <code>…/latest/</code>, und die Links der Übersichtsseite stimmen (geprüft am 23.11.2026). Unter <code>previous</code> ist der Fehler nicht nachgeprüft – setzen Sie die URL dort weiter von Hand zusammen.</p></div></div>
+<div class="note"><p><strong>Fehlender Schrägstrich – behoben.</strong> Im Produktivsystem endete die Basis-URL im WADL-Attribut <code>resources base</code> zeitweise ohne Schrägstrich, und in den Verweisen der Übersichtsseiten fehlte er ebenfalls: <code>…/fahrinfo/latesttrip?wadl</code> statt <code>…/fahrinfo/latest/trip?wadl</code>. Angeklickt führten die Links ins Leere, und ein aus der WADL generierter Client rief falsche Pfade auf. Das ist erledigt: <code>resources base</code> endet jetzt auf <code>…/latest/</code> bzw. <code>…/previous/</code>, und die Links beider Übersichtsseiten stimmen (geprüft am 02.12.2026 im Produktivsystem unter <code>latest</code> und <code>previous</code>).</p></div></div>
 
 <hr class="sep">
 
@@ -1283,7 +1303,7 @@ dl.kv dd { margin: 0; min-width: 0; }
 Content-Type: application/json; charset=UTF-8
 
 {
-  "serverVersion": "2.53.1",
+  "serverVersion": "2.53.2",
   "dialectVersion": "2.53",
   "errorCode": "SVC_LOC",
   "errorText": "location missing or invalid (LOCATION).",
@@ -1307,7 +1327,7 @@ Content-Type: application/json; charset=UTF-8
 </tbody></table></div>
 <div class="prose">
 <div class="note warn">
-<p><strong>Drei Stolperfallen.</strong></p>
+<p><strong>Vier Stolperfallen.</strong></p>
 <ul>
   <li><code>SVC_NO_RESULT</code> kommt mit HTTP 200. Prüfen Sie bei jeder Antwort, ob <code>errorCode</code> gesetzt ist, nicht nur den Statuscode.</li>
   <li>Fehler, die vor der Auswertung von <code>format</code> entstehen (fehlende Kennung, ungültiger <code>format</code>-Wert), kommen als XML, auch wenn JSON angefordert wurde. Werten Sie den <code>Content-Type</code> aus, bevor Sie parsen, oder senden Sie zusätzlich <code>Accept: application/json</code>.</li>
@@ -1342,8 +1362,8 @@ Content-Type: application/json; charset=UTF-8
 <!-- ======================= Changelog 2.52 → 2.53 ======================= -->
 <h2 id="changelog-253">Changelog: 2.52 → 2.53</h2>
 <div class="prose">
-<div class="cl-ver"><span class="v">2.52.1 → 2.53.1</span><span class="eyebrow">beide Umgebungen · Stand 26.11.2026</span></div>
-<p>Beide <a href="#systeme">Umgebungen</a> laufen unter <code>latest</code> auf 2.53: das Demosystem seit Anfang November, das Produktivsystem seit der Anhebung zwischen dem 19. und dem 23.11.2026 – dort lag zuvor 2.52. Grundlage dieser Liste ist ein Vergleich der WADL-Beschreibungen aller elf Services und der XML-Schemata beider Umgebungen am 12.11.2026, als das Produktivsystem noch 2.52 sprach. Abgesehen von der jeweiligen Basis-URL und den folgenden Punkten sind die Beschreibungen Zeichen für Zeichen identisch – eine Umstellung Ihrer Anwendung ist für 2.53 nicht nötig. Am 26.11.2026 nachgeprüft: 2.53 ist weiterhin der aktuelle Stand beider Umgebungen, ein Nachfolger ist dort nicht vorhanden.</p>
+<div class="cl-ver"><span class="v">2.52 → 2.53</span><span class="eyebrow">beide Umgebungen · Stand 02.12.2026</span></div>
+<p>Beide <a href="#systeme">Umgebungen</a> laufen unter <code>latest</code> auf 2.53, mit dem Server-Patch <code>2.53.2</code>. Grundlage dieser Liste ist ein Vergleich der WADL-Beschreibungen aller elf Services und der XML-Schemata beider Umgebungen aus der Zeit, als das Produktivsystem noch 2.52 sprach. Abgesehen von der jeweiligen Basis-URL und den folgenden Punkten sind die Beschreibungen Zeichen für Zeichen identisch – eine Umstellung Ihrer Anwendung ist für 2.53 nicht nötig. Am 02.12.2026 nachgeprüft: 2.53 ist weiterhin der aktuelle Stand beider Umgebungen, ein Nachfolger ist dort nicht vorhanden.</p>
 </div>
 
 <h3>Neu</h3>
@@ -1361,7 +1381,7 @@ Content-Type: application/json; charset=UTF-8
   <li><span class="badge b-chg">geändert</span><div><strong>Umweltwerte (<code>EcoType</code>).</strong> Neues Attribut <code>duration</code> mit dem Typ <code>xs:duration</code> (ISO&nbsp;8601, z.&nbsp;B. <code>PT12M</code>). Das bisherige <code>dur</code> ist im Schema als veraltet gekennzeichnet („Deprecated. Use the duration instead with correct formatting“) und bleibt vorerst erhalten.</div></li>
   <li><span class="badge b-chg">geändert</span><div><strong>Sharing-Angebote (<code>McpInformationType</code>).</strong> <code>lastUpdateTime</code> und <code>lastUpdateDate</code> sind keine Pflichtattribute mehr. Behandeln Sie beide als optional.</div></li>
   <li><span class="badge b-chg">geändert</span><div><strong><code>location.nearbystops</code>, Parameter <code>duration</code>.</strong> Die WADL nennt keinen Standardwert mehr; in 2.52 stand dort <code>40320</code>. Die Beschreibung des Parameters ist unverändert. Wenn Sie sich auf den Zeitraum verlassen, geben Sie ihn ausdrücklich an.</div></li>
-  <li><span class="badge b-chg">geändert</span><div><strong>Versionsangaben.</strong> Antworten tragen unter <code>latest</code> jetzt in beiden Umgebungen <code>serverVersion: "2.53.1"</code> und <code>dialectVersion: "2.53"</code>, das XML-Schema liegt unter <code>…/xsd/rest-2.53.xsd</code>. Code, der auf Versionsnummern prüft, muss die Stände 2.49 (unter <code>previous</code>) und 2.53 vertragen und sollte künftige Sprünge nicht als Fehler behandeln.</div></li>
+  <li><span class="badge b-chg">geändert</span><div><strong>Versionsangaben.</strong> Antworten tragen unter <code>latest</code> in beiden Umgebungen <code>serverVersion: "2.53.2"</code> und <code>dialectVersion: "2.53"</code>, das XML-Schema liegt unter <code>…/xsd/rest-2.53.xsd</code>. Code, der auf Versionsnummern prüft, muss die Stände 2.49 (unter <code>previous</code>) und 2.53 vertragen und sollte künftige Sprünge – auch Patch-Sprünge wie 2.53.1 → 2.53.2 – nicht als Fehler behandeln.</div></li>
 </ul>
 
 <div class="note">
@@ -1371,16 +1391,16 @@ Content-Type: application/json; charset=UTF-8
 <!-- ============================ Changelog ============================ -->
 <h2 id="changelog">Changelog: 2.49 → 2.52</h2>
 <div class="prose">
-<div class="cl-ver"><span class="v">2.49.5 → 2.52.1</span><span class="eyebrow">Umstellung am 30.11.2026</span></div>
-<p>Die bisherige Schnittstelle unter <code>https://fahrinfo.vbb.de/restproxy/latest</code> (Version 2.49) wird am <strong>30.11.2026</strong> durch <code>https://vbb.hafas.cloud/api/fahrinfo/latest</code> ersetzt. Stellen Sie Ihre Anwendung bis zu diesem Datum um; die neue Schnittstelle ist bereits jetzt erreichbar. Pfade, Service-Namen und die meisten Parameter bleiben gleich, die Zugangskennung gilt weiter. Grundlage dieses Changelogs ist ein Vergleich der WADL- und XSD-Beschreibungen beider Versionen sowie paralleler Abfragen am 03.11.2026, als das Produktivsystem 2.52 sprach.</p>
-<p><strong>Das Ziel ist inzwischen 2.53, nicht 2.52.</strong> Das Produktivsystem wurde vor der Umstellung auf 2.53 angehoben (Server <code>2.53.1</code>, Stand 26.11.2026). Wer von 2.49 kommt, überspringt 2.52 also: Zu den Punkten dieser Liste kommen die wenigen Unterschiede aus dem <a href="#changelog-253">Changelog 2.52 → 2.53</a> hinzu. Alles, was hier zu 2.52 steht, gilt unverändert auch für 2.53, sofern es dort nicht ausdrücklich genannt ist.</p>
-<p>Der Dialekt 2.49 bleibt daneben auf der neuen Installation erreichbar: unter dem Versionspfad <code>/previous</code> beider Umgebungen, mit demselben XML-Schema wie die alte Schnittstelle (siehe <a href="#systeme">Systeme und Versionen</a>). Das ersetzt die Umstellung nicht – wie lange <code>/previous</code> verfügbar bleibt, ist nicht zugesagt, und der Datenbestand dahinter ist der der neuen Installation.</p>
+<div class="cl-ver"><span class="v">2.49 → 2.52</span><span class="eyebrow">Umzug am 30.11.2026 abgeschlossen</span></div>
+<p>Diese Liste beschreibt, was sich zwischen den Dialektversionen 2.49 und 2.52 geändert hat. Sie ist für alle gedacht, deren Anwendung noch auf dem Stand 2.49 arbeitet – etwa weil sie den Versionspfad <code>/previous</code> nutzt oder weil die Umstellung auf <code>/latest</code> noch aussteht. Pfade, Service-Namen und die meisten Parameter sind gleich geblieben, die Zugangskennung gilt weiter. Grundlage ist ein Vergleich der WADL- und XSD-Beschreibungen beider Versionen sowie paralleler Abfragen.</p>
+<p><strong>Das Ziel ist 2.53, nicht 2.52.</strong> Unter <code>/latest</code> läuft in beiden Umgebungen 2.53 (Server <code>2.53.2</code>, Stand 02.12.2026). Wer von 2.49 kommt, überspringt 2.52 also: Zu den Punkten dieser Liste kommen die wenigen Unterschiede aus dem <a href="#changelog-253">Changelog 2.52 → 2.53</a> hinzu. Alles, was hier zu 2.52 steht, gilt unverändert auch für 2.53, sofern es dort nicht ausdrücklich genannt ist.</p>
+<p>Der Dialekt 2.49 bleibt daneben unter dem Versionspfad <code>/previous</code> beider Umgebungen erreichbar, mit dem XML-Schema <code>rest-2.49.xsd</code> (siehe <a href="#systeme">Systeme und Versionen</a>). Das ist eine Rückfallebene, kein Dauerzustand: Wie lange <code>/previous</code> verfügbar bleibt, ist nicht zugesagt, und der Datenbestand dahinter ist der des neuen Systems.</p>
 </div>
 
 <h3>Breaking Changes</h3>
 <ul class="cl">
-  <li><span class="badge b-chg">geändert</span><div><strong>Basis-URL.</strong> <code>fahrinfo.vbb.de/restproxy/latest</code> → <code>vbb.hafas.cloud/api/fahrinfo/latest</code>.</div></li>
-  <li><span class="badge b-del">entfällt</span><div><strong>Versionsnummern im Pfad.</strong> Die alte Schnittstelle bedient neben <code>latest</code> auch Pfade mit Versionsnummer (<code>…/restproxy/2.49/{service}</code>) und verlinkt sie auf ihrer Service-Übersicht. Auf der neuen Schnittstelle gibt es nur noch <code>/latest</code> und <code>/previous</code>; ein Pfad mit Versionsnummer läuft ins Leere – siehe <a href="#versionspfade">Versionsnummern im Pfad funktionieren nicht</a>. Bestandslinks sind daher nicht allein durch den Austausch des Hosts umgestellt.</div></li>
+  <li><span class="badge b-chg">geändert</span><div><strong>Basis-URL.</strong> Ziel ist <code>https://vbb.hafas.cloud/api/fahrinfo/latest</code> (Demosystem: <code>https://vbb.demo.hafas.cloud/api/fahrinfo/latest</code>).</div></li>
+  <li><span class="badge b-del">entfällt</span><div><strong>Versionsnummern im Pfad.</strong> Gültig sind nur <code>/latest</code> und <code>/previous</code>; ein Pfad mit Dialektversion läuft ins Leere – siehe <a href="#versionspfade">Versionsnummern im Pfad funktionieren nicht</a>. Bestandslinks sind daher nicht allein durch den Austausch des Hosts umgestellt.</div></li>
   <li><span class="badge b-chg">geändert</span><div><strong>Haltepunkt-IDs in Antworten.</strong> <code>stopExtId</code> an Abfahrten und Ankünften, <code>extId</code> an Halten, Fahrtabschnitten und in <code>location.nearbystops</code> enthalten jetzt Haltepunkt-IDs (<code>300…</code>) statt Haltestellen-IDs (<code>900…</code>). Die Haltestelle steht in den neuen Feldern <code>mainMastExtId</code> / <code>mainMast</code>. Code, der <code>stopExtId</code> mit gespeicherten 900er-IDs vergleicht, muss auf <code>mainMastExtId</code> umgestellt werden. Als <em>Eingabe</em> bleiben 900er-IDs gültig.</div></li>
   <li><span class="badge b-chg">geändert</span><div><strong>Haltestellenstruktur in den Daten.</strong> Tram- und Bushaltestellen an großen Knoten sind eigenständige Haltestellen. Beispiel Alexanderplatz: <code>products</code> sinkt von <code>79</code> auf <code>67</code> (nur S, U, Regionalverkehr); Tram und Bus liegen an <code>900100005</code>, <code>900100031</code> usw. Die Abfahrtstafel einer Haltestelle enthält diese weiterhin.</div></li>
   <li><span class="badge b-del">entfernt</span><div><strong>JSONP.</strong> <code>format=jsonp</code> und <code>jsonpCallback</code> werden nicht mehr unterstützt (<code>400 API_PARAM</code>). Verwenden Sie <code>format=json</code> mit CORS.</div></li>
@@ -1410,8 +1430,8 @@ Content-Type: application/json; charset=UTF-8
 <ul class="cl">
   <li><span class="badge b-del">entfernt</span><div><code>format=jsonp</code>, <code>jsonpCallback</code> (alle Services).</div></li>
   <li><span class="badge b-del">entfernt</span><div><strong><code>requestId</code> in jeder Antwort.</strong> 2.49 lieferte immer eine generierte <code>requestId</code>. 2.52 liefert sie nur noch, wenn Sie selbst <code>requestId</code> mitsenden; zur Nachverfolgung dient der Header <code>X-Request-ID</code>.</div></li>
-  <li><span class="badge b-del">entfernt</span><div><strong><code>Occupancy</code></strong> (Auslastung <code>FIRST</code>/<code>SECOND</code> mit <code>raw</code>) ist in Tafeln, Verbindungen, Fahrtverläufen und Fahrzeugpositionen derzeit nicht enthalten; die Anbindung ist voraussichtlich zum Wechsel vorgesehen. Siehe <a href="#offen">offene Punkte</a>.</div></li>
-  <li><span class="badge b-chg">geändert</span><div><strong>Rad als Zu- und Abbringer in <code>trip</code></strong> (<code>originBike</code>, <code>destBike</code>) funktioniert nicht: <code>destBike=1</code> liefert nur Fußwege, <code>originBike=1</code> endet in <code>HTTP 500</code>. Reine Radrouten (<code>totalBike</code>, Abschnittstyp <code>BIKE</code>) fielen bis November 2026 ebenfalls aus und sind inzwischen wieder da. Siehe <a href="#bekannte-fehler">Bekannte Fehler</a>.</div></li>
+  <li><span class="badge b-chg">geändert</span><div><strong><code>Occupancy</code></strong> (Auslastung) fehlte in der Aufbauphase und ist mit dem Umzug am 30.11.2026 wieder da – in neuer Form: je Wagenklasse ein Eintrag mit <code>s</code> (Status), <code>raw</code> und <code>vRt</code>, dazu <code>sRt</code>/<code>rawRt</code> für Echtzeitwerte. Siehe <a href="#auslastung">Auslastung</a>.</div></li>
+  <li><span class="badge b-chg">geändert</span><div><strong>Rad als Zu- und Abbringer in <code>trip</code></strong> (<code>originBike</code>, <code>destBike</code>) funktioniert nicht: Beide Parameter werden ohne Fehler ignoriert, die Antwort enthält keinen <code>BIKE</code>-Abschnitt. Reine Radrouten (<code>totalBike</code>, Abschnittstyp <code>BIKE</code>) funktionieren. Siehe <a href="#bekannte-fehler">Bekannte Fehler</a>.</div></li>
   <li><span class="badge b-del">entfernt</span><div><strong><code>rtPlatform</code>/<code>rtTrack</code> an Ankünften</strong> in Stichproben nicht mehr enthalten; Sollgleis <code>track</code>/<code>platform</code> bleibt.</div></li>
   <li><span class="badge b-del">entfernt</span><div><strong>Technische Meldung <code>backendInfo</code></strong> in <code>TechnicalMessages</code>.</div></li>
   <li><span class="badge b-del">entfernt</span><div><strong><code>gisroute</code>:</strong> <code>Trip.duration</code>, <code>Trip.dist</code>, <code>Trip.ctxRecon</code>, <code>Trip.checksum</code>, <code>TripStatus</code> sowie <code>edgeHashR</code>/<code>edgeHashS</code> auf Trip-Ebene; Dauer und Distanz stehen weiterhin am Abschnitt (<code>Leg.duration</code>, <code>Leg.dist</code>).</div></li>
@@ -1419,64 +1439,67 @@ Content-Type: application/json; charset=UTF-8
 
 <h3>Geändertes Verhalten</h3>
 <ul class="cl">
-  <li><span class="badge b-chg">geändert</span><div><strong>Umgebungssuche.</strong> <code>location.nearbystops</code> liefert Haltepunkte statt Haltestellen und in Stichproben deutlich weniger Treffer als 2.49 (Alexanderplatz, 500&nbsp;m: 2 statt 10 Treffer). Der Fehler ist gemeldet und wird behoben; siehe <a href="#bekannte-fehler">Bekannte Fehler</a>.</div></li>
+  <li><span class="badge b-chg">geändert</span><div><strong>Umgebungssuche.</strong> <code>location.nearbystops</code> liefert Haltepunkte (<code>300…</code>) statt Haltestellen; gruppieren Sie die Treffer nach <code>mainMastExtId</code>. Die zeitweise zu knappe Trefferliste ist behoben – am 02.12.2026 liefert die Suche am Alexanderplatz mit <code>r=500</code> wieder die volle angefragte Zahl an Treffern.</div></li>
   <li><span class="badge b-chg">geändert</span><div><strong>Verspätete Fahrten auf Tafeln.</strong> Abfahrten mit Sollzeit vor dem Anfragezeitpunkt, deren Echtzeit danach liegt, werden aufgenommen.</div></li>
   <li><span class="badge b-chg">geändert</span><div><strong>Treffer und Ranking</strong> in <code>location.name</code> unterscheiden sich durch die neue Haltestellenstruktur (andere <code>weight</code>-Werte, andere Reihenfolge).</div></li>
   <li><span class="badge b-chg">geändert</span><div><strong>Koordinatennamen</strong> in <code>trip</code>: <code>originCoordName</code>/<code>destCoordName</code> wird übernommen; 2.49 ersetzte ihn häufig durch einen nahegelegenen POI („Berlin, Brandenburger Tor“).</div></li>
   <li><span class="badge b-chg">geändert</span><div><strong>Fehlerantworten bei fehlender Kennung oder ungültigem <code>format</code></strong> kommen als XML, auch bei <code>format=json</code>.</div></li>
-  <li><span class="badge b-chg">geändert</span><div><strong>Übersichtsseite.</strong> 2.49 lieferte für unbekannte Pfade (z.&nbsp;B. <code>/wadl</code>, <code>/datainfo</code>) die Service-Übersicht als HTML mit Status 200 – die alte Schnittstelle tut das bis heute. Die neue Schnittstelle antwortet auf unbekannte Pfade mit <code>404</code>; die Übersicht liegt unter <code>/latest/</code>, die WADL je Service unter <code>/{service}?wadl</code>.</div></li>
+  <li><span class="badge b-chg">geändert</span><div><strong>Übersichtsseite.</strong> 2.49 lieferte für unbekannte Pfade (z.&nbsp;B. <code>/wadl</code>, <code>/datainfo</code>) die Service-Übersicht als HTML mit Status 200. Jetzt antworten unbekannte Pfade mit <code>404</code>; die Übersicht liegt unter <code>/latest/</code>, die WADL je Service unter <code>/{service}?wadl</code>.</div></li>
 </ul>
 
-<div class="note warn" id="offen">
-<p><strong>Noch nicht angeschlossene Daten (Stand 20.11.2026)</strong></p>
+<div class="note" id="offen">
+<p><strong>Die Datenanbindung ist vollständig (Stand 02.12.2026).</strong> Die beiden Lücken aus der Aufbauphase sind mit dem Umzug am 30.11.2026 geschlossen:</p>
 <ul>
-  <li><strong>Störungsmeldungen:</strong> <code>himsearch</code> liefert im neuen System derzeit nur eine Testmeldung; die bisherige Schnittstelle führte am 19.11.2026 zur selben Zeit 726 aktive Meldungen. Die produktiven Meldungen werden zum Wechsel am 30.11.2026 angeschlossen.</li>
-  <li><strong>Auslastung:</strong> Auslastungsdaten (<code>Occupancy</code>) fehlen derzeit. Sie werden voraussichtlich ebenfalls zum Wechsel am 30.11.2026 angeschlossen.</li>
+  <li><strong>Störungsmeldungen:</strong> <code>himsearch</code> liefert die produktiven Meldungen – Stichprobe am 02.12.2026: 488 Meldungen für eine Woche.</li>
+  <li><strong>Auslastung:</strong> <code>Occupancy</code> steht an Abfahrten, Ankünften und Fahrten – siehe <a href="#auslastung">Auslastung</a>.</li>
 </ul>
 <p>Alles Weitere, was auffällt, steht in <a href="#bekannte-fehler">Bekannte Fehler</a>.</p>
 </div>
 
 <h2 id="bekannte-fehler">Bekannte Fehler</h2>
 <div class="prose">
-<p>Diese Punkte sind dem Hersteller gemeldet und am 19.11.2026 im Produktivsystem (damals 2.52.2) und im Demosystem (2.53.1) nachgeprüft. Nach der <a href="#systeme">Anhebung des Produktivsystems auf 2.53</a> sind am 23.11.2026 nur die beiden umgebungsabhängigen Punkte erneut geprüft worden: die Sperre von <code>datainfo</code> besteht weiter, der fehlende Schrägstrich in den WADL-Links ist weg. Die übrigen Zeilen stammen aus der Prüfung vom 19.11.2026. Sofern nichts anderes dabeisteht, treten sie in beiden Umgebungen auf. Die Spalte „Das hilft“ nennt, was Sie in Ihrer Anwendung tun können, solange der Punkt offen ist.</p>
+<p>Diese Punkte sind dem Hersteller gemeldet. Nach dem Umzug auf das neue System sind sie am <strong>02.12.2026</strong> im Produktivsystem (2.53.2 unter <code>latest</code>) erneut geprüft worden; die Spalte „Stand“ nennt das Ergebnis. Zwei Punkte haben sich dabei erledigt: Umsteigefußwege tragen jetzt eine Entfernung, und <code>originBike</code> endet nicht mehr in einem Serverfehler. Wo keine andere Umgebung genannt ist, tritt der Punkt in beiden Umgebungen auf. Die Spalte „Das hilft“ nennt, was Sie in Ihrer Anwendung tun können, solange der Punkt offen ist.</p>
 </div>
 <div class="tbl"><table>
 <thead><tr><th>Was passiert</th><th>Das hilft</th><th>Stand</th></tr></thead>
 <tbody>
-<tr><td><strong>CORS widersprüchlich.</strong> <code>Access-Control-Allow-Origin: *</code> zusammen mit <code>Access-Control-Allow-Credentials: true</code>; angekündigt werden auch <code>PUT</code> und <code>DELETE</code>.</td><td>Browseraufrufe ohne Credentials senden, dann greift die Regel nicht.</td><td><span class="badge b-del">offen</span></td></tr>
-<tr><td><strong>Fußwege ohne Entfernung.</strong> Abschnitte vom Typ <code>WALK</code> zwischen zwei Haltestellen tragen kein <code>dist</code> – auch nicht über <a href="#gisroute"><code>gisroute</code></a>. Nur Zu- und Abgänge von Adressen und Koordinaten haben es.</td><td>Länge von Umsteigewegen nicht anzeigen, nur die Dauer. Gesamtstrecken nicht bilden.</td><td><span class="badge b-del">offen</span></td></tr>
-<tr><td><strong>Unbekanntes <code>mobilityProfile</code> wird ignoriert.</strong> Ein Tippfehler liefert still eine normale, nicht barrierefreie Suche.</td><td>Nur <code>limitedBarrierfree</code> und <code>completeBarrierfree</code> senden und den Wert vorher prüfen.</td><td><span class="badge b-del">offen</span></td></tr>
-<tr><td><strong>Mehr als drei Via-Punkte werden verworfen.</strong> Ab dem vierten Eintrag in <code>via</code> ohne Fehler und ohne Hinweis; die Antwort sieht gültig aus.</td><td>Höchstens drei Via-Punkte übergeben.</td><td><span class="badge b-del">offen</span></td></tr>
-<tr><td><strong>Umstiege unter der Mindestumsteigezeit.</strong> <code>trip</code> liefert Umstiege, die die <code>minimumChangeDuration</code> der Haltestelle unterschreiten – teils eine Minute bei ausgewiesenen zehn.</td><td><code>minimumChangeDuration</code> der Haltestelle nicht als Zusicherung behandeln. Der ankommende Abschnitt trägt in <code>Leg.minimumChangeDuration</code> den Wert, mit dem gerechnet wurde.</td><td><span class="badge b-del">offen</span></td></tr>
-<tr><td><strong>Umsteigezeit nicht steuerbar.</strong> <code>addChangeTime</code> und <code>minChangeTime</code> entfernen weit mehr Umstiege als die Minutenangabe erwarten lässt; <code>maxChangeTime</code> wirkt gar nicht.</td><td>Umstiege nach der Antwort selbst filtern. <code>changeTimePercent</code> wirkt nachvollziehbar.</td><td><span class="badge b-del">offen</span></td></tr>
-<tr><td><strong>Status im <code>via</code>-Eintrag ohne Wirkung.</strong> <code>EXR</code>, <code>NEXR</code> und frei erfundene Werte liefern dasselbe Ergebnis, ohne Fehler.</td><td>Auf das Feld nicht verlassen.</td><td><span class="badge b-del">offen</span></td></tr>
-<tr><td><strong>Fernverkehr ohne Linie.</strong> Bei ICE, IC, EC und RJ fehlen <code>Product.line</code> und <code>lineId</code>; gesetzt sind <code>name</code>, <code>num</code> und <code>displayNumber</code>. Als Betreiber steht dort „DB Regio AG“.</td><td>Im Fernverkehr <code>name</code> bzw. <code>num</code> verwenden, <code>operator</code> nicht anzeigen.</td><td><span class="badge b-mut">in Klärung</span></td></tr>
-<tr><td><strong><code>datainfo</code> im Produktivsystem gesperrt.</strong> HTTP 401 mit <code>API_AUTH</code> unter <code>/latest</code> und <code>/previous</code>, obwohl die Übersichtsseite den Service führt. Im Demosystem funktioniert er.</td><td>Stammdaten aus dem Demosystem laden oder fest hinterlegen.</td><td><span class="badge b-del">offen</span></td></tr>
-<tr><td><strong>Umgebungssuche zu knapp.</strong> <code>location.nearbystops</code> liefert unabhängig von <code>r</code> nur Haltepunkte der nächstgelegenen Haltestelle, an manchen Koordinaten gar nichts.</td><td>Radius großzügig wählen, Ergebnisse nach <code>mainMastExtId</code> gruppieren.</td><td><span class="badge b-new">Behoben</span></td></tr>
-<tr><td><strong>Radrouten.</strong> <code>trip</code> lieferte bis November 2026 keine Radrouten.</td><td>–</td><td><span class="badge b-new">behoben 19.11.2026</span></td></tr>
-<tr><td><strong>Links der Übersichtsseite.</strong> Unter <code>/latest/</code> fehlte im Produktivsystem in allen Links der Schrägstrich vor dem Service-Namen, ebenso im WADL-Attribut <code>resources base</code>.</td><td>–</td><td><span class="badge b-new">behoben mit 2.53</span></td></tr>
+<tr><td><strong>CORS widersprüchlich.</strong> <code>Access-Control-Allow-Origin: *</code> zusammen mit <code>Access-Control-Allow-Credentials: true</code>; angekündigt werden auch <code>PUT</code> und <code>DELETE</code>.</td><td>Browseraufrufe ohne Credentials senden, dann greift die Regel nicht.</td><td><span class="badge b-del">offen</span> 02.12.2026</td></tr>
+<tr><td><strong>Unbekanntes <code>mobilityProfile</code> wird ignoriert.</strong> Ein Tippfehler liefert still eine normale, nicht barrierefreie Suche – ohne <code>errorCode</code>.</td><td>Nur <code>limitedBarrierfree</code> und <code>completeBarrierfree</code> senden und den Wert vorher prüfen.</td><td><span class="badge b-del">offen</span> 02.12.2026</td></tr>
+<tr><td><strong>Umsteigezeit nicht steuerbar.</strong> <code>addChangeTime</code> und <code>minChangeTime</code> entfernen weit mehr Umstiege als die Minutenangabe erwarten lässt; <code>maxChangeTime</code> wirkt gar nicht. Stichprobe: <code>minChangeTime=15</code> verlängert die schnellste Verbindung von 34&nbsp;Minuten auf 1:18&nbsp;Stunden, <code>maxChangeTime=5</code> ändert das Ergebnis überhaupt nicht.</td><td>Umstiege nach der Antwort selbst filtern. <code>changeTimePercent</code> wirkt nachvollziehbar.</td><td><span class="badge b-del">offen</span> 02.12.2026</td></tr>
+<tr><td><strong>Rad als Zu- und Abbringer ohne Wirkung.</strong> <code>originBike=1</code> und <code>destBike=1</code> werden in <code>trip</code> stillschweigend ignoriert; die Antwort enthält keinen <code>BIKE</code>-Abschnitt. Reine Radrouten funktionieren.</td><td>Den Fall in der Oberfläche nicht anbieten oder auf reine Radrouten ausweichen.</td><td><span class="badge b-del">offen</span> 02.12.2026</td></tr>
+<tr><td><strong>Fernverkehr ohne Linie.</strong> Bei ICE, IC, EC und RJ fehlen <code>Product.line</code> und <code>lineId</code>; gesetzt sind <code>name</code>, <code>num</code> und <code>displayNumber</code>. Als Betreiber steht dort „DB Regio AG“.</td><td>Im Fernverkehr <code>name</code> bzw. <code>num</code> verwenden, <code>operator</code> nicht anzeigen.</td><td><span class="badge b-mut">in Klärung</span> 02.12.2026</td></tr>
+<tr><td><strong><code>datainfo</code> im Produktivsystem gesperrt.</strong> HTTP 401 mit <code>API_AUTH</code> unter <code>/latest</code> und <code>/previous</code>, obwohl die Übersichtsseite den Service führt. Im Demosystem funktioniert er.</td><td>Stammdaten aus dem Demosystem laden oder fest hinterlegen.</td><td><span class="badge b-del">offen</span> 02.12.2026</td></tr>
+<tr><td><strong>Globale Unternehmens-IDs leer.</strong> <code>Operator[].globalId[]</code> ist in <code>datainfo</code> nicht befüllt; der Filter <a href="#betreiber"><code>operatorGlobalIds</code></a> läuft damit ins Leere.</td><td>Mit <code>operators</code> (Kürzel oder Name) filtern.</td><td><span class="badge b-del">offen</span> 02.12.2026</td></tr>
+<tr><td><strong>Mehr als drei Via-Punkte werden verworfen.</strong> Ab dem vierten Eintrag in <code>via</code> ohne Fehler und ohne Hinweis; die Antwort sieht gültig aus.</td><td>Höchstens drei Via-Punkte übergeben.</td><td><span class="badge b-del">offen</span> 19.11.2026</td></tr>
+<tr><td><strong>Umstiege unter der Mindestumsteigezeit.</strong> <code>trip</code> liefert Umstiege, die die <code>minimumChangeDuration</code> der Haltestelle unterschreiten – teils eine Minute bei ausgewiesenen zehn.</td><td><code>minimumChangeDuration</code> der Haltestelle nicht als Zusicherung behandeln. Der ankommende Abschnitt trägt in <code>Leg.minimumChangeDuration</code> den Wert, mit dem gerechnet wurde.</td><td><span class="badge b-del">offen</span> 19.11.2026</td></tr>
+<tr><td><strong>Status im <code>via</code>-Eintrag ohne Wirkung.</strong> <code>EXR</code>, <code>NEXR</code> und frei erfundene Werte liefern dasselbe Ergebnis, ohne Fehler.</td><td>Auf das Feld nicht verlassen.</td><td><span class="badge b-del">offen</span> 19.11.2026</td></tr>
+<tr><td><strong>Fußwege ohne Entfernung.</strong> Abschnitte vom Typ <code>WALK</code> zwischen zwei Haltestellen trugen kein <code>dist</code>. Umsteigewege haben die Entfernung jetzt (Stichproben: 65&nbsp;m, 71&nbsp;m, 314&nbsp;m).</td><td>–</td><td><span class="badge b-new">behoben</span> 02.12.2026</td></tr>
+<tr><td><strong>Serverfehler bei <code>originBike</code>.</strong> <code>originBike=1</code> endete in <code>HTTP 500</code>; die Anfrage wird jetzt beantwortet – der Parameter wirkt aber nicht, siehe oben.</td><td>–</td><td><span class="badge b-new">behoben</span> 02.12.2026</td></tr>
+<tr><td><strong>Umgebungssuche zu knapp.</strong> <code>location.nearbystops</code> lieferte unabhängig von <code>r</code> nur Haltepunkte der nächstgelegenen Haltestelle, an manchen Koordinaten gar nichts.</td><td>–</td><td><span class="badge b-new">behoben</span> 02.12.2026</td></tr>
+<tr><td><strong>Radrouten.</strong> <code>trip</code> lieferte zeitweise keine Radrouten.</td><td>–</td><td><span class="badge b-new">behoben</span> 02.12.2026</td></tr>
+<tr><td><strong>Links der Übersichtsseite.</strong> Unter <code>/latest/</code> fehlte im Produktivsystem in allen Links der Schrägstrich vor dem Service-Namen, ebenso im WADL-Attribut <code>resources base</code>.</td><td>–</td><td><span class="badge b-new">behoben</span> 02.12.2026</td></tr>
 </tbody></table></div>
 <div class="prose">
 <p>Etwas Neues entdeckt? Schreiben Sie an <a href="mailto:api@vbb.de">api@vbb.de</a> – am besten mit der vollständigen Anfrage, dem Zeitpunkt und dem <code>X-Request-ID</code> aus der Antwort, siehe <a href="#melden">Störung melden</a>.</p>
 </div>
 
-<h2 id="migration">Migrations-Checkliste</h2>
+<h2 id="migration">Checkliste: von 2.49 auf 2.53</h2>
 <div class="prose">
+<p>Der Umzug auf das neue System ist abgeschlossen. Diese Liste bleibt für Anwendungen, die noch den Dialekt 2.49 erwarten – etwa weil sie über <code>/previous</code> laufen oder weil Code- und Konfigurationsstände nachgezogen werden müssen.</p>
 <ol>
-  <li>Pfade mit Versionsnummer (<code>/2.49/</code>, <code>/2.52/</code>, <code>/2.53/</code>) aufspüren und durch <code>/latest</code> ersetzen – die neue Schnittstelle kennt nur <code>/latest</code> und <code>/previous</code>, siehe <a href="#versionspfade">Versionsnummern im Pfad</a>.</li>
-  <li>Basis-URL austauschen. Die <code>accessId</code> bleibt gleich. Ziel ist <code>/api/fahrinfo/latest</code> (derzeit Dialekt 2.53); den Pfad <code>/api/fahrinfo/previous</code> (Dialekt 2.49) höchstens als kurzfristige Rückfallebene einplanen, nicht als Dauerlösung – siehe <a href="#systeme">Systeme und Versionen</a>.</li>
+  <li>Pfade mit Versionsnummer (<code>/2.49/</code>, <code>/2.52/</code>, <code>/2.53/</code>) aufspüren und durch <code>/latest</code> ersetzen – gültig sind nur <code>/latest</code> und <code>/previous</code>, siehe <a href="#versionspfade">Versionsnummern im Pfad</a>.</li>
+  <li>Basis-URL auf <code>https://vbb.hafas.cloud/api/fahrinfo/latest</code> setzen (Demosystem: <code>vbb.demo.hafas.cloud</code>). Die <code>accessId</code> bleibt gleich. <code>/api/fahrinfo/previous</code> (Dialekt 2.49) höchstens als kurzfristige Rückfallebene einplanen, nicht als Dauerlösung – siehe <a href="#systeme">Systeme und Versionen</a>.</li>
   <li>JSONP-Aufrufe auf <code>format=json</code> umstellen (CORS ist aktiv).</li>
   <li>Überall, wo Sie Haltestellen aus Antworten mit gespeicherten IDs vergleichen, <code>mainMastExtId</code> statt <code>stopExtId</code>/<code>extId</code> verwenden (Fallback auf <code>extId</code>, wenn <code>hasMainMast</code> fehlt).</li>
   <li>Ergebnisse von <code>location.nearbystops</code> nach <code>mainMastExtId</code> gruppieren.</li>
   <li>Auswertungen von Notes-Schlüsseln (<code>FT</code>, <code>AT</code> …) auf die neuen Schlüssel prüfen.</li>
-  <li>Gespeicherte <code>ctxRecon</code>, Fahrtreferenzen und Blätter-Kontexte verwerfen und neu erzeugen.</li>
-  <li>Abhängigkeiten von <code>requestId</code> in Antworten und <code>backendInfo</code> entfernen. <code>Occupancy</code> als optional behandeln, bis die Auslastung angeschlossen ist.</li>
+  <li>Gespeicherte <code>ctxRecon</code>, Fahrtreferenzen und Blätter-Kontexte verwerfen und neu erzeugen; Referenzen im 2.49-Format werden unter <code>/latest</code> abgelehnt.</li>
+  <li>Abhängigkeiten von <code>requestId</code> in Antworten und <code>backendInfo</code> entfernen. <a href="#auslastung">Auslastung</a> (<code>Occupancy</code>) steht wieder zur Verfügung, allerdings in neuer Form – Auswertungen von <code>raw</code> und <code>FIRST</code>/<code>SECOND</code> auf die Felder <code>s</code>, <code>raw</code>, <code>vRt</code> umstellen und das Feld weiter als optional behandeln.</li>
   <li>Fehlerbehandlung um <code>Content-Type</code>-Prüfung ergänzen (XML-Fehler bei JSON-Anfragen).</li>
   <li>Wenn Ihre Anwendung das Rad als Zu- oder Abbringer anbietet (<code>originBike</code>, <code>destBike</code>): Den Fall abfangen, solange er <a href="#bekannte-fehler">nicht funktioniert</a>. Reine Radrouten funktionieren.</li>
-  <li>Die <a href="#bekannte-fehler">bekannten Fehler</a> durchgehen und prüfen, welche davon Ihre Anwendung berühren – besonders die fehlende Entfernung an Umsteigefußwegen und die Umsteigezeit-Parameter.</li>
+  <li>Die <a href="#bekannte-fehler">bekannten Fehler</a> durchgehen und prüfen, welche davon Ihre Anwendung berühren – besonders die Umsteigezeit-Parameter und die Sperre von <code>datainfo</code> im Produktivsystem.</li>
   <li>Optional: Linienfilter auf <code>globallineids</code> umstellen, Stammdaten über <code>datainfo</code> laden statt hart zu kodieren.</li>
-  <li>Alte und neue Schnittstelle parallel abfragen und Ergebnisse vergleichen, bevor Sie umschalten.</li>
-  <li>Spätestens am 30.11.2026 produktiv auf die neue Basis-URL umschalten.</li>
+  <li>Vor dem Umschalten dieselben Anfragen gegen <code>/previous</code> (2.49) und <code>/latest</code> (2.53) stellen und die Antworten vergleichen – so finden Sie die Stellen, an denen Ihre Auswertung noch auf dem alten Dialekt steht.</li>
 </ol>
 <p>Fragen zur Umstellung richten Sie an <a href="mailto:api@vbb.de">api@vbb.de</a>.</p>
 </div>
@@ -1546,18 +1569,6 @@ Content-Type: application/json; charset=UTF-8
   </article>
 
   <article class="sv s-wait"
-           data-label="Alte Schnittstelle 2.49"
-           data-base="https://fahrinfo.vbb.de/restproxy/latest"
-           data-probe="/location.name?wadl"
-           data-expect="200"
-           data-contains="wadl.dev.java.net">
-    <div class="sv-head"><h3>Alte Schnittstelle</h3><span class="badge b-chg">2.49</span></div>
-    <code class="url">fahrinfo.vbb.de/restproxy/latest</code>
-    <p class="state"><span class="dot"></span><span class="state-text">wird geprüft …</span></p>
-    <p class="fact"></p>
-  </article>
-
-  <article class="sv s-wait"
            data-label="GTFS-Realtime-Feed"
            data-base="https://production.gtfsrt.vbb.de"
            data-probe="/data"
@@ -1585,9 +1596,10 @@ Content-Type: application/json; charset=UTF-8
 </div>
 </div>
 
-<h2 id="termine">Anstehende Termine</h2>
+<h2 id="termine">Termine</h2>
 <div class="prose">
 <p>Angekündigte Arbeiten an den Schnittstellen und Termine, die Ihre Anwendung betreffen. Kurzfristige Störungen werden hier nicht gepflegt – dafür ist die <a href="#status">Verfügbarkeitsanzeige</a> da.</p>
+<div class="note info"><p><strong>Derzeit ist nichts angekündigt.</strong> Der Umzug auf das neue System ist am 30.11.2026 abgeschlossen. Die Liste zeigt die abgeschlossenen Termine; neue Termine werden hier ergänzt, sobald sie bekannt sind.</p></div>
 </div>
 
 <ol class="tl" id="termine-liste">
@@ -1608,9 +1620,9 @@ Content-Type: application/json; charset=UTF-8
     <div class="ev-when"><b>bis Mo 23.11.2026</b><span>ohne Ankündigung</span></div>
     <div class="ev-body">
       <h3>Produktivsystem auf 2.53 angehoben <span class="badge b-chg ev-state">angekündigt</span></h3>
-      <p>Das Produktivsystem sprach am 19.11.2026 noch die Dialektversion 2.52 (Server <code>2.52.2</code>) und antwortet am 23.11.2026 mit <code>dialectVersion 2.53</code> und Server <code>2.53.1</code> – demselben Stand wie das Demosystem. Auch <code>previous</code> ist dort von <code>2.49.2</code> auf <code>2.49.5</code> gewechselt. Der Vorsprung des Demosystems ist damit vorerst aufgehoben. Ein Ankündigungstermin ist uns nicht bekannt; der genaue Zeitpunkt liegt zwischen diesen beiden Prüfungen.</p>
+      <p>Das Produktivsystem sprach am 19.11.2026 noch die Dialektversion 2.52 (Server <code>2.52.2</code>) und antwortete am 23.11.2026 mit <code>dialectVersion 2.53</code> und Server <code>2.53.1</code> – demselben Stand wie das Demosystem. Auch <code>previous</code> wechselte dort von <code>2.49.2</code> auf <code>2.49.5</code>. Der Vorsprung des Demosystems war damit aufgehoben. Ein Ankündigungstermin ist uns nicht bekannt; der genaue Zeitpunkt liegt zwischen diesen beiden Prüfungen.</p>
       <dl class="kv">
-        <dt>Betroffen</dt><dd>Anwendungen, die <code>serverVersion</code> oder <code>dialectVersion</code> prüfen, und Clients, die gegen <code>rest-2.52.xsd</code> validieren – dieses Schema liefert das Produktivsystem nicht mehr, der Pfad antwortet mit <code>404</code></dd>
+        <dt>Betroffen</dt><dd>Anwendungen, die <code>serverVersion</code> oder <code>dialectVersion</code> prüfen, und Clients, die gegen <code>rest-2.52.xsd</code> validieren – dieses Schema liefert das Produktivsystem seitdem nicht mehr, der Pfad antwortet mit <code>404</code></dd>
         <dt>Was tun?</dt><dd>Gegen <code>…/latest/xsd/rest-2.53.xsd</code> validieren, Versionsprüfungen auf 2.53 erweitern und künftige Sprünge nicht als Fehler behandeln. Fachlich ist nichts zu tun – siehe <a href="#changelog-253">Changelog 2.52 → 2.53</a>.</dd>
       </dl>
     </div>
@@ -1619,11 +1631,24 @@ Content-Type: application/json; charset=UTF-8
   <li class="ev" data-start="2026-11-30T00:00" data-end="2026-11-30T23:59">
     <div class="ev-when"><b>Mo 30.11.2026</b><span>ganztägig</span></div>
     <div class="ev-body">
-      <h3>Abschaltung der alten Schnittstelle <span class="badge b-chg ev-state">angekündigt</span></h3>
-      <p>Die bisherige Schnittstelle <code>fahrinfo.vbb.de/restproxy/latest</code> wird durch <code>vbb.hafas.cloud/api/fahrinfo/latest</code> ersetzt, die inzwischen die Version 2.53 spricht. Die alte Schnittstelle antwortet bis dahin weiter und meldet am 26.11.2026 unverändert <code>serverVersion 2.49.5</code> und <code>dialectVersion 2.49</code>. Die neue Schnittstelle ist bereits jetzt erreichbar, die Zugangskennung gilt weiter.</p>
+      <h3>Umzug auf das neue System <span class="badge b-chg ev-state">angekündigt</span></h3>
+      <p>Die bisherige Schnittstelle <code>fahrinfo.vbb.de/restproxy/latest</code> (Dialekt 2.49) ist an diesem Tag durch <code>vbb.hafas.cloud/api/fahrinfo/latest</code> (Dialekt 2.53) ersetzt worden. Mit dem Umzug sind auch die beiden offenen Datenanbindungen in Betrieb gegangen: <a href="#himsearch">Störungsmeldungen</a> und <a href="#auslastung">Auslastung</a>.</p>
+      <p>Die alte Basis-URL ist nicht abgeschaltet, sondern <strong>auf das neue System umgelegt</strong> worden (geprüft am 02.12.2026): <code>fahrinfo.vbb.de/restproxy/latest</code> antwortet mit <code>serverVersion 2.53.2</code> und <code>dialectVersion 2.53</code>, <code>fahrinfo.vbb.de/restproxy/previous</code> mit <code>2.49.7</code>, und die dortige Service-Übersicht verweist auf <code>vbb.hafas.cloud</code>. Pfade mit Versionsnummer wie <code>/restproxy/2.49/{service}</code>, die es dort früher gab, antworten jetzt mit <code>404</code>. Wer noch über die alte Basis-URL anfragt, bekommt also Antworten des neuen Systems im neuen Dialekt – und zwar, ohne es zu merken.</p>
       <dl class="kv">
-        <dt>Betroffen</dt><dd>Alle Anwendungen, die noch <code>fahrinfo.vbb.de/restproxy</code> abfragen</dd>
-        <dt>Was tun?</dt><dd>Bis zu diesem Datum umstellen – <a href="#migration">Migrations-Checkliste</a>, <a href="#changelog">Changelog 2.49 → 2.52</a> und <a href="#changelog-253">Changelog 2.52 → 2.53</a>.</dd>
+        <dt>Betroffen</dt><dd>Alle Anwendungen, die noch <code>fahrinfo.vbb.de/restproxy</code> abfragen oder den Dialekt 2.49 erwarten</dd>
+        <dt>Was tun?</dt><dd>Auf <code>vbb.hafas.cloud/api/fahrinfo/latest</code> umstellen und die Auswertung auf 2.53 nachziehen – <a href="#migration">Checkliste: von 2.49 auf 2.53</a>, <a href="#changelog">Changelog 2.49 → 2.52</a> und <a href="#changelog-253">Changelog 2.52 → 2.53</a>. Auf die Umlegung der alten Basis-URL nicht bauen: Sie ist eine Schonfrist, keine zugesagte Adresse.</dd>
+      </dl>
+    </div>
+  </li>
+
+  <li class="ev" data-start="2026-12-01T00:00" data-end="2026-12-02T23:59">
+    <div class="ev-when"><b>bis Mi 02.12.2026</b><span>ohne Ankündigung</span></div>
+    <div class="ev-body">
+      <h3>Neue Patch-Stände 2.53.2 und 2.49.7 <span class="badge b-chg ev-state">angekündigt</span></h3>
+      <p>Beide Umgebungen melden unter <code>latest</code> jetzt <code>serverVersion 2.53.2</code> statt <code>2.53.1</code> und unter <code>previous</code> <code>2.49.7</code> statt <code>2.49.5</code>. Die Dialektversionen sind unverändert (2.53 bzw. 2.49), die WADL-Beschreibungen und das Schema <code>rest-2.53.xsd</code> ebenfalls – ein Ankündigungstermin ist uns nicht bekannt. Mit derselben Prüfung fällt auf: Die Fahrplanperiode beginnt jetzt am 28.11.2026.</p>
+      <dl class="kv">
+        <dt>Betroffen</dt><dd>Anwendungen, die <code>serverVersion</code> genau vergleichen statt auf die <code>dialectVersion</code> zu schauen</dd>
+        <dt>Was tun?</dt><dd>Versionsprüfungen auf die Dialektversion stützen und Patch-Sprünge nicht als Fehler behandeln. Fachlich ist nichts zu tun.</dd>
       </dl>
     </div>
   </li>
@@ -1631,7 +1656,7 @@ Content-Type: application/json; charset=UTF-8
 
 <div class="prose">
 <h3 class="sub" id="abgeschlossen">Vergangene Termine</h3>
-<p>Abgeschlossene Termine bleiben in der Liste oben eine Weile ausgegraut stehen und werden dann entfernt. Als <em>abgeschlossen</em> markiert sind derzeit der Lasttest vom 19.11.2026 und die Anhebung des Produktivsystems auf 2.53 bis zum 23.11.2026. Offen ist allein die Abschaltung der alten Schnittstelle am 30.11.2026.</p>
+<p>Abgeschlossene Termine bleiben in der Liste oben eine Weile ausgegraut stehen und werden dann entfernt. Alle vier Einträge sind abgeschlossen: der Lasttest vom 19.11.2026, die Anhebung des Produktivsystems auf 2.53 bis zum 23.11.2026, der Umzug auf das neue System am 30.11.2026 und die Patch-Stände 2.53.2 bzw. 2.49.7 bis zum 02.12.2026. Offene Termine gibt es derzeit nicht.</p>
 </div>
 
 <h2 id="melden">Störung melden</h2>
@@ -1664,11 +1689,11 @@ Content-Type: application/json; charset=UTF-8
 </div>
 <div class="code"><div class="lbl">Prüfung mit curl<button class="copy" type="button">Kopieren</button></div><pre>curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" "https://vbb.hafas.cloud/api/fahrinfo/latest/datainfo?wadl"
 curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" "https://vbb.demo.hafas.cloud/api/fahrinfo/latest/datainfo?wadl"
-curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" "https://fahrinfo.vbb.de/restproxy/latest/location.name?wadl"
+curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" "https://vbb.hafas.cloud/api/fahrinfo/previous/datainfo?wadl"
 curl -sI -o /dev/null -w "%{http_code} %{time_total}s\n" -A "meine-anwendung/1.0 (kontakt@example.org)" "https://production.gtfsrt.vbb.de/data"</pre></div>
 
 <footer>
-  VBB Fahrinfo-API, HAFAS ReST 2.53 · Dokumentationsstand 23.11.2026 · Kontakt: <a href="mailto:api@vbb.de">api@vbb.de</a> · Diese Dokumentation steht unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> (Quellenangabe: „VBB Fahrinfo-API – Dokumentation, VBB, CC BY 4.0“), die Code-Beispiele unter <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de">CC0 1.0</a>. · Die Beispielantworten stammen aus Live-Abfragen und sind gekürzt; Zeiten und IDs ändern sich mit dem Fahrplan.
+  VBB Fahrinfo-API, HAFAS ReST 2.53 · Dokumentationsstand 02.12.2026 · <a href="index.en.html" hreflang="en" lang="en">English version</a> · Kontakt: <a href="mailto:api@vbb.de">api@vbb.de</a> · Diese Dokumentation steht unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license">CC BY 4.0</a> (Quellenangabe: „VBB Fahrinfo-API – Dokumentation, VBB, CC BY 4.0“), die Code-Beispiele unter <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de">CC0 1.0</a>. · Die Beispielantworten stammen aus Live-Abfragen und sind gekürzt; Zeiten und IDs ändern sich mit dem Fahrplan.
 </footer>
 
 </div><!-- /col -->

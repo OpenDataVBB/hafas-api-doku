@@ -1,0 +1,1946 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VBB Fahrinfo API 2.53</title>
+<meta name="description" content="Developer documentation for the VBB Fahrinfo API (HAFAS ReST): production and demo system 2.53, services, parameters, examples, error handling and changelogs.">
+<!-- Fonts embedded locally (IBM Plex, SIL Open Font License 1.1, see fonts/OFL.txt) -->
+<style>
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-style: italic; font-weight: 400; font-display: swap; src: url('fonts/ibm-plex-sans-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans Condensed'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/ibm-plex-sans-condensed-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans Condensed'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/ibm-plex-sans-condensed-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans Condensed'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/ibm-plex-sans-condensed-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+</style>
+
+<style>
+/* Layout: reference document with a fixed navigation column on the left, reading column ~72ch, code blocks may scroll wider */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --fg: #16202b;
+  --muted: #566372;
+  --line: #d9dfe6;
+  --accent: #0d5aa7;
+  --accent-soft: #e4eef9;
+  --code-bg: #f0f3f7;
+  --code-fg: #1b2733;
+  --new: #1d7a46;  --new-bg: #e2f3e9;
+  --chg: #9a5b00;  --chg-bg: #fbefd9;
+  --del: #b42318;  --del-bg: #fbe5e3;
+  --req: #b42318;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --step-0: 1rem; --step-1: 1.2rem; --step-2: 1.5rem; --step-3: 2.1rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f151c; --surface: #151d26; --fg: #e3e9ef; --muted: #9aa8b6; --line: #2a3643;
+    --accent: #6cb0f2; --accent-soft: #16304a; --code-bg: #1a242f; --code-fg: #dbe4ec;
+    --new: #6fd39b; --new-bg: #143423; --chg: #f0b45a; --chg-bg: #3a2a10; --del: #f28b82; --del-bg: #3d1b18; --req: #f28b82;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f151c; --surface: #151d26; --fg: #e3e9ef; --muted: #9aa8b6; --line: #2a3643;
+  --accent: #6cb0f2; --accent-soft: #16304a; --code-bg: #1a242f; --code-fg: #dbe4ec;
+  --new: #6fd39b; --new-bg: #143423; --chg: #f0b45a; --chg-bg: #3a2a10; --del: #f28b82; --del-bg: #3d1b18; --req: #f28b82;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 16px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+code, pre, kbd { font-family: var(--font-mono); font-size: 0.875em; }
+:not(pre) > code { background: var(--code-bg); color: var(--code-fg); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+
+.shell { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: 100vh; }
+nav.toc {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  border-right: 1px solid var(--line); background: var(--surface);
+  padding-block: 28px 40px; padding-inline: 22px;
+  font-size: 0.875rem;
+}
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.01em; line-height: 1.2; }
+.brand small { display: block; font-family: var(--font-mono); font-weight: 400; font-size: 0.75rem; color: var(--muted); margin-top: 4px; letter-spacing: 0; }
+nav.toc h4 { font-family: var(--font-display); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 22px 0 6px; font-weight: 600; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+nav.toc a { display: block; padding: 3px 8px; margin-left: -8px; border-radius: 5px; color: var(--fg); text-decoration: none; }
+nav.toc a:hover { background: var(--accent-soft); }
+nav.toc a code { background: none; padding: 0; font-size: 0.82rem; }
+
+main {
+  padding-block: 40px 96px;
+  padding-left: max(32px, env(safe-area-inset-left, 0px));
+  padding-right: max(32px, env(safe-area-inset-right, 0px));
+}
+.col { max-width: 980px; }
+.prose { max-width: 74ch; }
+
+header.hero { border-bottom: 1px solid var(--line); padding-bottom: 28px; margin-bottom: 8px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.02em; }
+h1 { font-family: var(--font-display); font-size: var(--step-3); line-height: 1.1; margin: 8px 0 12px; font-weight: 700; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.2; margin: 64px 0 12px; padding-top: 12px; font-weight: 700; text-wrap: balance; scroll-margin-top: 16px; }
+h3 { font-family: var(--font-display); font-size: var(--step-1); margin: 36px 0 8px; font-weight: 600; scroll-margin-top: 16px; }
+h4 { font-size: 0.95rem; margin: 22px 0 6px; font-weight: 600; }
+p, ul, ol { margin: 0 0 14px; }
+li { margin-bottom: 4px; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 70ch; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); margin-top: 22px; overflow: hidden; }
+.facts div { padding: 12px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; margin: 0 -1px -1px 0; }
+.facts dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-family: var(--font-display); font-weight: 600; }
+.facts dd { margin: 2px 0 0; font-family: var(--font-mono); font-size: 0.85rem; overflow-wrap: anywhere; }
+
+/* Service heading: method + path like a timetable line */
+.endpoint { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0 16px; font-family: var(--font-mono); font-size: 0.9rem; }
+.endpoint .m { font-weight: 500; background: var(--accent); color: var(--surface); padding: 1px 8px; border-radius: 4px; font-size: 0.78rem; letter-spacing: 0.04em; }
+.endpoint .p { overflow-wrap: anywhere; min-width: 0; }
+.endpoint .p b { font-weight: 500; color: var(--accent); }
+
+.badge { display: inline-block; font-family: var(--font-display); font-weight: 600; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; vertical-align: 2px; white-space: nowrap; }
+.b-new { color: var(--new); background: var(--new-bg); }
+.b-chg { color: var(--chg); background: var(--chg-bg); }
+.b-del { color: var(--del); background: var(--del-bg); }
+.b-req { color: var(--req); background: var(--del-bg); }
+.b-demo { color: var(--accent); background: var(--accent-soft); }
+
+.tbl { overflow-x: auto; margin: 10px 0 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.875rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-family: var(--font-display); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); background: var(--bg); white-space: nowrap; }
+td:first-child { white-space: nowrap; }
+td code { white-space: nowrap; }
+td.wrap code { white-space: normal; }
+.num { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+tr.grp td { background: var(--bg); font-family: var(--font-display); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); padding-top: 10px; }
+
+.code { position: relative; margin: 10px 0 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--code-bg); }
+.code .lbl { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 12px; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.code pre { margin: 0; padding: 12px 14px; overflow: auto; max-height: 460px; color: var(--code-fg); line-height: 1.5; tab-size: 2; }
+.copy { font: 500 0.72rem var(--font-body); letter-spacing: 0.02em; text-transform: none; color: var(--accent); background: transparent; border: 1px solid var(--line); border-radius: 5px; padding: 2px 9px; cursor: pointer; }
+.copy:hover { background: var(--surface); }
+
+.note { border: 1px solid var(--line); border-left-width: 4px; border-radius: 6px; padding: 12px 16px; margin: 14px 0 18px; background: var(--surface); max-width: 80ch; }
+.note p:last-child, .note ul:last-child { margin-bottom: 0; }
+.note.info { border-left-color: var(--accent); }
+.note.warn { border-left-color: var(--chg); }
+.note.crit { border-left-color: var(--del); }
+.note strong:first-child { font-family: var(--font-display); letter-spacing: 0.01em; }
+
+.prod { display: inline-block; min-width: 2.6em; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 0.78rem; padding: 1px 6px; border-radius: 4px; color: #fff; }
+
+.steps { display: grid; gap: 14px; counter-reset: s; margin: 14px 0; }
+.steps > div { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 4px 12px; }
+.steps > div::before { counter-increment: s; content: counter(s); grid-row: span 3; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.steps h4 { margin: 4px 0 2px; }
+
+.svc-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--muted); margin: -4px 0 10px; }
+hr.sep { border: 0; border-top: 1px solid var(--line); margin: 56px 0 0; }
+
+.cl-ver { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-top: 8px; }
+.cl-ver .v { font-family: var(--font-mono); font-size: 1rem; font-weight: 500; }
+ul.cl { list-style: none; padding: 0; display: grid; gap: 8px; max-width: 86ch; }
+ul.cl li { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: 10px; align-items: baseline; margin: 0; }
+ul.cl li > .badge { justify-self: start; }
+
+footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; max-width: 80ch; }
+
+/* Status display: availability cards and schedule list */
+.b-mut { color: var(--muted); background: var(--code-bg); }
+.btn { font: 500 0.82rem var(--font-body); color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 5px 12px; cursor: pointer; }
+.btn:hover { background: var(--accent-soft); }
+.btn[disabled] { opacity: 0.55; cursor: progress; }
+h3.sub { margin-top: 44px; }
+
+.sv-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 16px 0 14px; max-width: 980px; }
+.sv-sum { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; min-width: 0; }
+.sv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(258px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.sv { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 14px 16px; min-width: 0; }
+.sv-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.sv-head h3 { font-size: 1rem; margin: 0; }
+.sv .url { display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); overflow-wrap: anywhere; margin-top: 2px; }
+.sv .state { display: flex; align-items: center; gap: 9px; margin: 12px 0 0; font-weight: 600; font-size: 0.95rem; }
+.sv .fact { margin: 6px 0 0; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); overflow-wrap: anywhere; }
+.dot { width: 11px; height: 11px; border-radius: 50%; flex: none; background: var(--muted); }
+.s-ok .dot { background: var(--new); }      .s-ok .state { color: var(--new); }
+.s-warn .dot { background: var(--chg); }    .s-warn .state { color: var(--chg); }
+.s-down .dot { background: var(--del); }    .s-down .state { color: var(--del); }
+.s-wait .dot { background: var(--muted); }  .s-wait .state { color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .s-wait .dot { animation: pulse 1.1s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+}
+
+ol.tl { list-style: none; padding: 0; margin: 18px 0 8px; max-width: 980px; }
+ol.tl > li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 6px 20px; padding: 18px 0; border-top: 1px solid var(--line); margin: 0; }
+ol.tl > li:last-child { border-bottom: 1px solid var(--line); }
+.ev-when { font-family: var(--font-mono); font-size: 0.85rem; }
+.ev-when b { display: block; font-weight: 500; }
+.ev-when span { color: var(--muted); font-size: 0.78rem; }
+.ev-body h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.ev-body > p { max-width: 70ch; }
+.ev-body > p:last-child { margin-bottom: 0; }
+li.ev-past { opacity: 0.62; }
+dl.kv { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 4px 14px; margin: 10px 0 0; font-size: 0.875rem; }
+dl.kv dt { font-family: var(--font-display); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); padding-top: 3px; }
+dl.kv dd { margin: 0; min-width: 0; }
+
+@media (max-width: 960px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  nav.toc { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line);
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px; }
+  nav.toc .lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 20px; }
+  main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; }
+  ul.cl li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  ol.tl > li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  dl.kv { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  dl.kv dd { margin-bottom: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<nav class="toc" aria-label="Contents">
+  <div class="brand">VBB Fahrinfo API<small>HAFAS ReST · production and demo 2.53</small></div>
+  <div class="lists">
+    <div>
+      <h4>Basics</h4>
+      <ul>
+        <li><a href="#ueberblick">Overview</a></li>
+        <li><a href="#schnellstart">Quick start</a></li>
+        <li><a href="#systeme">Systems and versions</a></li>
+        <li><a href="#auth">Authentication and access</a></li>
+        <li><a href="#konventionen">General conventions</a></li>
+        <li><a href="#ids">Stops, stop points, IDs</a></li>
+        <li><a href="#linien">Lines and global IDs</a></li>
+        <li><a href="#produkte">Product classes</a></li>
+        <li><a href="#betreiber">Transport operators</a></li>
+        <li><a href="#echtzeit">Real-time data</a></li>
+        <li><a href="#auslastung">Occupancy</a></li>
+        <li><a href="#hinweise">Notes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#location-name"><code>location.name</code></a></li>
+        <li><a href="#location-nearbystops"><code>location.nearbystops</code></a></li>
+        <li><a href="#departureboard"><code>departureBoard</code></a></li>
+        <li><a href="#arrivalboard"><code>arrivalBoard</code></a></li>
+        <li><a href="#trip"><code>trip</code></a></li>
+        <li><a href="#journeydetail"><code>journeyDetail</code></a></li>
+        <li><a href="#gisroute"><code>gisroute</code></a></li>
+        <li><a href="#journeypos"><code>journeypos</code></a></li>
+        <li><a href="#himsearch"><code>himsearch</code></a></li>
+        <li><a href="#datainfo"><code>datainfo</code></a></li>
+        <li><a href="#wadl"><code>wadl</code> / <code>xsd</code></a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Operations</h4>
+      <ul>
+        <li><a href="#fehler">Error handling</a></li>
+        <li><a href="#praxis">Good practice</a></li>
+        <li><a href="#changelog-253">Changelog 2.52 → 2.53</a></li>
+        <li><a href="#changelog">Changelog 2.49 → 2.52</a></li>
+        <li><a href="#bekannte-fehler">Known issues</a></li>
+        <li><a href="#migration">From 2.49 to 2.53</a></li>
+      </ul>
+      <h4>Status</h4>
+      <ul>
+        <li><a href="#status">Availability now</a></li>
+        <li><a href="#termine">Schedule</a></li>
+        <li><a href="#melden">Report a problem</a></li>
+        <li><a href="#pruefung">How we check</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="col">
+
+<header class="hero" id="ueberblick">
+  <div class="eyebrow">Developer documentation · as of 2 Dec 2026</div>
+  <h1>VBB Fahrinfo API (HAFAS ReST 2.53)</h1>
+  <p class="lead">The Fahrinfo API provides scheduled and real-time public transport data for Berlin and Brandenburg: stop search, departure and arrival boards, journey planning, journey details, vehicle positions, disruption messages and fare information. The interface is based on Hacon's HAFAS ReST API. The move to the new system was completed on 30 November 2026; <code>vbb.hafas.cloud/api/fahrinfo/latest</code> has been the interface for live operation ever since.</p>
+  <dl class="facts">
+    <div><dt>Base URL production</dt><dd>https://vbb.hafas.cloud/api/fahrinfo/latest</dd></div>
+    <div><dt>Base URL demo</dt><dd>https://vbb.demo.hafas.cloud/api/fahrinfo/latest</dd></div>
+    <div><dt>Version production</dt><dd>2.53 (server 2.53.2) under /latest · 2.49 (server 2.49.7) under /previous</dd></div>
+    <div><dt>Version demo</dt><dd>2.53 (server 2.53.2) under /latest · 2.49 (server 2.49.7) under /previous</dd></div>
+    <div><dt>Formats</dt><dd>JSON, XML (default)</dd></div>
+    <div><dt>Authentication</dt><dd>accessId (query parameter)</dd></div>
+    <div><dt>Timetable period</dt><dd>28 Nov 2026 – 11 Dec 2027</dd></div>
+    <div><dt>Coverage</dt><dd>38 operators · 7 product classes</dd></div>
+    <div><dt>Real-time</dt><dd>disruption messages and occupancy connected</dd></div>
+    <div><dt>Contact</dt><dd><a href="mailto:api@vbb.de">api@vbb.de</a></dd></div>
+  </dl>
+</header>
+
+<div class="prose">
+
+
+<h2 id="schnellstart">Quick start</h2>
+<p>Most applications get by with three services: find places, show departures and search for journeys. In all examples, replace <code>$ACCESS_ID</code> with your personal access ID. The examples use the base URL of the production system; for the <a href="#systeme">demo system</a>, replace <code>vbb.hafas.cloud</code> with <code>vbb.demo.hafas.cloud</code>.</p>
+
+<div class="steps">
+  <div>
+    <h4>Search for a stop by name</h4>
+    <p>For every stop, the response contains the <code>extId</code> (e.g. <code>900100003</code> for S+U Alexanderplatz).</p>
+    <div class="code"><div class="lbl">Request<button class="copy" type="button">Copy</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/location.name?accessId=$ACCESS_ID&amp;input=Alexanderplatz&amp;type=S&amp;maxNo=5&amp;format=json"</pre></div>
+  </div>
+  <div>
+    <h4>Retrieve departures at that stop</h4>
+    <p>The departure board contains scheduled and real-time data, line, direction and track or platform.</p>
+    <div class="code"><div class="lbl">Request<button class="copy" type="button">Copy</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/departureBoard?accessId=$ACCESS_ID&amp;id=900100003&amp;duration=30&amp;format=json"</pre></div>
+  </div>
+  <div>
+    <h4>Search for a journey between two stops</h4>
+    <p>Here from Alexanderplatz to Zoologischer Garten (<code>900023201</code>).</p>
+    <div class="code"><div class="lbl">Request<button class="copy" type="button">Copy</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/trip?accessId=$ACCESS_ID&amp;originId=900100003&amp;destId=900023201&amp;format=json"</pre></div>
+  </div>
+</div>
+
+<h2 id="systeme">Systems and versions</h2>
+<p>The Fahrinfo API runs in two environments, and each environment offers two version levels side by side. The <strong>production system</strong> carries applications in live operation, the <strong>demo system</strong> is there for development and testing; in the path, <code>latest</code> selects the current level and <code>previous</code> the preceding one. The demo system receives new versions first and at times runs ahead of production; at the moment both environments are at the same level.</p>
+<div class="endpoint"><span class="m">GET</span><span class="p">https://vbb<b>[.demo]</b>.hafas.cloud/api/fahrinfo/<b>{latest|previous}</b>/{service}?accessId=…</span></div>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Production system<br><code>vbb.hafas.cloud</code></th><th>Demo system<br><code>vbb.demo.hafas.cloud</code></th></tr></thead>
+<tbody>
+<tr><td><code>/api/fahrinfo/latest</code></td><td><code>dialectVersion 2.53</code><br>server <code>2.53.2</code></td><td><code>dialectVersion 2.53</code><br>server <code>2.53.2</code></td></tr>
+<tr><td><code>/api/fahrinfo/previous</code></td><td><code>dialectVersion 2.49</code><br>server <code>2.49.7</code></td><td><code>dialectVersion 2.49</code><br>server <code>2.49.7</code></td></tr>
+<tr><td>XML schema</td><td class="wrap"><code>…/latest/xsd/rest-2.53.xsd</code><br><code>…/previous/xsd/rest-2.49.xsd</code></td><td class="wrap"><code>…/latest/xsd/rest-2.53.xsd</code><br><code>…/previous/xsd/rest-2.49.xsd</code></td></tr>
+<tr><td>Purpose</td><td>Stable private or public operation</td><td>Development, testing, experimenting</td></tr>
+<tr><td>Access ID</td><td colspan="2">The same <code>accessId</code>; it is enabled per system, see <a href="#zugang">Requesting access</a>.</td></tr>
+<tr><td>Request limits</td><td>Agreed individually</td><td>Stricter than in the production system</td></tr>
+<tr><td>Services</td><td colspan="2">The same eleven in all four combinations: <code>location.name</code>, <code>location.nearbystops</code>, <code>departureBoard</code>, <code>arrivalBoard</code>, <code>trip</code>, <code>recon</code>, <code>journeyDetail</code>, <code>gisroute</code>, <code>journeypos</code>, <code>himsearch</code>, <code>datainfo</code> – <code>datainfo</code> is currently <a href="#bekannte-fehler">not enabled</a> in the production system.</td></tr>
+</tbody></table></div>
+<p>Version information as of 2 December 2026. On that day, all four combinations were queried again. Under <code>latest</code>, both environments answer with <code>dialectVersion 2.53</code> and <code>serverVersion 2.53.2</code>, under <code>previous</code> with <code>2.49</code> and <code>2.49.7</code>; the patch levels are identical across environments. Compared with the state before the move, the patch numbers have gone up (previously <code>2.53.1</code> and <code>2.49.5</code>), while the dialect versions are unchanged. The differences between 2.52 and 2.53 are small and listed individually in the <a href="#changelog-253">changelog 2.52 → 2.53</a>, those between 2.49 and 2.52 in the <a href="#changelog">changelog 2.49 → 2.52</a>.</p>
+<p>That both environments are at the same level under <code>latest</code> can also be read from their descriptions (checked on 2 December 2026): the WADL descriptions of all eleven services are <strong>identical</strong> apart from the base URL, and the schema <code>rest-2.53.xsd</code> is byte for byte the same in both environments (352,238 bytes, same checksum). The highest version a WADL under <code>latest</code> carries on a parameter is <code>2.53</code> – neither environment currently offers a newer dialect. Schemas of older levels are no longer available under <code>latest</code>: <code>rest-2.52.xsd</code> answers with <code>404</code>.</p>
+
+<h3><code>latest</code> and <code>previous</code> in the path</h3>
+<p>Under <code>previous</code>, each environment keeps the preceding version level available – currently dialect version <strong>2.49</strong> in both cases. Checked on 2 December 2026:</p>
+<ul>
+  <li>The WADL descriptions of all eleven services are <strong>identical</strong> under <code>/previous</code> in both environments apart from the base URL, and both report the same patch level <code>2.49.7</code>.</li>
+  <li>The XML schema <code>rest-2.49.xsd</code> is <strong>byte for byte the same</strong> under <code>vbb.hafas.cloud/…/previous</code> and under <code>vbb.demo.hafas.cloud/…/previous</code> (342,955 bytes, same checksum).</li>
+  <li><code>format=jsonp</code> and <code>jsonpCallback</code> still exist under <code>/previous</code>; under <code>/latest</code> they have been <a href="#changelog">removed</a>.</li>
+  <li>The parameters introduced in the 2.5x versions are missing under <code>/previous</code>: <code>globallineids</code>, <code>operators</code> in <code>location.name</code>, <code>duration</code> in <code>location.nearbystops</code>, <code>meta</code> in <code>recon</code> and <code>operatorGlobalIds</code>. Conversely, <code>himsearch</code> there still knows <code>affectedJourneyMode</code> and <code>affectedJourneyStopMode</code>.</li>
+</ul>
+<div class="note warn">
+<p><strong>The path is not a version number.</strong> <code>latest</code> and <code>previous</code> point to shifting levels: what is under <code>latest</code> today moves to <code>previous</code> at the environment's next version jump – as happened to 2.49 and, most recently, to 2.52 in the production system. If your application depends on a particular dialect version, check <code>dialectVersion</code> in the response instead of relying on the path.</p>
+</div>
+<div class="note">
+<p><strong><code>/previous</code> is a fallback, not a permanent solution.</strong> The path does speak dialect 2.49, but it runs on the new system and therefore on its data: responses may differ in content from what a 2.49 application has seen so far – for instance in the <a href="#ids">stop hierarchy</a>. How long <code>/previous</code> will remain available is not guaranteed. Plan the switch to <code>/latest</code>, and clear any longer use of <code>/previous</code> with <a href="mailto:api@vbb.de">api@vbb.de</a> in advance.</p>
+</div>
+
+<h3 id="versionspfade">Version numbers in the path do not work</h3>
+<p><code>latest</code> and <code>previous</code> are the <strong>only</strong> valid version paths. A dialect version as part of the path – <code>…/api/fahrinfo/2.53/…</code> or <code>…/api/fahrinfo/2.49/…</code> – is not served, not even when exactly that version runs under <code>latest</code> or <code>previous</code>. So send your requests to <code>/latest</code> or <code>/previous</code> only.</p>
+<p>This matters above all for existing links: older applications and documents often carry URLs with a version number in the path. If you take over such URLs and only swap the host, you will not get an error message from the interface, but one from the web server. Checked on 2 December 2026:</p>
+<div class="tbl"><table>
+<thead><tr><th>Requested path</th><th>Production system<br><code>vbb.hafas.cloud</code></th><th>Demo system<br><code>vbb.demo.hafas.cloud</code></th></tr></thead>
+<tbody>
+<tr><td><code>/api/fahrinfo/latest/{service}</code></td><td colspan="2">Response from the interface – the correct way</td></tr>
+<tr><td><code>/api/fahrinfo/previous/{service}</code></td><td colspan="2">Response from the interface – the correct way</td></tr>
+<tr><td><code>/api/fahrinfo/2.53/{service}</code></td><td><code>404</code>, HTML page from the web server</td><td><code>401</code> without a body, <code>WWW-Authenticate: Basic</code></td></tr>
+<tr><td><code>/api/fahrinfo/2.49/{service}</code></td><td><code>404</code>, HTML page from the web server</td><td><code>401</code> without a body, <code>WWW-Authenticate: Basic</code></td></tr>
+</tbody></table></div>
+<p>Both error patterns look like something other than what they are. The production system's <code>404</code> comes from the web server, not from HAFAS: it carries <code>Content-Type: text/html</code> and neither <code>serverVersion</code> and <code>dialectVersion</code> nor an <code>errorCode</code>. Error handling that reads every response as XML or JSON from the interface comes up empty here – check the <code>Content-Type</code> before you parse. The demo system's empty <code>401</code>, in turn, looks like a problem with the access ID, but it is likewise just an unknown URL; a genuine <code>401</code> from the interface always carries a body with <code>errorCode: "API_AUTH"</code>.</p>
+<div class="note warn">
+<p><strong>What to do.</strong> Search your code, your CMS and your configuration files for paths with a version number (<code>/2.49/</code>, <code>/2.52/</code>, <code>/2.53/</code>) and replace them with <code>/latest</code> – or, as a short-term fallback, with <code>/previous</code>. Swapping the host alone is not enough.</p>
+</div>
+
+<h3>Determining an environment's version yourself</h3>
+<p>Every response states <code>serverVersion</code> and <code>dialectVersion</code> – including every error response. For a quick check, a request without any access ID is therefore enough:</p>
+<div class="code"><div class="lbl">Request<button class="copy" type="button">Copy</button></div><pre>curl "https://vbb.demo.hafas.cloud/api/fahrinfo/latest/datainfo?format=json"</pre></div>
+<div class="code"><div class="lbl">Response (HTTP 400, wrapped)</div><pre>&lt;Error serverVersion="2.53.2" dialectVersion="2.53"
+       errorCode="API_PARAM"
+       errorText="Missing value for required param accessId"
+       requestId="default-request-id"
+       xmlns="http://hacon.de/hafas/proxy/hafas-proxy"/&gt;</pre></div>
+<p>Without an <code>accessId</code>, the server answers with <code>400</code> and – regardless of <code>format=json</code> – with XML; the version information is in there all the same. Which parameters an environment knows is shown by its <a href="#wadl">WADL</a>: there, every parameter carries the version since which it has existed.</p>
+<p>A typo in the version path – and likewise a version number instead of <code>latest</code> or <code>previous</code> – shows up differently in the two environments: the production system answers with <code>404</code>, the demo system with an empty <code>401</code>. Both are described above under <a href="#versionspfade">Version numbers in the path do not work</a>.</p>
+
+<div class="note"><p><strong>The demo system does not replace the production system.</strong> It has stricter request limits, may be restarted or raised to a new level for testing, and is not intended for continuous operation. Applications that other people use belong on the production system.</p></div>
+
+<h2 id="auth">Authentication and access</h2>
+<p>Every request to a data service must contain your personal access ID in the query parameter <code>accessId</code> (max. 128 characters). Access IDs issued before the move remain valid; you do not need a new one.</p>
+<h3 id="zugang">Requesting access</h3>
+<p>Access is granted in two stages: for development and testing you receive an ID for the demo system, and for running your application you receive access to the production system.</p>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Demo system</th><th>Production system</th></tr></thead>
+<tbody>
+<tr><td>Base URL</td><td><code>https://vbb.demo.hafas.cloud/api/fahrinfo/latest</code></td><td><code>https://vbb.hafas.cloud/api/fahrinfo/latest</code></td></tr>
+<tr><td>Version under <code>/latest</code></td><td><code>2.53</code></td><td><code>2.53</code></td></tr>
+<tr><td>Version under <code>/previous</code></td><td><code>2.49</code></td><td><code>2.49</code></td></tr>
+<tr><td>Purpose</td><td>Development, testing, experimenting</td><td>Stable private or public operation</td></tr>
+<tr><td>How to apply</td><td>Email to <a href="mailto:api@vbb.de">api@vbb.de</a></td><td><a href="https://unternehmen.vbb.de/digitale-services/api/zugang-produktivsystem/">Form on unternehmen.vbb.de</a></td></tr>
+<tr><td>Conditions</td><td>No prior agreement required</td><td>Agreement to four conditions (see below)</td></tr>
+<tr><td>Request limits</td><td>Stricter than in the production system</td><td>Agreed individually</td></tr>
+</tbody></table></div>
+<h4>Demo system</h4>
+<p>To get started, an email to <a href="mailto:api@vbb.de">api@vbb.de</a> is enough. We will get back to you promptly with access to the demo system. The demo system offers the same services as the production system, but request limits are somewhat stricter and the version level may differ – at present both environments speak version 2.53 under <code>latest</code> (see <a href="#systeme">Systems and versions</a>). To operate an application, apply for access to the production system afterwards.</p>
+<h4>Production system</h4>
+<p>Once your application runs reliably and is to be operated privately or publicly in production, apply for access to the production system using the <a href="https://unternehmen.vbb.de/digitale-services/api/zugang-produktivsystem/">form on unternehmen.vbb.de</a>. State your name or company and your email address there, as well as your current access ID for the demo system. You will again be informed by email once production access has been enabled.</p>
+<p>With the application you agree to four conditions:</p>
+<div class="tbl"><table>
+<thead><tr><th>Condition</th><th>Content</th></tr></thead>
+<tbody>
+<tr><td>Data quality</td><td>VBB compiles the data carefully but accepts no warranty as to its accuracy, completeness or currency.</td></tr>
+<tr><td>Downtime</td><td>There is no entitlement to use the service. VBB endeavours to provide uninterrupted operation but cannot rule out outages.</td></tr>
+<tr><td>Request volume</td><td>Requests must be made efficiently. In the event of excessive load, access may be deactivated temporarily.</td></tr>
+<tr><td>Attribution</td><td>VBB is to be named as the source of the timetable data, for example in your application's terms of use or imprint.</td></tr>
+</tbody></table></div>
+<p>The wording in the form is authoritative. Please direct questions about access to <a href="mailto:api@vbb.de">api@vbb.de</a>.</p>
+<h3>Request limits</h3>
+<p>In the production system, the permitted number of requests is agreed individually with VBB for each access ID; in the demo system, somewhat stricter limits apply. When applying, tell us which services you intend to use and how many requests per day and at peak times you expect. If your needs change – for instance through a new use case or substantially more users – please contact <a href="mailto:api@vbb.de">api@vbb.de</a> beforehand.</p>
+<div class="tbl"><table>
+<thead><tr><th>Situation</th><th>HTTP</th><th>errorCode</th></tr></thead>
+<tbody>
+<tr><td><code>accessId</code> missing</td><td class="num">400</td><td><code>API_PARAM</code> · "Missing value for required param accessId"</td></tr>
+<tr><td><code>accessId</code> unknown or blocked</td><td class="num">401</td><td><code>API_AUTH</code> · "access denied for … on departureBoard"</td></tr>
+<tr><td>ID not enabled for this service</td><td class="num">401</td><td><code>API_AUTH</code></td></tr>
+</tbody></table></div>
+<div class="note crit"><p><strong>Protect your access ID.</strong> The <code>accessId</code> is tied to you. Do not embed it in publicly delivered browser or app code; call the API through your own server instead. A request URL contains the ID in plain text; make sure it does not end up in publicly readable logs.</p></div>
+<p>The parameter <code>aid</code> (max. 64 characters) overrides server-side security settings and is only needed in special configurations agreed with VBB.</p>
+
+<h2 id="konventionen">General conventions</h2>
+
+<h3>Structure of a request</h3>
+<div class="endpoint"><span class="m">GET</span><span class="p">https://vbb.hafas.cloud/api/fahrinfo/latest/<b>{service}</b>?accessId=…&amp;{parameter}</span></div>
+<p>All parameters are passed as a URL query and must be URL-encoded (in particular <code>|</code>, <code>@</code>, <code>×</code>, spaces and umlauts in IDs and contexts). <code>GET</code> is recommended; <code>POST</code> with query parameters is also accepted. Choose host and version path (<code>latest</code> or <code>previous</code>) according to <a href="#systeme">Systems and versions</a>.</p>
+
+<h3>Parameters every service knows</h3>
+<div class="tbl"><table>
+<thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>accessId</code> <span class="badge b-req">required</span></td><td>string</td><td>–</td><td>Access ID, max. 128 characters.</td></tr>
+<tr><td><code>format</code></td><td>string</td><td>–</td><td><code>json</code> or <code>xml</code>. If omitted, the <code>Accept</code> header is evaluated; if that is missing too, the server answers with XML.</td></tr>
+<tr><td><code>lang</code></td><td>string</td><td><code>de</code></td><td>Language for texts and notes, e.g. <code>en</code> ("Handicap accessible" instead of "barrierefrei"). Stop and direction names remain unchanged.</td></tr>
+<tr><td><code>requestId</code></td><td>string</td><td>–</td><td>Your own identifier for tracing, max. 2048 characters. Returned in the response as <code>requestId</code>.</td></tr>
+<tr><td><code>aid</code></td><td>string</td><td>–</td><td>See <a href="#auth">Authentication</a>.</td></tr>
+</tbody></table></div>
+
+<h3>Data types and notations</h3>
+<div class="tbl"><table>
+<thead><tr><th>Kind</th><th>Format</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Date</td><td><code>YYYY-MM-DD</code></td><td><code>date=2026-12-03</code></td></tr>
+<tr><td>Time</td><td><code>hh:mm[:ss]</code>, 24&nbsp;h, seconds are ignored</td><td><code>time=07:45</code></td></tr>
+<tr><td>Time zone</td><td>All times are local time Europe/Berlin</td><td><code>"time":"09:52:00"</code></td></tr>
+<tr><td>Duration (response)</td><td>ISO 8601</td><td><code>"duration":"PT12M"</code></td></tr>
+<tr><td>Switches</td><td><code>0</code>/<code>1</code> or <code>false</code>/<code>true</code></td><td><code>passlist=1</code></td></tr>
+<tr><td>Coordinates</td><td>WGS84, decimal degrees with a dot</td><td><code>originCoordLat=52.521508</code></td></tr>
+<tr><td>Lists</td><td>comma-separated</td><td><code>lines=U5,S3</code></td></tr>
+<tr><td>Exclusion</td><td><code>!</code> before the value</td><td><code>categories=!Bus</code></td></tr>
+<tr><td>Prices</td><td>cents as an integer</td><td><code>"price":500</code> = €5.00</td></tr>
+</tbody></table></div>
+<div class="note warn"><p><strong>Unknown parameters are ignored.</strong> A misspelled filter (e.g. <code>lineids</code> on <code>departureBoard</code>, where it does not exist) does not cause an error but an unfiltered result. Check parameter names against the tables in this documentation or against the <a href="#wadl">WADL</a>. Invalid <em>values</em> of known parameters (e.g. <code>duration=5000</code>), by contrast, are rejected with <code>400 API_PARAM</code>.</p></div>
+
+<h3>Response format</h3>
+<p>Besides the payload, every successful JSON response contains this metadata:</p>
+<div class="code"><div class="lbl">Metadata (excerpt)</div><pre>{
+  "TechnicalMessages": { "TechnicalMessage": [ { "key": "requestTime", "value": "2026-12-02 09:49:46" } ] },
+  "serverVersion": "2.53.2",
+  "dialectVersion": "2.53",
+  "planRtTs": "2026-12-02T09:49:24.000+01:00"
+}</pre></div>
+<p><code>planRtTs</code> is the timestamp of the most recently loaded real-time data. In JSON, lists always appear as arrays, even with only one element. Fields without a value are omitted rather than delivered as <code>null</code>; treat every field as optional.</p>
+<p>Every response also carries an <code>X-Request-ID</code> header. Quote this value in support requests.</p>
+
+<h3>Transport</h3>
+<ul>
+  <li><strong>Compression:</strong> send <code>Accept-Encoding: gzip</code>. Responses are then compressed; with the large JSON responses this saves most of the data volume.</li>
+  <li><strong>CORS:</strong> the server answers preflight requests and permits calls from the browser. Even so, note the advice on protecting your access ID.</li>
+  <li><strong>Character set:</strong> UTF-8.</li>
+  <li><strong>Response times:</strong> simple queries usually take less than a second, journey searches with fares and polylines up to a few seconds. Do not set client timeouts below 10&nbsp;seconds.</li>
+</ul>
+
+<h2 id="ids">Stops, stop points and IDs</h2>
+<p>Since version 2.52 – and therefore in the current level 2.53 as well – the interface represents the full VBB stop hierarchy. This is the most important functional change compared with 2.49.</p>
+<div class="tbl"><table>
+<thead><tr><th>Level</th><th>Term in the API</th><th>extId</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Stop (station)</td><td><code>mainMast</code>, <code>isMainMast: true</code></td><td><code>900xxxxxx</code></td><td><code>900100003</code> S+U Alexanderplatz Bhf</td></tr>
+<tr><td>Stop point / platform / track</td><td>mast, <code>hasMainMast: true</code></td><td><code>300xxxxxx</code></td><td><code>300003233</code> S-Bahn platform track 3</td></tr>
+</tbody></table></div>
+<p>In responses, departures, arrivals, journey legs and stops now carry the <strong>stop point ID</strong> (<code>stopExtId: "300306026"</code>). You will find the associated stop in <code>mainMastExtId</code> or in the embedded <code>mainMast</code> object:</p>
+<div class="code"><div class="lbl">Departure (excerpt)</div><pre>{
+  "stop": "S+U Alexanderplatz Bhf/Gontardstr. (Berlin)",
+  "stopExtId": "300306026",
+  "hasMainMast": true,
+  "mainMastExtId": "900100026",
+  "altId": ["A×de:11000:900100026::1", "b×BVG_301008802"],
+  "mainMastAltId": ["A×de:11000:900100026", "b×BVG_100026"],
+  "track": "Pos. 15"
+}</pre></div>
+<h4>Which ID for what?</h4>
+<ul>
+  <li><strong>As input</strong> (<code>id</code>, <code>originId</code>, <code>destId</code>, <code>viaId</code> …), nine-digit stop IDs (<code>900…</code>) are still the right choice. Stop point IDs (<code>300…</code>) are accepted as well.</li>
+  <li><strong>For storing and matching</strong>, use <code>mainMastExtId</code> or the nationwide <strong>DHID</strong> (IFOPT format) from <code>altId</code> with the prefix <code>A×</code>, e.g. <code>de:11000:900100003</code> (stop) and <code>de:11000:900100003:2:52</code> (platform). The DHID is additionally provided as a note with the key <code>IF</code>.</li>
+  <li>The long HAFAS LID string (<code>"id": "A=1@O=…@L=900100003@…"</code>) can be used as input, but it contains version components (<code>@p=…</code>) and is not suitable for permanent storage.</li>
+</ul>
+<p>Further prefixes in <code>altId</code>: <code>b×</code> marks operator-specific IDs (e.g. <code>b×BVG_100026</code>, <code>b×DBS_8089001</code>).</p>
+
+<h2 id="linien">Lines and global IDs</h2>
+<p>From 2.52 onwards, every product (<code>Product</code>, <code>ProductAtStop</code>, <code>productAtStop</code>) contains a <code>LineInfo</code> object with stable, cross-system line IDs:</p>
+<div class="code"><div class="lbl">LineInfo</div><pre>"LineInfo": {
+  "GlobalIds": [ { "id": "de:VBB:11000000|Tram|M4:", "type": "A" } ],
+  "lineId": "de:VBB:11000000|Tram|M4:"
+}</pre></div>
+<p>The new parameter <code>globallineids</code> filters by these IDs. The value must carry the type as a prefix, separated by the character <code>×</code> (U+00D7, URL-encoded <code>%C3%97</code>):</p>
+<div class="code"><div class="lbl">Tram M4 only<button class="copy" type="button">Copy</button></div><pre>…/departureBoard?accessId=$ACCESS_ID&amp;id=900100003&amp;format=json
+   &amp;globallineids=A%C3%97de%3AVBB%3A11000000%7CTram%7CM4%3A</pre></div>
+<div class="note warn"><p><strong>No prefix, no matches.</strong> <code>globallineids=de:VBB:11000000|Tram|M4:</code> (without <code>A×</code>) returns an empty board, not an error.</p></div>
+<p>For simple cases the <code>lines</code> filter with the displayed line name is enough (<code>lines=U5</code>).</p>
+
+<h2 id="produkte">Product classes</h2>
+<p>The parameter <code>products</code> is a bit mask. Add up the values of the classes you want: <code>products=3</code> returns S-Bahn and U-Bahn, <code>products=127</code> all classes. The colours come from <code>datainfo</code> and may be used for display.</p>
+<div class="tbl"><table>
+<thead><tr><th>Bit</th><th>Class</th><th>catOut (examples)</th><th>Colour</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td><span class="prod" style="background:#37874A">S</span> S-Bahn (suburban rail)</td><td><code>S</code></td><td class="num">#37874A</td></tr>
+<tr><td class="num">2</td><td><span class="prod" style="background:#003399">U</span> U-Bahn (metro)</td><td><code>U</code></td><td class="num">#003399</td></tr>
+<tr><td class="num">4</td><td><span class="prod" style="background:#CC0000">Tram</span> Tram</td><td><code>Tram</code></td><td class="num">#CC0000</td></tr>
+<tr><td class="num">8</td><td><span class="prod" style="background:#993399">Bus</span> Bus (incl. on-demand and minibus)</td><td><code>Bus</code></td><td class="num">#993399</td></tr>
+<tr><td class="num">16</td><td><span class="prod" style="background:#0089C8">F</span> Ferry</td><td><code>Fähre</code></td><td class="num">#0089C8</td></tr>
+<tr><td class="num">32</td><td><span class="prod" style="background:#7D8185">FV</span> Long-distance rail</td><td><code>ICE</code>, <code>IC</code>, <code>EC</code>, <code>RJ</code>, <code>NJ</code>, <code>EN</code>, <code>TLK</code>, <code>RJX</code>, <code>DRF</code></td><td class="num">#7D8185</td></tr>
+<tr><td class="num">64</td><td><span class="prod" style="background:#E20019">RE</span> Regional rail</td><td><code>RE</code>, <code>RB</code>, <code>R</code>, <code>BKB</code></td><td class="num">#E20019</td></tr>
+</tbody></table></div>
+<p>The <code>categories</code> filter works with the category codes (<code>catOut</code>), e.g. <code>categories=!Bus</code> for everything except buses. Line colours of individual lines (e.g. S3 <code>#0066AD</code>) are given per product in <code>icon.backgroundColor</code>.</p>
+
+<h2 id="betreiber">Transport operators</h2>
+<p>The <code>operators</code> filter accepts the short code (<code>nameS</code>) or the full name. The numeric <code>id</code> is not recognised as a filter value. The current list is provided by <a href="#datainfo"><code>datainfo</code></a>; as of 2 December 2026 – 38 operators, unchanged from before the move:</p>
+<div class="tbl"><table>
+<thead><tr><th>Code</th><th>Name</th><th>Code</th><th>Name</th></tr></thead>
+<tbody>
+<tr><td><code>BVG</code></td><td>Berliner Verkehrsbetriebe</td><td><code>DBS</code></td><td>S-Bahn Berlin GmbH</td></tr>
+<tr><td><code>DB</code></td><td>DB Regio AG</td><td><code>ODE</code></td><td>ODEG Ostdeutsche Eisenbahn GmbH</td></tr>
+<tr><td><code>NEB</code></td><td>NEB Betriebsgesellschaft mbH</td><td><code>HAN</code></td><td>Hanseatische Eisenbahn</td></tr>
+<tr><td><code>MRB</code></td><td>Mitteldeutsche Regiobahn</td><td><code>FLX</code></td><td>FlixTrain GmbH</td></tr>
+<tr><td><code>goo</code></td><td>go.on Gesellschaft für Bus- und Schienenverkehr mbH</td><td><code>STE</code></td><td>Strausberger Eisenbahn GmbH</td></tr>
+<tr><td><code>BUK</code></td><td>Buckower Kleinbahn</td><td><code>SRS</code></td><td>Schöneicher Rüdersdorfer Straßenbahn GmbH</td></tr>
+<tr><td><code>ViP</code></td><td>Verkehrsbetrieb Potsdam GmbH</td><td><code>CV</code></td><td>Cottbusverkehr GmbH</td></tr>
+<tr><td><code>SVF</code></td><td>Stadtverkehrsgesellschaft mbH Frankfurt (Oder)</td><td><code>VBB</code></td><td>Verkehrsbetriebe Brandenburg an der Havel GmbH</td></tr>
+<tr><td><code>HAV</code></td><td>Havelbus Verkehrsgesellschaft mbH</td><td><code>reg</code></td><td>regiobus Potsdam Mittelmark GmbH</td></tr>
+<tr><td><code>OVG</code></td><td>Oberhavel Verkehrsgesellschaft mbH</td><td><code>BBG</code></td><td>Barnimer Busgesellschaft mbH</td></tr>
+<tr><td><code>VTF</code></td><td>Verkehrsgesellschaft Teltow-Fläming mbH</td><td><code>RVS</code></td><td>Regionale Verkehrsgesellschaft Dahme-Spreewald mbH</td></tr>
+<tr><td><code>VME</code></td><td>Verkehrsmanagement Elbe-Elster GmbH</td><td><code>VGO</code></td><td>Verkehrsgesellschaft Oberspreewald-Lausitz mbH</td></tr>
+<tr><td><code>mob</code></td><td>mobus Märkisch-Oderland Bus GmbH</td><td><code>BOS</code></td><td>Busverkehr Oder-Spree GmbH</td></tr>
+<tr><td><code>UVG</code></td><td>Uckermärkische Verkehrsgesellschaft mbH</td><td><code>ORP</code></td><td>ORP Ostprignitz-Ruppiner Personennahverkehrsgesellschaft mbH</td></tr>
+<tr><td><code>VGP</code></td><td>VG Prignitz mbH</td><td><code>SPN</code></td><td>Spree-Neiße-Cottbusverkehr</td></tr>
+<tr><td><code>DRO</code></td><td>DB Regio Bus Ost GmbH</td><td><code>PVG</code></td><td>Personenverkehrsgesellschaft Altmarkkreis Salzwedel mbH</td></tr>
+<tr><td><code>SDL</code></td><td>stendalbus</td><td><code>NJL</code></td><td>Nahverkehrsgesellschaft Jerichower Land mbH</td></tr>
+<tr><td><code>MWM</code></td><td>MWM-Solutions GmbH</td><td><code>Ang</code></td><td>Günter Anger Güterverkehrs GmbH &amp; Co. Omnibusvermietung KG</td></tr>
+<tr><td><code>SCH</code></td><td>Busverkehr Gerd Schmidt</td><td><code>VET</code></td><td>Vetter GmbH</td></tr>
+</tbody></table></div>
+
+<h3>Global operator IDs <span class="badge b-new">from 2.53</span></h3>
+<p>Besides a short code and a name, an operator can carry a list of global, cross-system IDs: <code>Operator[].globalId[]</code> in <a href="#datainfo"><code>datainfo</code></a>, each entry with <code>id</code> and <code>type</code> – built like the <a href="#linien">global line IDs</a>. From version 2.53, <code>departureBoard</code>, <code>arrivalBoard</code> and <code>trip</code> filter on them with the parameter <code>operatorGlobalIds</code>:</p>
+<div class="code"><div class="lbl">Journeys of one operator only<button class="copy" type="button">Copy</button></div><pre>…/departureBoard?accessId=$ACCESS_ID&amp;id=900100003&amp;format=json
+   &amp;operatorGlobalIds=A%C3%97<i>&lt;global-id-from-datainfo&gt;</i></pre></div>
+<p>Separate several IDs with commas; a leading <code>!</code> excludes an operator, and the value may be at most 1024&nbsp;characters long. According to the WADL, the type prefix (separated by <code>×</code>, U+00D7, URL-encoded <code>%C3%97</code>) is optional here – unlike with <code>globallineids</code>.</p>
+<div class="note"><p><strong>Of no use at present: the field is empty.</strong> As of 2 December 2026, <strong>no</strong> operator in <code>datainfo</code> carries a global ID – <code>globalId</code> is one of the schema extensions that are not yet populated. Both <a href="#systeme">environments</a> do know the filter under <code>latest</code>, but filtering only becomes possible once the field has values; under <code>previous</code> (2.49) it is silently ignored and you receive an unfiltered result. Check the current state with a <a href="#datainfo"><code>datainfo</code></a> query. For everyday use, <code>operators</code> with a short code or name is the right choice.</p></div>
+
+<h2 id="echtzeit">Real-time data</h2>
+<p>Where real-time data is available, it appears alongside the scheduled data in fields with the prefix <code>rt</code>:</p>
+<div class="tbl"><table>
+<thead><tr><th>Scheduled</th><th>Real-time</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>time</code>, <code>date</code></td><td><code>rtTime</code>, <code>rtDate</code></td><td>Departure or arrival time</td></tr>
+<tr><td><code>track</code>, <code>platform</code></td><td><code>rtTrack</code>, <code>rtPlatform</code></td><td>Track / platform</td></tr>
+<tr><td><code>depTime</code>, <code>arrTime</code></td><td><code>rtDepTime</code>, <code>rtArrTime</code></td><td>Times at intermediate stops</td></tr>
+<tr><td><code>duration</code></td><td><code>rtDuration</code></td><td>Travel time of a journey</td></tr>
+</tbody></table></div>
+<ul>
+  <li><code>cancelled: true</code> marks cancelled journeys, <code>partCancelled</code> partial cancellations, <code>reachable</code> whether a connection can be reached.</li>
+  <li><code>prognosisType</code> states the source, e.g. <code>PROGNOSED</code>.</li>
+  <li><code>JourneyStatus</code>: <code>P</code> = scheduled journey. Other values mark replacement, additional and special services; the full list is in the <a href="#wadl">XML schema</a>.</li>
+  <li>Use <code>rtMode</code> to control how real-time data is taken into account: <code>OFF</code> (pure timetable), <code>SERVER_DEFAULT</code>, and for <code>trip</code>/<code>journeyDetail</code> additionally <code>FULL</code>, <code>INFOS</code>, <code>REALTIME</code>.</li>
+</ul>
+<p>Boards take delayed journeys into account: a departure scheduled for 09:46 and delayed to 09:52 also appears in a request made at 09:50.</p>
+
+<h3 id="auslastung">Occupancy <span class="badge b-new">since 30 Nov 2026</span></h3>
+<p>Departures, arrivals, journey legs and journey details carry the expected occupancy as an <code>Occupancy</code> list – one entry per class of travel. This data feed went live with the move to the new system; before that, the field was missing.</p>
+<div class="code"><div class="lbl">Occupancy on a departure</div><pre>"Occupancy": [
+  { "name": "FIRST",  "s": "M", "raw": 12, "vRt": 0 },
+  { "name": "SECOND", "s": "M", "raw": 12, "vRt": 0 }
+]</pre></div>
+<div class="tbl"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td>Class of travel: <code>FIRST</code> or <code>SECOND</code>. In local transport both usually carry the same value.</td></tr>
+<tr><td><code>s</code></td><td>Status for display: <code>L</code> low, <code>M</code> medium, <code>H</code> high, <code>U</code> unknown, <code>NA</code> not available.</td></tr>
+<tr><td><code>raw</code></td><td>Raw value behind the status, only meaningful for comparison within one response.</td></tr>
+<tr><td><code>vRt</code></td><td><code>0</code>: forecast from scheduled data. Real-time values appear in <code>sRt</code> and <code>rawRt</code> once available.</td></tr>
+</tbody></table></div>
+<p>Sample taken on 2 December 2026 from the departure board at S+U Alexanderplatz (196 departures): 184 departures with occupancy, values <code>L</code> and <code>M</code>, products S-Bahn, U-Bahn, tram and bus; <code>vRt</code> was <code>0</code> throughout. So treat <code>Occupancy</code> as optional and as a forecast rather than a measurement – and hide the display for <code>U</code> and <code>NA</code>.</p>
+<div class="note" id="gtfs-rt"><p><strong>Alternative: GTFS-Realtime feed.</strong> If you need real-time data for the whole network instead of querying individual boards, journeys or trips, use VBB's GTFS-RT feed at <a href="https://production.gtfsrt.vbb.de/data"><code>https://production.gtfsrt.vbb.de/data</code></a>. It complements VBB's GTFS timetable dataset with real-time data. Always download the timetable dataset with the pure scheduled data from <a href="https://vbb.de/gtfs"><code>vbb.de/gtfs</code></a>.</p>
+<ul>
+  <li>The feed requires no access ID and is published under the CC-BY 4.0 licence.</li>
+  <li>CORS is enabled. The feed is delivered with an <code>ETag</code> and, on request, gzip- or zstd-compressed.</li>
+  <li>Requests with the default <code>User-Agent</code> of common HTTP clients are rejected with <code>403</code>. Send your own meaningful <code>User-Agent</code> with a contact option and ask for compression via <code>Accept-Encoding</code>. Unknown query parameters also lead to <code>403</code>.</li>
+  <li>The number of retrievals is limited. The current limit, status messages (Atom feed <code>/news.atom.xml</code>) and usage notes are available at <a href="https://production.gtfsrt.vbb.de">production.gtfsrt.vbb.de</a>.</li>
+  <li>The source code is on GitHub at <a href="https://github.com/OpenDataVBB">OpenDataVBB</a>.</li>
+</ul>
+<p>For journey planning, nearby searches, footpaths and disruption messages, this interface remains the right tool.</p></div>
+
+<h2 id="hinweise">Notes</h2>
+<p>Stops, calls and journeys carry notes as a list of <code>{ key, type, value, txtN, priority }</code>. <code>type: "A"</code> are attributes for display (e.g. facilities), <code>type: "I"</code> are internal or technical information. Observed keys:</p>
+<div class="tbl"><table>
+<thead><tr><th>key</th><th>Type</th><th>Content</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>IF</code></td><td>I</td><td>DHID of the stop or platform</td><td><code>de:11000:900100003:2:52</code></td></tr>
+<tr><td><code>Nd</code> / <code>Ne</code></td><td>I</td><td>Long platform designation, German / English</td><td>"S-Bahnsteig Gleis 3" / "Platform track 3"</td></tr>
+<tr><td><code>Nf</code> / <code>Nu</code> / <code>NF</code></td><td>I</td><td>Short platform designation and variants</td><td>"Tramsteig Gontardstraße ht. Rathausstraße Pos. 15"</td></tr>
+<tr><td><code>SP</code></td><td>I</td><td>Platform position</td><td><code>15</code></td></tr>
+<tr><td><code>LV</code></td><td>I</td><td>Level (floor) of the platform</td><td><code>-3</code>, <code>0</code>, <code>1</code></td></tr>
+<tr><td><code>BN</code></td><td>A</td><td>Platform description for display</td><td>"S-Bahnsteig Gleis 1"</td></tr>
+<tr><td><code>RO</code> / <code>AU</code></td><td>A</td><td>Escalator / lift available</td><td>"Rolltreppe", "Aufzug"</td></tr>
+<tr><td><code>bf</code>, <code>B=</code>, <code>B-</code></td><td>A</td><td>Step-free access</td><td>"barrierefrei", "nicht barrierefrei"</td></tr>
+<tr><td><code>FB</code></td><td>A</td><td>Bicycle carriage possible</td><td>"Fahrradmitnahme möglich"</td></tr>
+<tr><td><code>QR</code></td><td>I</td><td>Operator's stop QR code</td><td><code>BVG;308802</code></td></tr>
+</tbody></table></div>
+<p>The list is not exhaustive. Display unknown attributes (<code>type: "A"</code>) via <code>txtN</code> rather than discarding them. With <code>baim=1</code>, <code>trip</code>, <code>journeyDetail</code>, the boards and <code>gisroute</code> return additional accessibility information (BAIM).</p>
+
+</div><!-- /prose -->
+
+<hr class="sep">
+
+<!-- ============================ location.name ============================ -->
+<h2 id="location-name">location.name: find places by name</h2>
+<div class="endpoint"><span class="m">GET</span><span class="p">/latest/<b>location.name</b></span></div>
+<div class="prose">
+<p>Finds stops, addresses and points of interest for a text input. Typical use: autocomplete in a search field, resolving stop names into IDs.</p>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>input</code> <span class="badge b-req">required</span></td><td>string</td><td>–</td><td>Search term, max. 512 characters. Partial input such as "Alexanderpl" is completed.</td></tr>
+<tr><td><code>type</code></td><td>enum</td><td><code>ALL</code></td><td><code>S</code> stops · <code>A</code> addresses · <code>P</code> POI · <code>SA</code>, <code>SP</code>, <code>AP</code> combinations · <code>ALL</code> everything</td></tr>
+<tr><td><code>maxNo</code></td><td>int</td><td class="num">10</td><td>Maximum number of results, 1–1000.</td></tr>
+<tr><td><code>products</code></td><td>int</td><td>–</td><td>Only stops with these <a href="#produkte">product classes</a>.</td></tr>
+<tr><td><code>operators</code> <span class="badge b-new">new</span></td><td>string</td><td>–</td><td>Only places served by these operators. Negate with <code>!</code>.</td></tr>
+<tr><td><code>coordLat</code>, <code>coordLong</code></td><td>double</td><td>–</td><td>Centre point, to prefer or restrict results nearby.</td></tr>
+<tr><td><code>r</code></td><td>int</td><td class="num">1000</td><td>Radius in metres around <code>coordLat/coordLong</code>.</td></tr>
+<tr><td><code>filterMode</code></td><td>enum</td><td><code>DIST_PERI</code></td><td><code>DIST_PERI</code> proximity weighted · <code>EXCL_PERI</code> outside only · <code>SLCT_PERI</code> inside the radius only.</td></tr>
+<tr><td><code>withEquivalentLocations</code></td><td>bool</td><td>false</td><td>Also return equivalent stops (same node) as <code>equivalentStopLocation</code>.</td></tr>
+<tr><td><code>withProducts</code></td><td>bool</td><td>true</td><td>Also return the list of lines per stop (<code>productAtStop</code>). Setting it to <code>0</code> shrinks the response considerably.</td></tr>
+<tr><td><code>productRepresentatives</code></td><td>bool</td><td>–</td><td>Only one representative product per category.</td></tr>
+<tr><td><code>locationSelectionMode</code></td><td>enum</td><td>–</td><td><code>SLCT_N</code> normal · <code>SLCT_A</code> only places suitable for departure boards.</td></tr>
+<tr><td><code>restrictSelection</code></td><td>enum</td><td><code>S</code></td><td>Restriction of permitted stations (<code>S</code>, <code>D</code>, <code>I</code>, <code>V</code>).</td></tr>
+<tr><td><code>stations</code></td><td>string</td><td>–</td><td>Only IDs beginning with these prefixes.</td></tr>
+<tr><td><code>sattributes</code></td><td>string</td><td>–</td><td>Filter on stop attributes, negate with <code>!</code>.</td></tr>
+<tr><td><code>sinfotexts</code></td><td>string</td><td>–</td><td>Filter on info texts, format <code>code|value</code>.</td></tr>
+<tr><td><code>meta</code></td><td>string</td><td>–</td><td>Predefined filter of the installation.</td></tr>
+<tr><td><code>poolId</code></td><td>string</td><td>–</td><td>Filter on pool UIC codes.</td></tr>
+<tr><td><code>refineId</code></td><td>string</td><td>–</td><td>ID of a refinable result from a previous response.</td></tr>
+</tbody></table></div>
+<div class="code"><div class="lbl">Example request<button class="copy" type="button">Copy</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/location.name?accessId=$ACCESS_ID&amp;input=Zoologischer%20Garten&amp;type=S&amp;maxNo=3&amp;withProducts=0&amp;format=json"</pre></div>
+<div class="code"><div class="lbl">Example response (abridged)</div><pre>{
+  "stopLocationOrCoordLocation": [
+    {
+      "StopLocation": {
+        "id": "A=1@O=S+U Zoologischer Garten Bhf (Berlin)@X=13332711@Y=52506919@U=86@L=900023201@p=1793325983@",
+        "extId": "900023201",
+        "name": "S+U Zoologischer Garten Bhf (Berlin)",
+        "lon": 13.332711,
+        "lat": 52.506919,
+        "weight": 24772,
+        "products": 107,
+        "isMainMast": true,
+        "altId": ["A×de:11000:900023201", "b×BVG_23201", "b×DBS_23201"],
+        "LocationNotes": { "LocationNote": [
+          { "key": "IF", "type": "I", "value": "de:11000:900023201", "txtN": "de:11000:900023201" }
+        ] }
+      }
+    },
+    { "StopLocation": { "extId": "900023172", "name": "S+U Zoologischer Garten/Jebensstr. (Berlin)", "products": 8, "isMainMast": true } },
+    { "StopLocation": { "extId": "900066102", "name": "S Botanischer Garten (Berlin)", "products": 9, "isMainMast": true } }
+  ],
+  "serverVersion": "2.53.2",
+  "dialectVersion": "2.53"
+}</pre></div>
+<div class="prose">
+<p>Addresses and POIs appear as <code>CoordLocation</code> with <code>type</code> <code>ADR</code> or <code>POI</code>, coordinates and a name. For a journey search to an address, pass its <code>lat</code>/<code>lon</code> as <code>originCoordLat</code>/<code>originCoordLong</code>.</p>
+<div class="note info"><p><strong>Response size.</strong> Without <code>withProducts=0</code>, every stop result contains the complete list of lines and equivalent stops. For "Alexanderplatz" with 10 results, that is more than 200&nbsp;KB. For autocomplete, <code>withProducts=0</code> is enough.</p></div>
+</div>
+
+<!-- ============================ nearbystops ============================ -->
+<h2 id="location-nearbystops">location.nearbystops: places in the vicinity</h2>
+<div class="endpoint"><span class="m">GET</span><span class="p">/latest/<b>location.nearbystops</b></span></div>
+<div class="prose"><p>Returns stops (and optionally POIs) around a coordinate, sorted by distance (<code>dist</code> in metres).</p></div>
+<div class="tbl"><table>
+<thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>originCoordLat</code> <span class="badge b-req">required</span></td><td>double</td><td>–</td><td>Latitude of the centre point.</td></tr>
+<tr><td><code>originCoordLong</code> <span class="badge b-req">required</span></td><td>double</td><td>–</td><td>Longitude of the centre point.</td></tr>
+<tr><td><code>r</code></td><td>int</td><td class="num">1000</td><td>Search radius in metres.</td></tr>
+<tr><td><code>maxNo</code></td><td>int</td><td class="num">10</td><td>Maximum number of results, 1–1000.</td></tr>
+<tr><td><code>type</code></td><td>string</td><td><code>S</code></td><td><code>S</code> stations · <code>P</code> POI · <code>SE</code> stops &amp; entry points · <code>SP</code> stations &amp; POI · <code>PE</code> entry points &amp; POI · <code>SPE</code> all three categories</td></tr>
+<tr><td><code>products</code></td><td>int</td><td>–</td><td>Product bit mask.</td></tr>
+<tr><td><code>date</code>, <code>time</code></td><td>string</td><td>now</td><td>Reference time for time-dependent availability.</td></tr>
+<tr><td><code>duration</code> <span class="badge b-new">new</span></td><td>int</td><td class="num">40320</td><td>Period in minutes (1–40320) for which a place's availability is checked.</td></tr>
+<tr><td><code>zoom</code></td><td>int</td><td>–</td><td>Map zoom level 0–21; returns the stops most relevant for that zoom level.</td></tr>
+<tr><td><code>poiCategories</code></td><td>string</td><td>–</td><td>POI categories, negate with <code>!</code>.</td></tr>
+<tr><td><code>locationSelectionMode</code>, <code>meta</code>, <code>poolId</code>, <code>sattributes</code>, <code>sinfotexts</code></td><td></td><td></td><td>As for <a href="#location-name"><code>location.name</code></a>.</td></tr>
+</tbody></table></div>
+<div class="code"><div class="lbl">Example request<button class="copy" type="button">Copy</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/location.nearbystops?accessId=$ACCESS_ID&amp;originCoordLat=52.521508&amp;originCoordLong=13.411267&amp;r=500&amp;maxNo=10&amp;format=json"</pre></div>
+<div class="code"><div class="lbl">Example response (abridged)</div><pre>{
+  "stopLocationOrCoordLocation": [
+    {
+      "StopLocation": {
+        "extId": "300003233",
+        "name": "S+U Alexanderplatz Bhf (Berlin)",
+        "lon": 13.411223,
+        "lat": 52.521517,
+        "dist": 3,
+        "products": 67,
+        "hasMainMast": true,
+        "mainMastExtId": "900100003",
+        "altId": ["A×de:11000:900100003:2:52"],
+        "LocationNotes": { "LocationNote": [
+          { "key": "Nd", "type": "I", "value": "S-Bahnsteig Gleis 3" },
+          { "key": "Ne", "type": "I", "value": "Platform track 3" }
+        ] }
+      }
+    },
+    { "StopLocation": { "extId": "300003234", "name": "S+U Alexanderplatz Bhf (Berlin)", "dist": 10, "mainMastExtId": "900100003" } }
+  ]
+}</pre></div>
+<div class="prose">
+<p>The nearby search returns stop points (<code>300…</code>) with a reference to their stop. For a list of distinct stops, group the results by <code>mainMastExtId</code>.</p>
+</div>
+
+<!-- ============================ departureBoard ============================ -->
+<h2 id="departureboard">departureBoard: departure board</h2>
+<div class="endpoint"><span class="m">GET</span><span class="p">/latest/<b>departureBoard</b></span></div>
+<div class="prose"><p>Returns the departures at a stop within a time window, with real-time data, track/platform and optionally the onward route of each journey.</p></div>
+<div class="tbl"><table>
+<thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="4">Place and time</td></tr>
+<tr><td><code>id</code> <span class="badge b-req">required</span></td><td>string</td><td>–</td><td>Stop or stop point ID. <code>extId</code> is deprecated but still works.</td></tr>
+<tr><td><code>date</code></td><td>string</td><td>today</td><td>Start date <code>YYYY-MM-DD</code>.</td></tr>
+<tr><td><code>time</code></td><td>string</td><td>now</td><td>Start time <code>hh:mm</code>.</td></tr>
+<tr><td><code>duration</code></td><td>int</td><td class="num">60</td><td>Length of the time window in minutes, 0–1439.</td></tr>
+<tr><td><code>maxJourneys</code></td><td>int</td><td class="num">-1</td><td>Maximum number of departures; <code>-1</code> = all within the time window.</td></tr>
+<tr><td><code>type</code></td><td>enum</td><td><code>DEP</code></td><td><code>DEP</code> as configured (stop including all platforms) · <code>DEP_MAST</code> only the requested stop point · <code>DEP_STATION</code> all masts of the stop · <code>DEP_EQUIVS</code> additionally equivalent stops.</td></tr>
+<tr class="grp"><td colspan="4">Filters</td></tr>
+<tr><td><code>products</code></td><td>int</td><td>–</td><td>Product bit mask, e.g. <code>1</code> = S-Bahn only.</td></tr>
+<tr><td><code>lines</code></td><td>string</td><td>–</td><td>Line names, e.g. <code>U5,S3</code>; <code>!M4</code> excludes.</td></tr>
+<tr><td><code>globallineids</code> <span class="badge b-new">new</span></td><td>string</td><td>–</td><td>Global line IDs with type prefix, see <a href="#linien">Lines</a>.</td></tr>
+<tr><td><code>operators</code></td><td>string</td><td>–</td><td>Operators (short code or name), negate with <code>!</code>.</td></tr>
+<tr><td><code>operatorGlobalIds</code> <span class="badge b-new">from 2.53</span></td><td>string</td><td>–</td><td>Global operator IDs in the format <code>[type×]ID</code> (type prefix optional), comma-separated, negate with <code>!</code>, max. 1024 characters. See <a href="#betreiber">Transport operators</a>.</td></tr>
+<tr><td><code>categories</code></td><td>string</td><td>–</td><td>Categories (<code>catOut</code>), negate with <code>!</code>.</td></tr>
+<tr><td><code>direction</code></td><td>string</td><td>–</td><td>Only journeys passing through this stop (ID).</td></tr>
+<tr><td><code>platforms</code></td><td>string</td><td>–</td><td>Only these tracks/platforms, comma-separated.</td></tr>
+<tr><td><code>attributes</code></td><td>string</td><td>–</td><td>Journey attributes, negate with <code>!</code>.</td></tr>
+<tr><td><code>minDur</code></td><td>int</td><td>–</td><td>Minimum remaining travel time of a journey in minutes.</td></tr>
+<tr class="grp"><td colspan="4">Output</td></tr>
+<tr><td><code>passlist</code></td><td>bool</td><td>false</td><td>Also return the following stops of each journey as <code>Stops.Stop[]</code>.</td></tr>
+<tr><td><code>passlistMaxStops</code></td><td>int</td><td>–</td><td>Limit the number of stops in the pass list.</td></tr>
+<tr><td><code>rtMode</code></td><td>enum</td><td><code>SERVER_DEFAULT</code></td><td><code>OFF</code> switches real-time data off.</td></tr>
+<tr><td><code>baim</code></td><td>bool</td><td>false</td><td>Accessibility information (BAIM).</td></tr>
+</tbody></table></div>
+<div class="code"><div class="lbl">Example request: next departures at Alexanderplatz<button class="copy" type="button">Copy</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/departureBoard?accessId=$ACCESS_ID&amp;id=900100003&amp;duration=30&amp;maxJourneys=5&amp;format=json"</pre></div>
+<div class="code"><div class="lbl">Variants: S-Bahn only, no buses, U5 only<button class="copy" type="button">Copy</button></div><pre>…/departureBoard?accessId=$ACCESS_ID&amp;id=900100003&amp;products=1&amp;format=json
+…/departureBoard?accessId=$ACCESS_ID&amp;id=900100003&amp;categories=!Bus&amp;format=json
+…/departureBoard?accessId=$ACCESS_ID&amp;id=900100003&amp;lines=U5&amp;format=json</pre></div>
+<div class="code"><div class="lbl">Example response (abridged, one departure)</div><pre>{
+  "Departure": [
+    {
+      "name": "M4",
+      "type": "ST",
+      "stop": "S+U Alexanderplatz Bhf/Gontardstr. (Berlin)",
+      "stopExtId": "300306026",
+      "mainMastExtId": "900100026",
+      "lon": 13.411339,
+      "lat": 52.521032,
+      "time": "09:46:00",
+      "date": "2026-12-02",
+      "rtTime": "09:52:00",
+      "rtDate": "2026-12-02",
+      "prognosisType": "PROGNOSED",
+      "track": "Pos. 15",
+      "platform": { "type": "PL", "text": "Pos. 15" },
+      "direction": "S Hackescher Markt",
+      "directionFlag": "1",
+      "reachable": true,
+      "entry": true,
+      "JourneyStatus": "P",
+      "JourneyDetailRef": { "ref": "1|76836|0|86|2122026" },
+      "ProductAtStop": {
+        "name": "M4",
+        "displayNumber": "M4",
+        "line": "M4",
+        "lineId": "de:VBB:11000000|Tram|M4:",
+        "LineInfo": { "GlobalIds": [ { "id": "de:VBB:11000000|Tram|M4:", "type": "A" } ] },
+        "catOut": "Tram",
+        "cls": "4",
+        "operatorCode": "BVG",
+        "operator": "Berliner Verkehrsbetriebe",
+        "icon": { "backgroundColor": { "hex": "#CC0000" }, "foregroundColor": { "hex": "#FFFFFF" } }
+      },
+      "Occupancy": [
+        { "name": "FIRST", "s": "L", "raw": 11, "vRt": 0 },
+        { "name": "SECOND", "s": "L", "raw": 11, "vRt": 0 }
+      ],
+      "Notes": { "Note": [
+        { "key": "FB", "type": "A", "value": "Fahrradmitnahme möglich", "priority": 350 },
+        { "key": "bf", "type": "A", "value": "barrierefrei", "priority": 920 },
+        { "key": "BN", "type": "A", "value": "Tramsteig Gontardstraße hinter Rathausstraße Position 15" }
+      ] }
+    }
+  ],
+  "serverVersion": "2.53.2",
+  "dialectVersion": "2.53",
+  "planRtTs": "2026-12-02T09:49:24.000+01:00"
+}</pre></div>
+<div class="prose">
+<ul>
+  <li>With the ID of a stop (<code>900100003</code>), the board contains all platforms of the node, including nearby tram and bus stops as long as they belong to that stop. For a single platform, query the stop point ID with <code>type=DEP_MAST</code>.</li>
+  <li>Use <code>JourneyDetailRef.ref</code> for <a href="#journeydetail"><code>journeyDetail</code></a>.</li>
+  <li>Sorting is by scheduled time. If you want to sort by actual departure, sort client-side by <code>rtTime</code> (where present, otherwise <code>time</code>).</li>
+  <li>Note texts come in the language selected with <code>lang</code>; with <code>lang=en</code>, "barrierefrei" becomes "Handicap accessible".</li>
+</ul>
+</div>
+
+<!-- ============================ arrivalBoard ============================ -->
+<h2 id="arrivalboard">arrivalBoard: arrival board</h2>
+<div class="endpoint"><span class="m">GET</span><span class="p">/latest/<b>arrivalBoard</b></span></div>
+<div class="prose">
+<p>The counterpart to the departure board. Parameters and filters are identical to <a href="#departureboard"><code>departureBoard</code></a>, with these differences:</p>
+<ul>
+  <li><code>type</code>: <code>ARR</code> (default), <code>ARR_MAST</code>, <code>ARR_STATION</code>, <code>ARR_EQUIVS</code>.</li>
+  <li>The response contains <code>Arrival[]</code> instead of <code>Departure[]</code>; instead of <code>direction</code>, the origin is given in <code>origin</code>.</li>
+  <li>The <code>direction</code> parameter here filters for journeys coming from the stop given.</li>
+  <li>Like the departure board, the arrival board knows the filter <code>operatorGlobalIds</code> from 2.53 onwards, in <a href="#systeme">both environments</a> under <code>latest</code>.</li>
+</ul>
+</div>
+<div class="code"><div class="lbl">Example request<button class="copy" type="button">Copy</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/arrivalBoard?accessId=$ACCESS_ID&amp;id=900100003&amp;duration=30&amp;maxJourneys=3&amp;format=json"</pre></div>
+<div class="code"><div class="lbl">Example response (abridged)</div><pre>{
+  "Arrival": [
+    {
+      "name": "M4",
+      "stop": "S+U Alexanderplatz Bhf/Gontardstr. (Berlin)",
+      "stopExtId": "300306026",
+      "mainMastExtId": "900100026",
+      "time": "09:46:00",
+      "date": "2026-12-02",
+      "rtTime": "09:52:00",
+      "rtDate": "2026-12-02",
+      "track": "Pos. 15",
+      "origin": "Zingster Str. (Berlin)",
+      "reachable": true,
+      "entry": true,
+      "JourneyDetailRef": { "ref": "1|76836|0|86|2122026" },
+      "ProductAtStop": { "name": "M4", "catOut": "Tram", "cls": "4", "operatorCode": "BVG" }
+    }
+  ]
+}</pre></div>
+
+<!-- ============================ trip ============================ -->
+<h2 id="trip">trip: journey planning</h2>
+<div class="endpoint"><span class="m">GET</span><span class="p">/latest/<b>trip</b></span></div>
+<div class="prose">
+<p>Calculates journeys between two places (stop, address or coordinate), optionally via intermediate stops, with real-time data, fares, footpaths and polylines.</p>
+<h4>Origin and destination</h4>
+<p>Give exactly one variant per end:</p>
+<ul>
+  <li>Stop: <code>originId</code> / <code>destId</code> (e.g. <code>900100003</code>)</li>
+  <li>Coordinate: <code>originCoordLat</code> + <code>originCoordLong</code> or <code>destCoordLat</code> + <code>destCoordLong</code>, optionally with <code>originCoordName</code>/<code>destCoordName</code> as the display name</li>
+</ul>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="4">Origin, destination, via</td></tr>
+<tr><td><code>originId</code>, <code>destId</code></td><td>string</td><td>–</td><td>Stop ID. <code>originExtId</code>/<code>destExtId</code> are deprecated.</td></tr>
+<tr><td><code>originCoordLat/Long</code>, <code>destCoordLat/Long</code></td><td>double</td><td>–</td><td>Coordinates (WGS84).</td></tr>
+<tr><td><code>originCoordName</code>, <code>destCoordName</code></td><td>string</td><td>–</td><td>Display name in case the coordinate cannot be resolved.</td></tr>
+<tr><td><code>originCoordType</code>, <code>destCoordType</code></td><td>enum</td><td>–</td><td><code>A</code>, <code>ALL</code>, <code>C</code>, <code>P</code>, <code>S</code></td></tr>
+<tr><td><code>viaId</code></td><td>string</td><td>–</td><td>Stop the journey must pass through.</td></tr>
+<tr><td><code>viaWaitTime</code></td><td>int</td><td class="num">0</td><td>Stopover at the via stop in minutes.</td></tr>
+<tr><td><code>via</code></td><td>string</td><td>–</td><td>Several via points, separated by <code>;</code> (complex structure). <a href="#bekannte-fehler">At most three are evaluated</a>.</td></tr>
+<tr><td><code>viaGis</code></td><td>string</td><td>–</td><td>Via places for private transport legs.</td></tr>
+<tr><td><code>avoidId</code>, <code>avoid</code></td><td>string</td><td>–</td><td>Stop(s) at which no interchange should take place.</td></tr>
+<tr class="grp"><td colspan="4">Time and scope</td></tr>
+<tr><td><code>date</code>, <code>time</code></td><td>string</td><td>now</td><td>Departure time.</td></tr>
+<tr><td><code>searchForArrival</code></td><td>bool</td><td>false</td><td><code>1</code>: <code>date</code>/<code>time</code> count as the desired arrival.</td></tr>
+<tr><td><code>numF</code></td><td>int</td><td class="num">5</td><td>Minimum number of journeys after the search time, 1–6.</td></tr>
+<tr><td><code>numB</code></td><td>int</td><td class="num">0</td><td>Minimum number of journeys before it, 0–5. <code>numF + numB ≤ 6</code>.</td></tr>
+<tr><td><code>context</code></td><td>string</td><td>–</td><td>Paging: value from <code>scrF</code> (later) or <code>scrB</code> (earlier) of the previous response.</td></tr>
+<tr><td><code>includeEarlier</code></td><td>bool</td><td>false</td><td>Switch off optimisation by travel time, allow earlier departures.</td></tr>
+<tr class="grp"><td colspan="4">Modes and lines</td></tr>
+<tr><td><code>products</code></td><td>int</td><td>–</td><td>Product bit mask.</td></tr>
+<tr><td><code>lines</code>, <code>lineids</code>, <code>globallineids</code> <span class="badge b-new">new</span></td><td>string</td><td>–</td><td>Line filters (name / lineId / global ID with prefix), negate with <code>!</code>.</td></tr>
+<tr><td><code>operators</code>, <code>categories</code>, <code>categoryFlags</code></td><td>string</td><td>–</td><td>Operators, categories, category flags.</td></tr>
+<tr><td><code>operatorGlobalIds</code> <span class="badge b-new">from 2.53</span></td><td>string</td><td>–</td><td>Global operator IDs, comma-separated, negate with <code>!</code>, max. 1024 characters. See <a href="#betreiber">Transport operators</a>.</td></tr>
+<tr><td><code>attributes</code>, <code>sattributes</code>, <code>fattributes</code></td><td>string</td><td>–</td><td>Journey, stop and footpath attributes.</td></tr>
+<tr><td><code>mobilityProfile</code></td><td>string</td><td>–</td><td>Mobility profile for the <a href="#trip-barrierefrei">step-free search</a>: <code>limitedBarrierfree</code> (partly step-free) or <code>completeBarrierfree</code> (fully step-free).</td></tr>
+<tr><td><code>groupFilter</code></td><td>string</td><td>–</td><td>Predefined filters of the installation.</td></tr>
+<tr><td><code>trainFilter</code></td><td>string</td><td>–</td><td>Restrict the search to a particular train.</td></tr>
+<tr><td><code>bikeCarriage</code></td><td>bool</td><td>false</td><td>Only journeys allowing bicycles.</td></tr>
+<tr><td><code>bikeCarriageType</code></td><td>enum</td><td>–</td><td><code>SINGLEBIKES</code>, <code>SMALLGROUPS</code>, <code>LARGEGROUPS</code></td></tr>
+<tr><td><code>sleepingCar</code>, <code>couchetteCoach</code></td><td>bool</td><td>false</td><td>Only journeys with sleeping or couchette cars.</td></tr>
+<tr><td><code>includeDrt</code></td><td>bool</td><td>true</td><td>Include demand-responsive services (on-demand buses).</td></tr>
+<tr class="grp"><td colspan="4">Interchanges</td></tr>
+<tr><td><code>maxChange</code></td><td>int</td><td>–</td><td>Maximum number of interchanges, 0–11.</td></tr>
+<tr><td><code>minChangeTime</code>, <code>maxChangeTime</code></td><td>int</td><td>–</td><td>Minimum / maximum interchange time in minutes. <a href="#bekannte-fehler">Do not behave as documented</a>.</td></tr>
+<tr><td><code>addChangeTime</code></td><td>int</td><td>–</td><td>Additional minutes at every interchange. <a href="#bekannte-fehler">Has a stronger effect than the number of minutes suggests</a>.</td></tr>
+<tr><td><code>changeTimePercent</code></td><td>int</td><td class="num">100</td><td>Scale interchange times; <code>200</code> doubles them (slower walking).</td></tr>
+<tr><td><code>withICTAlternatives</code></td><td>bool</td><td>false</td><td>Search for alternatives with individual interchange times.</td></tr>
+<tr><td><code>blockedEdges</code>, <code>blockingList</code>, <code>avoidPaths</code></td><td>string</td><td>–</td><td>Exclude network sections or path properties.</td></tr>
+<tr class="grp"><td colspan="4">Walking, cycling, car (access and egress)</td></tr>
+<tr><td><code>originWalk</code>, <code>destWalk</code>, <code>totalWalk</code></td><td>string</td><td>–</td><td>Control footpaths at the origin, at the destination or for the whole journey.</td></tr>
+<tr><td><code>originBike</code>, <code>destBike</code>, <code>totalBike</code></td><td>string</td><td>–</td><td>Cycling legs.</td></tr>
+<tr><td><code>originCar</code>, <code>destCar</code>, <code>totalCar</code></td><td>string</td><td>–</td><td>Car legs.</td></tr>
+<tr><td><code>originTaxi</code>, <code>destTaxi</code>, <code>totalTaxi</code></td><td>string</td><td>–</td><td>Taxi legs.</td></tr>
+<tr><td><code>originPark</code>, <code>destPark</code></td><td>string</td><td>–</td><td>Park and ride.</td></tr>
+<tr><td><code>originMeta</code>, <code>destMeta</code>, <code>totalMeta</code></td><td>string</td><td>–</td><td>Predefined profiles for private transport.</td></tr>
+<tr><td><code>includeIv</code>, <code>ivOnly</code></td><td>bool</td><td>false</td><td>Private-transport-only routes in addition or exclusively, see <a href="#trip-fussweg">Walking routes only</a>.</td></tr>
+<tr><td><code>gisProducts</code></td><td>string</td><td>–</td><td>Exclude sharing providers (<code>!code</code>).</td></tr>
+<tr><td><code>allowFootpathEquivalences</code></td><td>bool</td><td>true</td><td>With footpaths switched off, still allow equivalent stops connected by a footpath.</td></tr>
+<tr class="grp"><td colspan="4">Output</td></tr>
+<tr><td><code>passlist</code></td><td>bool</td><td>false</td><td>Intermediate stops per leg.</td></tr>
+<tr><td><code>showPassingPoints</code></td><td>bool</td><td>false</td><td>Also pass-throughs without a stop (requires <code>passlist</code>).</td></tr>
+<tr><td><code>poly</code></td><td>bool</td><td>false</td><td>Polylines per leg.</td></tr>
+<tr><td><code>polyEnc</code></td><td>enum</td><td><code>N</code></td><td><code>N</code> unencoded · <code>DLT</code> delta · <code>GPA</code> Google encoded polyline.</td></tr>
+<tr><td><code>tariff</code></td><td>bool</td><td>config.</td><td>Fare information (<code>TariffResult</code>).</td></tr>
+<tr><td><code>trafficMessages</code></td><td>bool</td><td>config.</td><td>Disruption messages per journey.</td></tr>
+<tr><td><code>withFreq</code></td><td>bool</td><td>true</td><td>Frequency information (<code>Freq</code>).</td></tr>
+<tr><td><code>withJourneyBoundaryPoints</code></td><td>bool</td><td>false</td><td>First and last stop of the whole journey per leg.</td></tr>
+<tr><td><code>trainComposition</code></td><td>bool</td><td>false</td><td>Train formation, where available.</td></tr>
+<tr><td><code>baim</code></td><td>bool</td><td>false</td><td>Accessibility information; together with <code>mobilityProfile</code> for the <a href="#trip-barrierefrei">step-free search</a>.</td></tr>
+<tr><td><code>rtMode</code></td><td>enum</td><td>–</td><td><code>FULL</code>, <code>INFOS</code>, <code>OFF</code>, <code>REALTIME</code>, <code>SERVER_DEFAULT</code></td></tr>
+<tr class="grp"><td colspan="4">Other</td></tr>
+<tr><td><code>economic</code>, <code>unsharp</code></td><td>bool</td><td>false</td><td>Economical or fuzzy search mode.</td></tr>
+<tr><td><code>travellerProfileData</code></td><td>string</td><td>–</td><td>Traveller profile (structure depends on the installation).</td></tr>
+<tr><td><code>eco</code>, <code>ecoCmp</code>, <code>ecoParams</code></td><td></td><td>false</td><td>Environmental figures. <code>eco</code>/<code>ecoCmp</code> are deprecated.</td></tr>
+</tbody></table></div>
+<div class="code"><div class="lbl">Example request: stop to stop<button class="copy" type="button">Copy</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/trip?accessId=$ACCESS_ID&amp;originId=900100003&amp;destId=900023201&amp;numF=2&amp;format=json"</pre></div>
+<div class="code"><div class="lbl">Example request: coordinate to coordinate with fares and polyline<button class="copy" type="button">Copy</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/trip?accessId=$ACCESS_ID\
+&amp;originCoordLat=52.5163&amp;originCoordLong=13.3777&amp;originCoordName=Brandenburger%20Tor\
+&amp;destCoordLat=52.3906&amp;destCoordLong=13.0645\
+&amp;numF=1&amp;poly=1&amp;tariff=1&amp;format=json"</pre></div>
+<div class="code"><div class="lbl">Example response (abridged)</div><pre>{
+  "Trip": [
+    {
+      "idx": 0,
+      "tripId": "C-0",
+      "duration": "PT51M",
+      "Origin": { "name": "Brandenburger Tor", "type": "ADR", "time": "09:57:00", "date": "2026-12-02" },
+      "Destination": { "name": "52.390600, 13.064500", "type": "ADR", "time": "10:48:00" },
+      "LegList": { "Leg": [
+        { "type": "WALK", "name": "Fußweg", "dist": 295, "duration": "PT4M",
+          "Origin": { "name": "Brandenburger Tor", "time": "09:57:00" },
+          "Destination": { "name": "S+U Brandenburger Tor (Berlin)", "extId": "300223072", "time": "10:01:00" },
+          "GisRef": { "ref": "¶G|1|G@F|A=2@O=Brandenburger Tor@…" } },
+        { "type": "JNY", "name": "S26", "direction": "S Blankenburg (Berlin)", "duration": "PT1M",
+          "Origin":      { "name": "S+U Brandenburger Tor (Berlin)", "extId": "300223072", "time": "10:01:00", "track": "2" },
+          "Destination": { "name": "S+U Friedrichstr. Bhf (Berlin)", "extId": "300005612", "time": "10:02:00" },
+          "JourneyDetailRef": { "ref": "1|8579|6|86|2122026|C:B" },
+          "Product": [ { "name": "S26", "catOut": "S", "cls": "1", "LineInfo": { "GlobalIds": [ "…" ] } } ],
+          "minimumChangeDuration": "PT0S" },
+        { "type": "WALK", "name": "Fußweg", "dist": 81, "duration": "PT2M",
+          "Origin": { "name": "S+U Friedrichstr. Bhf (Berlin)", "extId": "300005612", "time": "10:02:00" },
+          "Destination": { "name": "S+U Friedrichstr. Bhf (Berlin)", "extId": "300005466", "time": "10:04:00" } },
+        { "type": "JNY", "name": "S7", "direction": "S Potsdam Hauptbahnhof", "duration": "PT38M",
+          "Origin": { "extId": "300005466", "time": "10:04:00", "track": "6" },
+          "Destination": { "name": "S Potsdam Hauptbahnhof", "extId": "300501057", "time": "10:42:00" },
+          "JourneyDetailRef": { "ref": "1|4700|0|86|2122026|C:B" } },
+        { "type": "WALK", "name": "Fußweg", "dist": 296, "duration": "PT6M" }
+      ] },
+      "TariffResult": { "fareSetItem": [
+        { "name": "Berlin Tarifgebiet A-B-C: Einzelfahrausweis", "desc": "Via: Berlin ABC",
+          "fareItem": [
+            { "name": "Regeltarif", "price": 500, "cur": "EUR" },
+            { "name": "Ermäßigungstarif", "price": 350, "cur": "EUR" },
+            { "name": "Fahrrad", "price": 330, "cur": "EUR" }
+          ] },
+        { "name": "Berlin Tarifgebiet A-B-C: 4-Fahrten-Karte", "fareItem": [ { "name": "Regeltarif", "price": 1680, "cur": "EUR" } ] }
+      ] },
+      "ctxRecon": "¬¶BAIM¶t¬¶HKI¶T$A=1@O=S+U Brandenburger Tor (Berlin)@L=300223072@…",
+      "checksum": "…"
+    }
+  ],
+  "scrB": "3|OB|MTµ14µ16433µ…",
+  "scrF": "3|OF|MTµ14µ16438µ…",
+  "serverVersion": "2.53.2",
+  "dialectVersion": "2.53"
+}</pre></div>
+<div class="prose">
+<h4>Structure of a journey</h4>
+<ul>
+  <li><code>LegList.Leg[]</code> contains the legs. <code>type</code>: <code>JNY</code> a leg on one mode of transport, <code>WALK</code> a footpath; with private transport enabled, additional types such as <code>BIKE</code> or <code>TAXI</code>. Treat unknown types as a generic leg.</li>
+  <li>Interchanges inside large stations appear as a separate <code>WALK</code> leg between two stop points (above: 81&nbsp;m at Friedrichstraße).</li>
+  <li>A footpath's <code>GisRef.ref</code> provides turn-by-turn directions via <a href="#gisroute"><code>gisroute</code></a>.</li>
+  <li><code>ctxRecon</code> describes the journey as a context. Treat the value as opaque and short-lived.</li>
+  <li>Pass <code>scrF</code>/<code>scrB</code> as <code>context</code> to load later or earlier journeys.</li>
+</ul>
+<h4>Polylines</h4>
+<p>With <code>poly=1</code>, every journey leg contains <code>PolylineGroup.polylineDesc[].crd</code>, and footpaths contain <code>GisRoute.polylineGroup</code>. <code>crd</code> is a flat list <code>[lon, lat, lon, lat, …]</code>. With <code>polyEnc=GPA</code> you receive a Google encoded polyline instead (<code>crdEncS</code>), which makes the response considerably smaller.</p>
+
+<h3 id="trip-barrierefrei">Step-free journey search</h3>
+<p>For travellers with reduced mobility, <code>trip</code> searches for journeys that only use paths suitable for the chosen profile. To do so, pass <code>baim=1</code> and a mobility profile in <code>mobilityProfile</code>. The two profiles correspond to the options in VBB's own Fahrinfo:</p>
+</div>
+<div class="tbl"><table>
+<thead><tr><th><code>mobilityProfile</code></th><th>VBB Fahrinfo</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>limitedBarrierfree</code></td><td>partly step-free</td><td>Paths without fixed stairs; escalators are allowed.</td></tr>
+<tr><td><code>completeBarrierfree</code></td><td>fully step-free</td><td>Paths without stairs and escalators, for example via lifts.</td></tr>
+</tbody></table></div>
+<div class="code"><div class="lbl">Example request: fully step-free<button class="copy" type="button">Copy</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/trip?accessId=$ACCESS_ID&amp;originId=900100003&amp;destId=900023201\
+&amp;baim=1&amp;mobilityProfile=completeBarrierfree&amp;numF=3&amp;format=json"</pre></div>
+<div class="prose">
+<p>The response has the same structure as a normal journey search. In addition, the journey describes the way inside the stations: before and after the ride there are separate <code>WALK</code> legs from the entrance to the platform, whose <code>GisRoute.seg[]</code> names lifts or escalators. The same journey from Alexanderplatz to Zoologischer Garten in the morning:</p>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>Search</th><th>First journey</th><th>Way to the platform at Alexanderplatz</th></tr></thead>
+<tbody>
+<tr><td>without a profile</td><td>S7, 13 min.</td><td>not stated</td></tr>
+<tr><td><code>limitedBarrierfree</code></td><td>walk 1 min. · S9 · walk 2 min., 16 min.</td><td>"Bahnhofshalle Rolltreppe zum Bahnsteig Gleis 3+4", "Rolltreppe aufwärts"</td></tr>
+<tr><td><code>completeBarrierfree</code></td><td>walk 3 min. · S3 · walk 3 min., 20 min.</td><td>"Bahnhofshalle Aufzug zum Bahnsteig Gleis 3+4", "Aufzug aufwärts"</td></tr>
+</tbody></table></div>
+<div class="code"><div class="lbl">Example response (abridged, first leg, <code>completeBarrierfree</code>)</div><pre>{
+  "type": "WALK", "name": "Fußweg", "duration": "PT3M", "dist": 89,
+  "Origin":      { "name": "S+U Alexanderplatz Bhf (Berlin)", "extId": "300003304", "time": "09:01:00" },
+  "Destination": { "name": "S+U Alexanderplatz Bhf (Berlin)", "extId": "300003234", "time": "09:04:00" },
+  "GisRoute": { "seg": [
+    { "man": "NO", "manTx": "Fußweg", "dist": 7 },
+    { "man": "NO", "manTx": "Bahnhofshalle Aufzug zum Bahnsteig Gleis 3+4" },
+    { "man": "NO", "manTx": "Aufzug aufwärts", "dist": 0 },
+    { "man": "NO", "manTx": "Bahnsteig Gleis 3+4 Aufzug zur Bahnhofshalle" },
+    { "man": "NO", "manTx": "Fußweg", "dist": 82 }
+  ] }
+}</pre></div>
+<div class="prose">
+<ul>
+  <li>Journey legs still carry the note <code>bf</code> ("barrierefrei") or "nicht barrierefrei", see <a href="#hinweise">Notes</a>.</li>
+  <li>Step-free journeys are often somewhat longer, because lifts or other entrances mean detours.</li>
+  <li>For slower walking, interchange times can additionally be extended with <code>changeTimePercent</code>.</li>
+</ul>
+<div class="note warn"><p><strong>Spell the profile names exactly.</strong> An unknown value in <code>mobilityProfile</code> is ignored without an error message; the response is then a normal, not step-free journey search. <code>baim=1</code> on its own does not change the search either. The profile is what counts.</p></div>
+
+<h3 id="trip-fussweg">Walking routes only</h3>
+<p>Besides public transport journeys, <code>trip</code> can also calculate pure walking routes, with step-by-step directions:</p>
+<ul>
+  <li><code>ivOnly=1</code> returns the walking route only.</li>
+  <li><code>includeIv=1</code> returns the walking route as an additional journey alongside the public transport journeys, for instance to show "38 min. on foot" as an alternative.</li>
+  <li>With <code>totalWalk=1,0,10000</code> you limit the length of the footpath (here to 10&nbsp;km).</li>
+</ul>
+</div>
+<div class="code"><div class="lbl">Example request: on foot from Brandenburger Tor to Alexanderplatz<button class="copy" type="button">Copy</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/trip?accessId=$ACCESS_ID\
+&amp;originCoordLat=52.5163&amp;originCoordLong=13.3777&amp;destCoordLat=52.5219&amp;destCoordLong=13.4132\
+&amp;ivOnly=1&amp;totalWalk=1,0,10000&amp;format=json"</pre></div>
+<div class="code"><div class="lbl">Example response (abridged)</div><pre>{
+  "Trip": [ {
+    "idx": 0, "tripId": "C-0", "duration": "PT38M", "dist": 2708,
+    "LegList": { "Leg": [ {
+      "type": "WALK", "name": "Fußweg", "duration": "PT38M", "dist": 2708,
+      "Origin":      { "name": "52.516300, 13.377700", "type": "ADR", "time": "09:00:00", "date": "2026-12-03" },
+      "Destination": { "name": "52.521900, 13.413200", "type": "ADR", "time": "09:38:00" },
+      "GisRef": { "ref": "¶G|1|G@F|A=2@O=52.516300, 13.377700@…" },
+      "GisRoute": { "dist": 2708, "durS": "PT38M", "seg": [
+        { "man": "FR", "manTx": "Start", "dist": 154, "ori": "E" },
+        { "man": "HR", "manTx": "Leicht rechts abbiegen", "dist": 48, "ori": "SE" },
+        { "man": "RI", "manTx": "Rechts abbiegen", "dist": 12, "ori": "S" },
+        { "man": "LE", "manTx": "Links abbiegen auf Unter den Linden", "dist": 1264, "ori": "E" },
+        "… 18 more instructions …",
+        { "man": "TO", "manTx": "Ankunft", "dist": 0, "ori": "N" }
+      ] }
+    } ] }
+  } ]
+}</pre></div>
+<div class="prose">
+<p><code>man</code> is the manoeuvre code (<code>FR</code> start, <code>RI</code>/<code>LE</code> right/left, <code>HR</code>/<code>HL</code> slight right/left, <code>TO</code> arrival), <code>manTx</code> the displayable text, <code>dist</code> the length up to the next instruction in metres and <code>ori</code> the compass direction. The instruction texts come in the language selected with <code>lang</code>. With <code>poly=1</code> you additionally receive the line for map display.</p>
+<div class="note warn"><p><strong>Cycling routes: yes; bike as a feeder: no.</strong> Pure cycling routes work: <code>ivOnly=1&amp;totalBike=1&amp;totalWalk=0</code> returns a leg of type <code>BIKE</code> (sample on 2 December 2026: Brandenburger Tor – Alexanderplatz, 2,811&nbsp;m in 16&nbsp;minutes), and <code>ivOnly=1</code> on its own returns a walking route and a cycling route side by side. The bike as a feeder to or from public transport does not work: <code>originBike=1</code> and <code>destBike=1</code> are silently ignored – the response contains no <code>BIKE</code> leg, but no error either. The earlier <code>HTTP 500</code> for <code>originBike=1</code> no longer occurs. See <a href="#bekannte-fehler">Known issues</a>.</p></div>
+</div>
+
+<!-- ============================ journeyDetail ============================ -->
+<h2 id="journeydetail">journeyDetail: journey details</h2>
+<div class="endpoint"><span class="m">GET</span><span class="p">/latest/<b>journeyDetail</b></span></div>
+<div class="prose"><p>Returns the complete route of a single journey (train, bus, tram) with all stops, scheduled and real-time data, tracks and notes.</p></div>
+<div class="tbl"><table>
+<thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code> <span class="badge b-req">required</span></td><td>string</td><td>–</td><td>Value from <code>JourneyDetailRef.ref</code> of a board, journey or vehicle position, URL-encoded.</td></tr>
+<tr><td><code>date</code></td><td>string</td><td>–</td><td>Day of operation.</td></tr>
+<tr><td><code>fromId</code>, <code>toId</code></td><td>string</td><td>–</td><td>Return only the part between these stops.</td></tr>
+<tr><td><code>fromIdx</code>, <code>toIdx</code></td><td>int</td><td>–</td><td>As above, by position in the route (<code>routeIdx</code>).</td></tr>
+<tr><td><code>poly</code>, <code>polyEnc</code></td><td></td><td>false, <code>N</code></td><td>Polyline of the journey.</td></tr>
+<tr><td><code>showPassingPoints</code></td><td>bool</td><td>false</td><td>Also pass-throughs without a stop.</td></tr>
+<tr><td><code>rtMode</code>, <code>baim</code></td><td></td><td></td><td>As for <a href="#trip"><code>trip</code></a>.</td></tr>
+</tbody></table></div>
+<div class="code"><div class="lbl">Example request<button class="copy" type="button">Copy</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/journeyDetail?accessId=$ACCESS_ID&amp;id=1%7C1954%7C5%7C86%7C2122026&amp;format=json"</pre></div>
+<div class="code"><div class="lbl">Example response (abridged)</div><pre>{
+  "ref": "1|1954|5|86|2122026|C:B",
+  "dayOfOperation": "2026-12-02",
+  "reachable": true,
+  "JourneyStatus": "P",
+  "Directions": { "Direction": [ { "value": "S Spandau Bhf (Berlin)", "flag": "1", "routeIdxFrom": 0, "routeIdxTo": 29 } ] },
+  "Product": [ { "name": "S3", "catOut": "S", "lineId": "de:VBB:11000000|S-Bahn|S3:S3-B", "operatorCode": "DBS" } ],
+  "Stops": { "Stop": [
+    { "name": "S Erkner Bhf", "extId": "300269032", "routeIdx": 0,
+      "depTime": "09:14:00", "rtDepTime": "09:14:00", "depTrack": "32" },
+    { "name": "S Wilhelmshagen (Berlin)", "extId": "300268001", "routeIdx": 1,
+      "arrTime": "09:17:00", "depTime": "09:17:00", "arrTrack": "1",
+      "Notes": { "Note": [ { "key": "BN", "type": "A", "value": "S-Bahnsteig Gleis 1" } ] } },
+    "… 27 more stops …",
+    { "name": "S Spandau Bhf (Berlin)", "routeIdx": 29, "arrTime": "10:26:00" }
+  ] },
+  "ServiceDays": [ {
+    "planningPeriodBegin": "2026-11-28", "planningPeriodEnd": "2027-12-11",
+    "sDaysR": "nicht täglich", "sDaysI": "2. bis 24. Dez 2026 Mo - Fr",
+    "sDaysB": "1CF9F3E70000…"
+  } ]
+}</pre></div>
+<div class="prose">
+<div class="note warn"><p><strong>References are not permanent.</strong> <code>JourneyDetailRef.ref</code> is valid only for the day of operation and the current data level, and is not interchangeable between systems. References in the format of dialect 2.49 – from <code>/previous</code>, for instance, or from stored data – are rejected under <code>/latest</code> with <code>400 SVC_PARAM</code>. Always fetch the reference fresh from a current response.</p></div>
+</div>
+
+<!-- ============================ gisroute ============================ -->
+<h2 id="gisroute">gisroute: footpath and private transport route</h2>
+<div class="endpoint"><span class="m">GET</span><span class="p">/latest/<b>gisroute</b></span></div>
+<div class="prose"><p>For a walking, cycling or car leg of a journey, returns the detailed route with turn instructions, distances and a polyline.</p></div>
+<div class="tbl"><table>
+<thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>ctx</code> <span class="badge b-req">required</span></td><td>string</td><td>–</td><td>Value from <code>Leg.GisRef.ref</code>, URL-encoded.</td></tr>
+<tr><td><code>poly</code></td><td>bool</td><td>false</td><td>Also return the polyline.</td></tr>
+<tr><td><code>polyEnc</code></td><td>enum</td><td><code>N</code></td><td><code>N</code>, <code>DLT</code>, <code>GPA</code>.</td></tr>
+<tr><td><code>baim</code></td><td>bool</td><td>false</td><td>Accessibility information (e.g. stairs, lifts).</td></tr>
+<tr><td><code>eco</code></td><td>bool</td><td>false</td><td>Environmental figures.</td></tr>
+</tbody></table></div>
+<div class="code"><div class="lbl">Example request<button class="copy" type="button">Copy</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/gisroute?accessId=$ACCESS_ID&amp;poly=1&amp;format=json&amp;ctx=%C2%B6G%7C1%7CG%40F%7CA%3D2%40O%3DBrandenburger%20Tor…"</pre></div>
+<div class="code"><div class="lbl">Example response (abridged)</div><pre>{
+  "Trip": [ {
+    "Origin": { "name": "Brandenburger Tor", "type": "ADR", "lon": 13.3777, "lat": 52.5163, "time": "09:57:00" },
+    "Destination": { "name": "S+U Brandenburger Tor (Berlin)", "extId": "300223072" },
+    "LegList": { "Leg": [ {
+      "type": "WALK", "dist": 295, "duration": "PT4M",
+      "GisRoute": {
+        "seg": [
+          { "dist": 158, "man": "FR", "manTx": "Start", "ori": "E", "polyS": 0, "polyE": 11 },
+          { "dist": 0, "man": "TO", "manTx": "Ankunft", "ori": "N", "polyS": 11, "polyE": 12 },
+          { "man": "NO", "manTx": "Zugang B Unter den Linden Pariser Platz, Treppe zum Zwischengeschoss", "ori": "U" }
+        ],
+        "polylineGroup": { "polylineDesc": [ { "dim": 2, "delta": false,
+          "crd": [13.3777, 52.5163, 13.377704, 52.51627, 13.377752, 52.516273, "…"] } ] }
+      }
+    } ] }
+  } ]
+}</pre></div>
+<div class="prose"><p><code>man</code> is the manoeuvre type, <code>manTx</code> the display text, <code>ori</code> the compass direction (<code>N</code>, <code>E</code>, … as well as <code>U</code>/<code>D</code> for a change of level). <code>polyS</code>/<code>polyE</code> point to indices in the polyline. New in 2.52: segments can carry their own <code>Notes</code>, for example about station entrances.</p></div>
+
+<!-- ============================ journeypos ============================ -->
+<h2 id="journeypos">journeypos: vehicle positions</h2>
+<div class="endpoint"><span class="m">GET</span><span class="p">/latest/<b>journeypos</b></span></div>
+<div class="prose"><p>Returns vehicles located inside a map section (bounding box), with position, route and interpolated movement. Typical use: live maps.</p></div>
+<div class="tbl"><table>
+<thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>llLat</code>, <code>llLon</code> <span class="badge b-req">required</span></td><td>double</td><td>–</td><td>Lower left corner of the box.</td></tr>
+<tr><td><code>urLat</code>, <code>urLon</code> <span class="badge b-req">required</span></td><td>double</td><td>–</td><td>Upper right corner of the box.</td></tr>
+<tr><td><code>positionMode</code></td><td>enum</td><td><code>REPORT_ONLY</code></td><td><code>REPORT_ONLY</code> reported GPS positions only · <code>CALC_REPORT</code> reported, otherwise calculated · <code>CALC</code> all positions calculated from the timetable.</td></tr>
+<tr><td><code>maxJny</code></td><td>int</td><td class="num">1000</td><td>Maximum number of vehicles, 1–1000.</td></tr>
+<tr><td><code>date</code>, <code>time</code></td><td>string</td><td>now</td><td>Reference time.</td></tr>
+<tr><td><code>periodSize</code></td><td>int</td><td class="num">30000</td><td>Look-ahead period for movements in milliseconds.</td></tr>
+<tr><td><code>periodStep</code></td><td>int</td><td class="num">2000</td><td>Step width of the movement points in milliseconds.</td></tr>
+<tr><td><code>products</code>, <code>lines</code>, <code>globallineids</code> <span class="badge b-new">new</span>, <code>operators</code>, <code>attributes</code>, <code>infotexts</code>, <code>jid</code></td><td>string</td><td>–</td><td>Filter by product, line, operator, attributes, info texts or journey ID.</td></tr>
+</tbody></table></div>
+<div class="code"><div class="lbl">Example request: S-Bahn trains in Berlin-Mitte<button class="copy" type="button">Copy</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/journeypos?accessId=$ACCESS_ID&amp;llLat=52.51&amp;llLon=13.39&amp;urLat=52.53&amp;urLon=13.42&amp;products=1&amp;positionMode=CALC&amp;maxJny=50&amp;format=json"</pre></div>
+<div class="code"><div class="lbl">Example response (abridged)</div><pre>{
+  "Journey": [ {
+    "name": "S3",
+    "direction": "S Spandau Bhf (Berlin)",
+    "lon": 13.400831, "lat": 52.522407,
+    "trainCategory": "S-4",
+    "JourneyDetailRef": { "ref": "1|1954|5|86|2122026" },
+    "Product": { "name": "S3", "catOut": "S", "lineId": "de:VBB:11000000|S-Bahn|S3:S3-B" },
+    "JourneyPath": { "JourneyPathItem": [
+      { "progressInTime": 0,    "progressInPercent": 10, "dirGeo": 16, "state": "O",
+        "fromLocationId": "A=1@O=S Hackescher Markt (Berlin)@…@L=300212074@",
+        "toLocationId":   "A=1@O=S+U Friedrichstr. Bhf (Berlin)@…@L=300005466@" },
+      { "progressInTime": 2000, "progressInPercent": 11, "dirGeo": 16, "state": "O" }
+    ] },
+    "Stops": { "Stop": [ { "name": "S Erkner Bhf", "depTime": "09:14:00" }, "…" ] }
+  } ],
+  "planningPeriodBegin": "2026-11-28",
+  "planningPeriodEnd": "2027-12-11"
+}</pre></div>
+<div class="prose">
+<div class="note info"><p><strong>Empty response in the default mode.</strong> With <code>positionMode=REPORT_ONLY</code> (the default), only vehicles actively reporting GPS positions appear; the result may therefore be empty. For a complete map, use <code>CALC_REPORT</code>.</p></div>
+<p>For live maps, call the service at most every 15–30&nbsp;seconds and animate client-side in between using <code>JourneyPath</code>.</p>
+</div>
+
+<!-- ============================ himsearch ============================ -->
+<h2 id="himsearch">himsearch: disruption and engineering works messages</h2>
+<div class="endpoint"><span class="m">GET</span><span class="p">/latest/<b>himsearch</b></span></div>
+<div class="prose"><p>Searches the HAFAS Information Manager messages (HIM): engineering works, disruptions, diversions, notices about stops and lines.</p></div>
+<div class="tbl"><table>
+<thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="4">Period</td></tr>
+<tr><td><code>dateB</code>, <code>timeB</code></td><td>string</td><td>–</td><td>Start of the event period (<code>YYYY-MM-DD</code>, <code>hh:mm</code>).</td></tr>
+<tr><td><code>dateE</code>, <code>timeE</code></td><td>string</td><td>–</td><td>End of the event period.</td></tr>
+<tr><td><code>weekdays</code></td><td>string</td><td>–</td><td>Bit mask of the weekdays from Monday, e.g. <code>1111100</code>.</td></tr>
+<tr class="grp"><td colspan="4">Affected objects</td></tr>
+<tr><td><code>lines</code>, <code>lineids</code>, <code>globallineids</code> <span class="badge b-new">new</span></td><td>string</td><td>–</td><td>Messages about these lines.</td></tr>
+<tr><td><code>stations</code></td><td>string</td><td>–</td><td>Messages about these stop IDs.</td></tr>
+<tr><td><code>fromstation</code>, <code>tostation</code>, <code>bothways</code></td><td>string / bool</td><td>–</td><td>Messages about a section of route, optionally in both directions.</td></tr>
+<tr><td><code>operators</code>, <code>companies</code></td><td>string</td><td>–</td><td>Operator or reporting body (<code>!</code> excludes).</td></tr>
+<tr><td><code>categories</code>, <code>trainnames</code></td><td>string</td><td>–</td><td>Train categories, train names.</td></tr>
+<tr><td><code>llLat</code>, <code>llLon</code>, <code>urLat</code>, <code>urLon</code></td><td>double</td><td>–</td><td>Bounding box.</td></tr>
+<tr><td><code>regions</code></td><td>string</td><td>–</td><td>Regions from <code>datainfo</code>.</td></tr>
+<tr class="grp"><td colspan="4">Message type</td></tr>
+<tr><td><code>himIds</code></td><td>string</td><td>–</td><td>Specific messages by ID.</td></tr>
+<tr><td><code>himcategory</code></td><td>string</td><td>–</td><td>Category, e.g. engineering works or disruption (values depend on the installation).</td></tr>
+<tr><td><code>channels</code></td><td>string</td><td>–</td><td>Output channels, e.g. <code>TIMETABLE</code>, <code>HIM_STATION_MONITOR</code>.</td></tr>
+<tr><td><code>minprio</code>, <code>maxprio</code></td><td>int</td><td>–</td><td>Priority range.</td></tr>
+<tr><td><code>himtext</code>, <code>exthimtext</code></td><td>string</td><td>–</td><td>Free-text search.</td></tr>
+<tr><td><code>himtags</code>, <code>himtexttags</code>, <code>metas</code>, <code>additionalfields</code>, <code>extInfo</code>, <code>searchmode</code></td><td>string</td><td>–</td><td>Advanced filters (depend on the installation).</td></tr>
+<tr class="grp"><td colspan="4">Output</td></tr>
+<tr><td><code>orderBy</code></td><td>string</td><td>–</td><td><code>EVT_BEG_ASC</code>, <code>EVT_BEG_DESC</code>, <code>EVT_END_ASC/DESC</code>, <code>PRIO_ASC/DESC</code>, <code>LMOD_ASC/DESC</code>, <code>HID_ASC/DESC</code>, combinable comma-separated.</td></tr>
+<tr><td><code>hierarchicalView</code></td><td>bool</td><td>false</td><td>Parent messages with sub-elements.</td></tr>
+<tr><td><code>affectedJourneyMode</code>, <code>affectedJourneyStopMode</code></td><td>string</td><td>–</td><td>Output of affected journeys and their stops. <strong>Removed from 2.53</strong>, so no longer present under <code>latest</code> in <a href="#systeme">either environment</a> – see <a href="#changelog-253">changelog 2.52 → 2.53</a>.</td></tr>
+<tr><td><code>poly</code>, <code>polyEnc</code></td><td></td><td>false</td><td>Geometry of affected sections.</td></tr>
+</tbody></table></div>
+<div class="code"><div class="lbl">Example request: messages about the S3 in December<button class="copy" type="button">Copy</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/himsearch?accessId=$ACCESS_ID&amp;lines=S3&amp;dateB=2026-12-02&amp;dateE=2026-12-31&amp;orderBy=PRIO_DESC&amp;format=json"</pre></div>
+<div class="code"><div class="lbl">Example response (abridged, one message)</div><pre>{
+  "Message": [ {
+    "id": "HIM_FREETEXT_355023",
+    "act": true,
+    "head": "Bauarbeiten.",
+    "text": "Der Zug fällt zwischen Bad Schandau und Schöna aus. Bitte prüfen Sie Ihre Reiseverbindung kurz vor der Abfahrt des Zuges.",
+    "company": "VBB",
+    "category": "1",
+    "messageCategory": [ { "id": 1, "name": "Baustelle" } ],
+    "priority": 5,
+    "icon": "him_gen_constr",
+    "sDate": "2026-12-02", "sTime": "06:47:00",
+    "eDate": "2026-12-09", "eTime": "19:25:00",
+    "modDate": "2026-11-21", "modTime": "22:08:42",
+    "channel": [ { "name": "TIMETABLE", "validFromDate": "2026-11-21", "validToDate": "2026-12-09" } ],
+    "affectedProduct": [ { "name": "S3", "cls": "1", "operatorCode": "DBS" } ],
+    "affectedStops": { "StopLocation": [ { "extId": "900245026", "name": "Dahlewitz, Bahnhof" } ] },
+    "event": [ { "sDate": "2026-11-28", "eDate": "2026-12-09", "sTime": "06:47:00", "eTime": "19:25:00" } ]
+  } ]
+}</pre></div>
+<div class="prose">
+<div class="note info"><p><strong>The production messages are connected.</strong> With the move on 30 November 2026, <code>himsearch</code> delivers the real disruption and engineering works messages; the test message from the build-up phase is gone. Sample taken on 2 December 2026 in the production system: 488 messages for the period 2–9 December 2026.</p></div>
+<div class="note warn"><p><strong>Always filter.</strong> A request without filters returns all active messages and can be several megabytes in size. Narrow it down at least by line, stop, period or bounding box.</p></div>
+</div>
+
+<!-- ============================ datainfo ============================ -->
+<h2 id="datainfo">datainfo: master data of the installation <span class="badge b-new">new</span></h2>
+<div class="endpoint"><span class="m">GET</span><span class="p">/latest/<b>datainfo</b></span></div>
+<div class="prose"><p>Returns the master data you need for filters and display: transport operators, products with colours, product categories, regions and the timetable period. No parameters other than the <a href="#konventionen">general ones</a>.</p></div>
+<div class="note warn"><p><strong>Still blocked in the production system.</strong> Under <code>vbb.hafas.cloud</code>, <code>datainfo</code> answers with <code>HTTP 401</code> and <code>errorCode: "API_AUTH"</code> – under <code>/latest</code> as well as <code>/previous</code>, even though the overview page lists the service and the WADL describes it. It works in the demo system. Checked again on 2 December 2026 and unchanged after the move. Load the master data from there in the meantime. See <a href="#bekannte-fehler">Known issues</a>.</p></div>
+<div class="code"><div class="lbl">Example request<button class="copy" type="button">Copy</button></div><pre>curl "https://vbb.hafas.cloud/api/fahrinfo/latest/datainfo?accessId=$ACCESS_ID&amp;format=json"</pre></div>
+<div class="code"><div class="lbl">Example response (abridged)</div><pre>{
+  "Operator": [
+    { "id": "796", "name": "Berliner Verkehrsbetriebe", "nameS": "BVG", "nameN": "BVG",
+      "url": "https://www.bvg.de/", "administration": ["BVB---", "BVF---", "BVT---", "BVU---"] },
+    { "id": "1", "name": "S-Bahn Berlin GmbH", "nameS": "DBS", "url": "https://sbahn.berlin/" }
+  ],
+  "Product": [
+    { "name": "S-Bahn", "cls": "1", "catOut": "S", "catIn": "S-5", "catOutL": "S",
+      "icon": { "res": "prod_gen", "backgroundColor": { "hex": "#37874A" }, "foregroundColor": { "hex": "#FFFFFF" } } }
+  ],
+  "ProductCategory": [ { "name": "S-Bahn", "cls": "1", "Product": [ … ] } ],
+  "Region": [ { "name": "DRT_BVG__N95", "extId": 1000 } ],
+  "begin": "2026-11-28",
+  "end": "2027-12-11",
+  "serverVersion": "2.53.2",
+  "dialectVersion": "2.53"
+}</pre></div>
+<div class="prose"><p>The data rarely changes. Load it when your application starts and cache it for a day.</p></div>
+
+<!-- ============================ wadl ============================ -->
+<h2 id="wadl">wadl and xsd: machine-readable description</h2>
+<div class="prose">
+<p>For every service there is a WADL description of all parameters, and for the response structures an XML schema. Both can be retrieved without an access ID and are suitable for code generation and for checking parameter names.</p>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>Resource</th><th>URL</th></tr></thead>
+<tbody>
+<tr><td>Overview of all services</td><td class="wrap"><code>https://vbb.hafas.cloud/api/fahrinfo/latest/</code></td></tr>
+<tr><td>WADL of one service</td><td class="wrap"><code>https://vbb.hafas.cloud/api/fahrinfo/latest/{service}?wadl</code>, e.g. <code>…/trip?wadl</code></td></tr>
+<tr><td>List of schemas</td><td class="wrap"><code>https://vbb.hafas.cloud/api/fahrinfo/latest/xsd</code></td></tr>
+<tr><td>XML schema</td><td class="wrap"><code>https://vbb.hafas.cloud/api/fahrinfo/latest/xsd/rest-2.53.xsd</code></td></tr>
+<tr><td>XML schema in the <a href="#systeme">demo system</a></td><td class="wrap"><code>https://vbb.demo.hafas.cloud/api/fahrinfo/latest/xsd/rest-2.53.xsd</code></td></tr>
+<tr><td>XML schema of the previous level</td><td class="wrap"><code>https://vbb.hafas.cloud/api/fahrinfo/previous/xsd/rest-2.49.xsd</code></td></tr>
+</tbody></table></div>
+<div class="prose"><p>Each version path provides only the schema of its own version: <code>rest-2.53.xsd</code> under <code>latest</code> in both environments, <code>rest-2.49.xsd</code> under <code>previous</code> in both; every other path – including <code>rest-2.52.xsd</code>, which used to be there before the production system was raised – answers with <code>404</code>. For the demo system, replace <code>vbb.hafas.cloud</code> with <code>vbb.demo.hafas.cloud</code> in all URLs in this table, and for the previous level replace <code>latest</code> with <code>previous</code> – including in the WADL URLs, whose parameter lists differ depending on the version level.</p>
+<p>The service names in the WADL URL match the paths: <code>arrivalBoard</code>, <code>datainfo</code>, <code>departureBoard</code>, <code>gisroute</code>, <code>himsearch</code>, <code>journeyDetail</code>, <code>journeypos</code>, <code>location.nearbystops</code>, <code>location.name</code>, <code>recon</code>, <code>trip</code>. In the WADL, every parameter carries the version number since which it has existed – that is also how you can tell which parameters are only available from 2.53 onwards.</p>
+<div class="note"><p><strong>Missing slash – fixed.</strong> In the production system, the base URL in the WADL attribute <code>resources base</code> ended without a slash for a while, and the slash was missing from the links on the overview pages as well: <code>…/fahrinfo/latesttrip?wadl</code> instead of <code>…/fahrinfo/latest/trip?wadl</code>. Clicked, the links led nowhere, and a client generated from the WADL called the wrong paths. This is settled: <code>resources base</code> now ends with <code>…/latest/</code> or <code>…/previous/</code>, and the links on both overview pages are correct (checked on 2 December 2026 in the production system under <code>latest</code> and <code>previous</code>).</p></div></div>
+
+<hr class="sep">
+
+<!-- ============================ Errors ============================ -->
+<h2 id="fehler">Error handling</h2>
+<div class="prose">
+<p>Errors are delivered as an object with <code>errorCode</code> and <code>errorText</code>. Errors from the timetable calculation additionally contain <code>internalErrorCode</code> and a displayable text <code>internalErrorTextOut</code>.</p>
+</div>
+<div class="code"><div class="lbl">Example: unknown stop</div><pre>HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=UTF-8
+
+{
+  "serverVersion": "2.53.2",
+  "dialectVersion": "2.53",
+  "errorCode": "SVC_LOC",
+  "errorText": "location missing or invalid (LOCATION).",
+  "internalErrorCode": "LOCATION",
+  "internalErrorText": "HCI Service: location missing or invalid",
+  "internalErrorTextOut": "Während der Suche ist ein interner Fehler aufgetreten",
+  "requestId": "default-request-id"
+}</pre></div>
+<div class="tbl"><table>
+<thead><tr><th>errorCode</th><th>HTTP</th><th>Meaning</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td><code>API_AUTH</code></td><td class="num">401</td><td>ID invalid, blocked or not enabled for the service</td><td>Check the ID, request activation from api@vbb.de if needed</td></tr>
+<tr><td><code>API_PARAM</code></td><td class="num">400</td><td>Required parameter missing or value outside the permitted range</td><td><code>errorText</code> names the parameter</td></tr>
+<tr><td><code>SVC_PARAM</code></td><td class="num">400</td><td>Parameter invalid in substance, e.g. an expired journey reference</td><td>Fetch the reference again</td></tr>
+<tr><td><code>SVC_LOC</code></td><td class="num">400</td><td>Place unknown or invalid</td><td>Check the ID via <code>location.name</code></td></tr>
+<tr><td><code>SVC_LOC_DEP</code> / <code>SVC_LOC_ARR</code></td><td class="num">400</td><td>Origin or destination missing or invalid</td><td>Check the origin/destination parameters</td></tr>
+<tr><td><code>SVC_DATATIME_PERIOD</code></td><td class="num">400</td><td>Date outside the timetable period</td><td>Determine the period via <code>datainfo</code></td></tr>
+<tr><td><code>SVC_DATATIME</code></td><td class="num">400</td><td>Date/time missing or invalid, also for an unreadable <code>ctx</code> in <code>gisroute</code></td><td>Fetch the context fresh from <code>trip</code></td></tr>
+<tr><td><code>SVC_NO_RESULT</code></td><td class="num">200</td><td>Request valid, but no journey found</td><td>Show a notice, adjust the search</td></tr>
+<tr><td>(none)</td><td class="num">5xx</td><td>Server or gateway error</td><td>Retry with backoff</td></tr>
+</tbody></table></div>
+<div class="prose">
+<div class="note warn">
+<p><strong>Four pitfalls.</strong></p>
+<ul>
+  <li><code>SVC_NO_RESULT</code> comes with HTTP 200. For every response, check whether <code>errorCode</code> is set, not just the status code.</li>
+  <li>Errors that occur before <code>format</code> is evaluated (missing ID, invalid <code>format</code> value) come as XML, even when JSON was requested. Evaluate the <code>Content-Type</code> before you parse, or additionally send <code>Accept: application/json</code>.</li>
+  <li>An empty result list is not an error: a board without departures simply has no <code>Departure</code> field.</li>
+  <li>An invalid paging context (<code>context</code> in <code>trip</code>) is ignored without an error message; you then get a fresh search from now instead of the expected later journeys.</li>
+</ul>
+</div>
+</div>
+
+<!-- ============================ Practice ============================ -->
+<h2 id="praxis">Good practice</h2>
+<div class="prose">
+<ul>
+  <li><strong>Keep the access ID server-side.</strong> Build a thin proxy that adds the <code>accessId</code> and caches responses.</li>
+  <li><strong>Caching.</strong> <code>datainfo</code>: 24&nbsp;h. Stop search: hours. Departure boards: 30&nbsp;s at most. Journeys: not beyond the session.</li>
+  <li><strong>Throttle autocomplete.</strong> Send <code>location.name</code> only from three characters onwards and with a 250–300&nbsp;ms delay after the last keystroke; use <code>withProducts=0</code>.</li>
+  <li><strong>Keep responses small.</strong> <code>maxJourneys</code>, <code>maxNo</code>, <code>passlist=0</code> and <code>polyEnc=GPA</code> reduce data volume and response time.</li>
+  <li><strong>Enable gzip</strong> (<code>Accept-Encoding: gzip</code>).</li>
+  <li><strong>Store IDs correctly.</strong> Stops via <code>mainMastExtId</code> or DHID, never via names or the LID string. Treat references (<code>JourneyDetailRef</code>, <code>ctxRecon</code>, <code>GisRef</code>, <code>scrF</code>/<code>scrB</code>) as opaque, short-lived values.</li>
+  <li><strong>Parse tolerantly.</strong> New fields may be added at any time, optional fields may be missing. In JSON, lists are always arrays.</li>
+  <li><strong>Retry with backoff.</strong> On 5xx responses or timeouts, retry at most twice with increasing intervals; on 4xx, do not retry.</li>
+  <li><strong>Stay within the agreed request limits.</strong> Cache and throttle so that your application stays within the volume agreed for your access ID even at peak times. In the event of excessive load, VBB may deactivate access temporarily.</li>
+  <li><strong>Network-wide real-time data via GTFS-RT.</strong> Do not query many boards or journeys in loops to obtain an overall picture of the network. The <a href="#gtfs-rt">GTFS-RT feed</a> is there for that.</li>
+  <li><strong>Set <code>requestId</code></strong> and log it together with the response header <code>X-Request-ID</code>. In support requests to <a href="mailto:api@vbb.de">api@vbb.de</a>, quote both values, the full request URL without the <code>accessId</code> and the time.</li>
+  <li><strong>Attribution.</strong> Name VBB as the source of the timetable data, for example in your application's terms of use or imprint. This is one of the <a href="#zugang">conditions for access to the production system</a>.</li>
+  <li><strong>Expect outages.</strong> There is no entitlement to uninterrupted availability. On errors or timeouts, show an understandable notice rather than letting the application crash, and fall back on cached scheduled data where that fits.</li>
+</ul>
+</div>
+
+<hr class="sep">
+
+<!-- ======================= Changelog 2.52 → 2.53 ======================= -->
+<h2 id="changelog-253">Changelog: 2.52 → 2.53</h2>
+<div class="prose">
+<div class="cl-ver"><span class="v">2.52 → 2.53</span><span class="eyebrow">both environments · as of 2 Dec 2026</span></div>
+<p>Both <a href="#systeme">environments</a> run 2.53 under <code>latest</code>, with the server patch level <code>2.53.2</code>. This list is based on a comparison of the WADL descriptions of all eleven services and of the XML schemas of both environments, made at a time when the production system still spoke 2.52. Apart from the respective base URL and the points below, the descriptions are identical character for character – no changes to your application are needed for 2.53. Checked again on 2 December 2026: 2.53 is still the current level in both environments, and no successor is available there.</p>
+</div>
+
+<h3>New</h3>
+<ul class="cl">
+  <li><span class="badge b-new">new</span><div><strong>Parameter <code>operatorGlobalIds</code></strong> in <a href="#departureboard"><code>departureBoard</code></a>, <a href="#arrivalboard"><code>arrivalBoard</code></a> and <a href="#trip"><code>trip</code></a>. Filters on <a href="#betreiber">global operator IDs</a> in the format <code>[type×]ID</code>, comma-separated, negate with <code>!</code>, max. 1024&nbsp;characters. Previously it was only possible to filter via <code>operators</code> (short code or name).</div></li>
+</ul>
+
+<h3>Removed</h3>
+<ul class="cl">
+  <li><span class="badge b-del">removed</span><div><strong><code>affectedJourneyMode</code> and <code>affectedJourneyStopMode</code></strong> in <a href="#himsearch"><code>himsearch</code></a>. Both controlled the output of affected journeys and their stops; they had existed since 2.5. If you keep sending them you will not get an error – unknown parameters are <a href="#konventionen">silently ignored</a>. In that case, check whether the response still contains the expected information about affected journeys.</div></li>
+</ul>
+
+<h3>Changed</h3>
+<ul class="cl">
+  <li><span class="badge b-chg">changed</span><div><strong>Environmental figures (<code>EcoType</code>).</strong> New attribute <code>duration</code> with the type <code>xs:duration</code> (ISO&nbsp;8601, e.g. <code>PT12M</code>). The previous <code>dur</code> is marked as deprecated in the schema ("Deprecated. Use the duration instead with correct formatting") and remains in place for now.</div></li>
+  <li><span class="badge b-chg">changed</span><div><strong>Sharing offers (<code>McpInformationType</code>).</strong> <code>lastUpdateTime</code> and <code>lastUpdateDate</code> are no longer mandatory attributes. Treat both as optional.</div></li>
+  <li><span class="badge b-chg">changed</span><div><strong><code>location.nearbystops</code>, parameter <code>duration</code>.</strong> The WADL no longer states a default value; in 2.52 it said <code>40320</code>. The parameter description is unchanged. If you rely on the period, state it explicitly.</div></li>
+  <li><span class="badge b-chg">changed</span><div><strong>Version information.</strong> Under <code>latest</code>, responses in both environments carry <code>serverVersion: "2.53.2"</code> and <code>dialectVersion: "2.53"</code>, and the XML schema is at <code>…/xsd/rest-2.53.xsd</code>. Code that checks version numbers must tolerate the levels 2.49 (under <code>previous</code>) and 2.53, and should not treat future jumps – including patch jumps such as 2.53.1 → 2.53.2 – as an error.</div></li>
+</ul>
+
+<div class="note">
+<p><strong>What this comparison covers – and what it does not.</strong> What was compared were the machine-readable descriptions of both environments (WADL per service, XML schema), not the responses themselves. Whether the demo system shows different data, a different timetable level or deviating behaviour beyond that is best found out by sending the same request to both base URLs and comparing the responses.</p>
+</div>
+
+<!-- ============================ Changelog ============================ -->
+<h2 id="changelog">Changelog: 2.49 → 2.52</h2>
+<div class="prose">
+<div class="cl-ver"><span class="v">2.49 → 2.52</span><span class="eyebrow">move completed on 30 Nov 2026</span></div>
+<p>This list describes what changed between dialect versions 2.49 and 2.52. It is meant for anyone whose application still works at level 2.49 – because it uses the version path <code>/previous</code>, for instance, or because the switch to <code>/latest</code> is still outstanding. Paths, service names and most parameters have stayed the same, and the access ID remains valid. The basis is a comparison of the WADL and XSD descriptions of both versions as well as parallel queries.</p>
+<p><strong>The target is 2.53, not 2.52.</strong> Under <code>/latest</code>, both environments run 2.53 (server <code>2.53.2</code>, as of 2 December 2026). Coming from 2.49, you therefore skip 2.52: on top of the points in this list come the few differences from the <a href="#changelog-253">changelog 2.52 → 2.53</a>. Everything stated here about 2.52 applies unchanged to 2.53 as well, unless it is explicitly mentioned there.</p>
+<p>Dialect 2.49 also remains available under the version path <code>/previous</code> of both environments, with the XML schema <code>rest-2.49.xsd</code> (see <a href="#systeme">Systems and versions</a>). That is a fallback, not a permanent state: how long <code>/previous</code> will remain available is not guaranteed, and the data behind it is that of the new system.</p>
+</div>
+
+<h3>Breaking changes</h3>
+<ul class="cl">
+  <li><span class="badge b-chg">changed</span><div><strong>Base URL.</strong> The target is <code>https://vbb.hafas.cloud/api/fahrinfo/latest</code> (demo system: <code>https://vbb.demo.hafas.cloud/api/fahrinfo/latest</code>).</div></li>
+  <li><span class="badge b-del">removed</span><div><strong>Version numbers in the path.</strong> Only <code>/latest</code> and <code>/previous</code> are valid; a path with a dialect version leads nowhere – see <a href="#versionspfade">Version numbers in the path do not work</a>. Existing links are therefore not converted by swapping the host alone.</div></li>
+  <li><span class="badge b-chg">changed</span><div><strong>Stop point IDs in responses.</strong> <code>stopExtId</code> on departures and arrivals, and <code>extId</code> on stops, journey legs and in <code>location.nearbystops</code>, now contain stop point IDs (<code>300…</code>) instead of stop IDs (<code>900…</code>). The stop is given in the new fields <code>mainMastExtId</code> / <code>mainMast</code>. Code that compares <code>stopExtId</code> with stored 900-series IDs must be switched to <code>mainMastExtId</code>. As <em>input</em>, 900-series IDs remain valid.</div></li>
+  <li><span class="badge b-chg">changed</span><div><strong>Stop structure in the data.</strong> Tram and bus stops at large nodes are independent stops. Example Alexanderplatz: <code>products</code> drops from <code>79</code> to <code>67</code> (S-Bahn, U-Bahn and regional rail only); tram and bus are at <code>900100005</code>, <code>900100031</code> and so on. The departure board of a stop still contains them.</div></li>
+  <li><span class="badge b-del">removed</span><div><strong>JSONP.</strong> <code>format=jsonp</code> and <code>jsonpCallback</code> are no longer supported (<code>400 API_PARAM</code>). Use <code>format=json</code> with CORS.</div></li>
+  <li><span class="badge b-chg">changed</span><div><strong>Note keys.</strong> Facility attributes have new keys: escalator <code>FT</code> → <code>RO</code>, lift <code>AT</code> → <code>AU</code>. Further keys have been dropped or added (see <a href="#hinweise">Notes</a>). If you filter on keys, check the mapping.</div></li>
+  <li><span class="badge b-chg">changed</span><div><strong>References and contexts.</strong> <code>JourneyDetailRef.ref</code>, <code>ctxRecon</code>, <code>GisRef.ref</code> and <code>scrB</code>/<code>scrF</code> from 2.49 are invalid in the new system. The format has partly changed (e.g. the suffix <code>|C:B</code> on journey references from <code>trip</code>, the prefix <code>¶G|</code>/<code>¶H|</code> on <code>GisRef</code>, <code>¬¶BAIM¶…</code> on <code>ctxRecon</code>). Stored journeys have to be searched again.</div></li>
+  <li><span class="badge b-chg">changed</span><div><strong>Address names.</strong> Address results no longer contain a postcode: "Karl-Marx-Allee 1, 10178 Berlin-Mitte" → "Karl-Marx-Allee 1, Berlin-Mitte".</div></li>
+</ul>
+
+<h3>New</h3>
+<ul class="cl">
+  <li><span class="badge b-new">new</span><div><strong>Service <code>datainfo</code></strong> with operators, products, colours, categories, regions and the timetable period. Not available in 2.49.</div></li>
+  <li><span class="badge b-new">new</span><div><strong>Parameter <code>globallineids</code></strong> in <code>departureBoard</code>, <code>arrivalBoard</code>, <code>trip</code>, <code>journeypos</code>, <code>himsearch</code> (filter by global line ID with the type prefix <code>A×</code>).</div></li>
+  <li><span class="badge b-new">new</span><div><strong>Parameter <code>operators</code></strong> in <code>location.name</code>.</div></li>
+  <li><span class="badge b-new">new</span><div><strong>Parameter <code>duration</code></strong> in <code>location.nearbystops</code> (availability period, 1–40320&nbsp;min).</div></li>
+  <li><span class="badge b-new">new</span><div><strong>Stop hierarchy:</strong> fields <code>hasMainMast</code>, <code>isMainMast</code>, <code>mainMast</code>, <code>mainMastId</code>, <code>mainMastExtId</code>, <code>mainMastAltId</code>, <code>mainMastLat</code>, <code>mainMastLon</code> on places, departures, arrivals and legs.</div></li>
+  <li><span class="badge b-new">new</span><div><strong><code>LineInfo</code></strong> with <code>GlobalIds[]</code> and <code>lineId</code> on all products.</div></li>
+  <li><span class="badge b-new">new</span><div><strong><code>equivalentStopLocation[]</code></strong> in <code>location.name</code> (equivalent stops of a node).</div></li>
+  <li><span class="badge b-new">new</span><div><strong>Platform information:</strong> notes <code>Nd</code>, <code>Ne</code>, <code>Nf</code>, <code>Nu</code>, <code>NF</code> (platform designation de/en), <code>SP</code> (position), <code>LV</code> (level); DHID at platform level in <code>altId</code>.</div></li>
+  <li><span class="badge b-new">new</span><div><strong>Interchange paths:</strong> interchanges between platforms of one station appear as a separate <code>WALK</code> leg; legs carry <code>minimumChangeDuration</code>.</div></li>
+  <li><span class="badge b-new">new</span><div><strong>Station entrance information</strong> as <code>Notes</code> on <code>GisRoute.seg[]</code> (e.g. "Zugang B Unter den Linden Pariser Platz, Treppe zum Zwischengeschoss").</div></li>
+  <li><span class="badge b-new">new</span><div><strong>Further fields:</strong> <code>entry</code> on departures/arrivals, <code>checksumDti</code> and <code>checksumSave</code> on journeys.</div></li>
+  <li><span class="badge b-new">new</span><div><strong>Schema extensions</strong> (XSD 2.52, not yet populated in all responses): <code>globalId</code> on journeys, legs and operators; <code>OriginStop</code>/<code>DestinationStop</code> on departures and arrivals; occupancy with the statuses <code>L</code>/<code>M</code>/<code>H</code>/<code>U</code>/<code>NA</code> and real-time values (<code>sRt</code>, <code>vRt</code>, <code>rawRt</code>); geo feature types <code>GEO_REGION</code>, <code>PARKING_ZONE</code>.</div></li>
+  <li><span class="badge b-new">new</span><div><strong>HTTP:</strong> response header <code>X-Request-ID</code>; <code>POST</code> is accepted (2.49: <code>405</code>).</div></li>
+</ul>
+
+<h3>Removed</h3>
+<ul class="cl">
+  <li><span class="badge b-del">removed</span><div><code>format=jsonp</code>, <code>jsonpCallback</code> (all services).</div></li>
+  <li><span class="badge b-del">removed</span><div><strong><code>requestId</code> in every response.</strong> 2.49 always returned a generated <code>requestId</code>. 2.52 only returns it if you send <code>requestId</code> yourself; for tracing, use the <code>X-Request-ID</code> header.</div></li>
+  <li><span class="badge b-chg">changed</span><div><strong><code>Occupancy</code></strong> (occupancy data) was missing during the build-up phase and is back with the move on 30 November 2026 – in a new form: one entry per class of travel with <code>s</code> (status), <code>raw</code> and <code>vRt</code>, plus <code>sRt</code>/<code>rawRt</code> for real-time values. See <a href="#auslastung">Occupancy</a>.</div></li>
+  <li><span class="badge b-chg">changed</span><div><strong>The bike as a feeder in <code>trip</code></strong> (<code>originBike</code>, <code>destBike</code>) does not work: both parameters are ignored without an error, and the response contains no <code>BIKE</code> leg. Pure cycling routes (<code>totalBike</code>, leg type <code>BIKE</code>) do work. See <a href="#bekannte-fehler">Known issues</a>.</div></li>
+  <li><span class="badge b-del">removed</span><div><strong><code>rtPlatform</code>/<code>rtTrack</code> on arrivals</strong> no longer present in samples; the scheduled track <code>track</code>/<code>platform</code> remains.</div></li>
+  <li><span class="badge b-del">removed</span><div><strong>Technical message <code>backendInfo</code></strong> in <code>TechnicalMessages</code>.</div></li>
+  <li><span class="badge b-del">removed</span><div><strong><code>gisroute</code>:</strong> <code>Trip.duration</code>, <code>Trip.dist</code>, <code>Trip.ctxRecon</code>, <code>Trip.checksum</code>, <code>TripStatus</code> as well as <code>edgeHashR</code>/<code>edgeHashS</code> at trip level; duration and distance remain on the leg (<code>Leg.duration</code>, <code>Leg.dist</code>).</div></li>
+</ul>
+
+<h3>Changed behaviour</h3>
+<ul class="cl">
+  <li><span class="badge b-chg">changed</span><div><strong>Nearby search.</strong> <code>location.nearbystops</code> returns stop points (<code>300…</code>) instead of stops; group the results by <code>mainMastExtId</code>. The temporarily too short result list has been fixed – on 2 December 2026, the search at Alexanderplatz with <code>r=500</code> again returns the full number of results requested.</div></li>
+  <li><span class="badge b-chg">changed</span><div><strong>Delayed journeys on boards.</strong> Departures whose scheduled time is before the time of the request but whose real time is after it are included.</div></li>
+  <li><span class="badge b-chg">changed</span><div><strong>Results and ranking</strong> in <code>location.name</code> differ because of the new stop structure (different <code>weight</code> values, different order).</div></li>
+  <li><span class="badge b-chg">changed</span><div><strong>Coordinate names</strong> in <code>trip</code>: <code>originCoordName</code>/<code>destCoordName</code> is adopted; 2.49 often replaced it with a nearby POI ("Berlin, Brandenburger Tor").</div></li>
+  <li><span class="badge b-chg">changed</span><div><strong>Error responses for a missing ID or an invalid <code>format</code></strong> come as XML, even with <code>format=json</code>.</div></li>
+  <li><span class="badge b-chg">changed</span><div><strong>Overview page.</strong> For unknown paths (e.g. <code>/wadl</code>, <code>/datainfo</code>), 2.49 returned the service overview as HTML with status 200. Now unknown paths answer with <code>404</code>; the overview is at <code>/latest/</code> and the WADL per service at <code>/{service}?wadl</code>.</div></li>
+</ul>
+
+<div class="note" id="offen">
+<p><strong>The data feeds are complete (as of 2 December 2026).</strong> The two gaps from the build-up phase were closed with the move on 30 November 2026:</p>
+<ul>
+  <li><strong>Disruption messages:</strong> <code>himsearch</code> delivers the production messages – sample on 2 December 2026: 488 messages for one week.</li>
+  <li><strong>Occupancy:</strong> <code>Occupancy</code> is present on departures, arrivals and journeys – see <a href="#auslastung">Occupancy</a>.</li>
+</ul>
+<p>Anything else worth noting is in <a href="#bekannte-fehler">Known issues</a>.</p>
+</div>
+
+<h2 id="bekannte-fehler">Known issues</h2>
+<div class="prose">
+<p>These points have been reported to the vendor. After the move to the new system they were checked again on <strong>2 December 2026</strong> in the production system (2.53.2 under <code>latest</code>); the "Status" column gives the result. Two points have been settled in the process: interchange footpaths now carry a distance, and <code>originBike</code> no longer ends in a server error. Where no other environment is named, the point occurs in both environments. The "What helps" column says what you can do in your application while the point is open.</p>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>What happens</th><th>What helps</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><strong>Contradictory CORS.</strong> <code>Access-Control-Allow-Origin: *</code> together with <code>Access-Control-Allow-Credentials: true</code>; <code>PUT</code> and <code>DELETE</code> are announced as well.</td><td>Send browser calls without credentials, then the rule does not apply.</td><td><span class="badge b-del">open</span> 2 Dec 2026</td></tr>
+<tr><td><strong>An unknown <code>mobilityProfile</code> is ignored.</strong> A typo silently yields a normal, not step-free search – without an <code>errorCode</code>.</td><td>Send only <code>limitedBarrierfree</code> and <code>completeBarrierfree</code>, and validate the value beforehand.</td><td><span class="badge b-del">open</span> 2 Dec 2026</td></tr>
+<tr><td><strong>Interchange time cannot be controlled.</strong> <code>addChangeTime</code> and <code>minChangeTime</code> remove far more interchanges than the number of minutes suggests; <code>maxChangeTime</code> has no effect at all. Sample: <code>minChangeTime=15</code> stretches the fastest journey from 34&nbsp;minutes to 1:18&nbsp;hours, while <code>maxChangeTime=5</code> does not change the result at all.</td><td>Filter interchanges yourself after the response. <code>changeTimePercent</code> behaves predictably.</td><td><span class="badge b-del">open</span> 2 Dec 2026</td></tr>
+<tr><td><strong>The bike as a feeder has no effect.</strong> <code>originBike=1</code> and <code>destBike=1</code> are silently ignored in <code>trip</code>; the response contains no <code>BIKE</code> leg. Pure cycling routes do work.</td><td>Do not offer the option in your interface, or fall back on pure cycling routes.</td><td><span class="badge b-del">open</span> 2 Dec 2026</td></tr>
+<tr><td><strong>Long-distance services without a line.</strong> For ICE, IC, EC and RJ, <code>Product.line</code> and <code>lineId</code> are missing; <code>name</code>, <code>num</code> and <code>displayNumber</code> are set. The operator shown there is "DB Regio AG".</td><td>For long-distance services, use <code>name</code> or <code>num</code> and do not display <code>operator</code>.</td><td><span class="badge b-mut">under review</span> 2 Dec 2026</td></tr>
+<tr><td><strong><code>datainfo</code> blocked in the production system.</strong> HTTP 401 with <code>API_AUTH</code> under <code>/latest</code> and <code>/previous</code>, even though the overview page lists the service. It works in the demo system.</td><td>Load the master data from the demo system or hard-code it.</td><td><span class="badge b-del">open</span> 2 Dec 2026</td></tr>
+<tr><td><strong>Global operator IDs empty.</strong> <code>Operator[].globalId[]</code> is not populated in <code>datainfo</code>, so the filter <a href="#betreiber"><code>operatorGlobalIds</code></a> has nothing to match.</td><td>Filter with <code>operators</code> (short code or name).</td><td><span class="badge b-del">open</span> 2 Dec 2026</td></tr>
+<tr><td><strong>More than three via points are discarded.</strong> From the fourth entry in <code>via</code> onwards, without an error and without a notice; the response looks valid.</td><td>Pass at most three via points.</td><td><span class="badge b-del">open</span> 19 Nov 2026</td></tr>
+<tr><td><strong>Interchanges below the minimum interchange time.</strong> <code>trip</code> returns interchanges that fall short of the stop's <code>minimumChangeDuration</code> – in some cases one minute where ten are stated.</td><td>Do not treat a stop's <code>minimumChangeDuration</code> as a guarantee. The arriving leg carries the value actually used in <code>Leg.minimumChangeDuration</code>.</td><td><span class="badge b-del">open</span> 19 Nov 2026</td></tr>
+<tr><td><strong>Status in the <code>via</code> entry has no effect.</strong> <code>EXR</code>, <code>NEXR</code> and made-up values all give the same result, without an error.</td><td>Do not rely on the field.</td><td><span class="badge b-del">open</span> 19 Nov 2026</td></tr>
+<tr><td><strong>Footpaths without a distance.</strong> Legs of type <code>WALK</code> between two stops carried no <code>dist</code>. Interchange paths now have the distance (samples: 65&nbsp;m, 71&nbsp;m, 314&nbsp;m).</td><td>–</td><td><span class="badge b-new">fixed</span> 2 Dec 2026</td></tr>
+<tr><td><strong>Server error for <code>originBike</code>.</strong> <code>originBike=1</code> ended in <code>HTTP 500</code>; the request is now answered – but the parameter has no effect, see above.</td><td>–</td><td><span class="badge b-new">fixed</span> 2 Dec 2026</td></tr>
+<tr><td><strong>Nearby search too narrow.</strong> Regardless of <code>r</code>, <code>location.nearbystops</code> only returned stop points of the nearest stop, and nothing at all at some coordinates.</td><td>–</td><td><span class="badge b-new">fixed</span> 2 Dec 2026</td></tr>
+<tr><td><strong>Cycling routes.</strong> For a while, <code>trip</code> returned no cycling routes.</td><td>–</td><td><span class="badge b-new">fixed</span> 2 Dec 2026</td></tr>
+<tr><td><strong>Links on the overview page.</strong> Under <code>/latest/</code> in the production system, the slash before the service name was missing from all links, as it was in the WADL attribute <code>resources base</code>.</td><td>–</td><td><span class="badge b-new">fixed</span> 2 Dec 2026</td></tr>
+</tbody></table></div>
+<div class="prose">
+<p>Found something new? Write to <a href="mailto:api@vbb.de">api@vbb.de</a> – ideally with the full request, the time and the <code>X-Request-ID</code> from the response, see <a href="#melden">Report a problem</a>.</p>
+</div>
+
+<h2 id="migration">Checklist: from 2.49 to 2.53</h2>
+<div class="prose">
+<p>The move to the new system is complete. This list remains for applications that still expect dialect 2.49 – because they run via <code>/previous</code>, for instance, or because code and configuration levels still need to catch up.</p>
+<ol>
+  <li>Track down paths with a version number (<code>/2.49/</code>, <code>/2.52/</code>, <code>/2.53/</code>) and replace them with <code>/latest</code> – only <code>/latest</code> and <code>/previous</code> are valid, see <a href="#versionspfade">Version numbers in the path</a>.</li>
+  <li>Set the base URL to <code>https://vbb.hafas.cloud/api/fahrinfo/latest</code> (demo system: <code>vbb.demo.hafas.cloud</code>). The <code>accessId</code> stays the same. Plan <code>/api/fahrinfo/previous</code> (dialect 2.49) as a short-term fallback at most, not as a permanent solution – see <a href="#systeme">Systems and versions</a>.</li>
+  <li>Switch JSONP calls to <code>format=json</code> (CORS is enabled).</li>
+  <li>Wherever you compare stops from responses with stored IDs, use <code>mainMastExtId</code> instead of <code>stopExtId</code>/<code>extId</code> (fall back to <code>extId</code> if <code>hasMainMast</code> is missing).</li>
+  <li>Group results from <code>location.nearbystops</code> by <code>mainMastExtId</code>.</li>
+  <li>Check evaluations of note keys (<code>FT</code>, <code>AT</code> …) against the new keys.</li>
+  <li>Discard stored <code>ctxRecon</code> values, journey references and paging contexts and generate them afresh; references in the 2.49 format are rejected under <code>/latest</code>.</li>
+  <li>Remove dependencies on <code>requestId</code> in responses and on <code>backendInfo</code>. <a href="#auslastung">Occupancy</a> (<code>Occupancy</code>) is available again, but in a new form – switch evaluations of <code>raw</code> and <code>FIRST</code>/<code>SECOND</code> to the fields <code>s</code>, <code>raw</code>, <code>vRt</code>, and keep treating the field as optional.</li>
+  <li>Extend error handling with a <code>Content-Type</code> check (XML errors on JSON requests).</li>
+  <li>If your application offers the bike as a feeder (<code>originBike</code>, <code>destBike</code>): handle the case while it <a href="#bekannte-fehler">does not work</a>. Pure cycling routes do work.</li>
+  <li>Go through the <a href="#bekannte-fehler">known issues</a> and check which of them affect your application – in particular the interchange time parameters and the <code>datainfo</code> block in the production system.</li>
+  <li>Optional: switch line filters to <code>globallineids</code>, and load master data via <code>datainfo</code> instead of hard-coding it.</li>
+  <li>Before switching over, send the same requests to <code>/previous</code> (2.49) and <code>/latest</code> (2.53) and compare the responses – that is how you find the places where your evaluation still relies on the old dialect.</li>
+</ol>
+<p>Please direct questions about the switch to <a href="mailto:api@vbb.de">api@vbb.de</a>.</p>
+</div>
+
+<hr class="sep">
+
+<!-- ============================ Status ============================ -->
+<h2 id="status">Availability now</h2>
+<div class="prose">
+<p>This display checks on every page load whether the interfaces respond. The check runs in your browser and goes directly to the interface, without an access ID and without any intermediary – <a href="#pruefung">exactly how is explained further down</a>.</p>
+</div>
+
+<div class="sv-bar">
+  <p class="sv-sum s-wait" id="summary" aria-live="polite">
+    <span class="dot"></span><span id="summary-text">Checking …</span>
+  </p>
+  <span><button class="btn" type="button" id="recheck">Check again</button></span>
+</div>
+
+<div class="sv-grid" id="checks">
+  <article class="sv s-wait"
+           data-label="production system 2.53"
+           data-base="https://vbb.hafas.cloud/api/fahrinfo/latest"
+           data-probe="/datainfo?wadl"
+           data-expect="200"
+           data-contains="wadl.dev.java.net">
+    <div class="sv-head"><h3>Production system</h3><span class="badge b-mut">2.53</span></div>
+    <code class="url">vbb.hafas.cloud/api/fahrinfo/latest</code>
+    <p class="state"><span class="dot"></span><span class="state-text">checking …</span></p>
+    <p class="fact"></p>
+  </article>
+
+  <article class="sv s-wait"
+           data-label="demo system 2.53"
+           data-base="https://vbb.demo.hafas.cloud/api/fahrinfo/latest"
+           data-probe="/datainfo?wadl"
+           data-expect="200"
+           data-contains="wadl.dev.java.net">
+    <div class="sv-head"><h3>Demo system</h3><span class="badge b-mut">2.53</span></div>
+    <code class="url">vbb.demo.hafas.cloud/api/fahrinfo/latest</code>
+    <p class="state"><span class="dot"></span><span class="state-text">checking …</span></p>
+    <p class="fact"></p>
+  </article>
+
+  <article class="sv s-wait"
+           data-label="production /previous"
+           data-base="https://vbb.hafas.cloud/api/fahrinfo/previous"
+           data-probe="/datainfo?wadl"
+           data-expect="200"
+           data-contains="wadl.dev.java.net">
+    <div class="sv-head"><h3>Production · previous</h3><span class="badge b-mut">2.49</span></div>
+    <code class="url">vbb.hafas.cloud/api/fahrinfo/previous</code>
+    <p class="state"><span class="dot"></span><span class="state-text">checking …</span></p>
+    <p class="fact"></p>
+  </article>
+
+  <article class="sv s-wait"
+           data-label="demo /previous"
+           data-base="https://vbb.demo.hafas.cloud/api/fahrinfo/previous"
+           data-probe="/datainfo?wadl"
+           data-expect="200"
+           data-contains="wadl.dev.java.net">
+    <div class="sv-head"><h3>Demo · previous</h3><span class="badge b-mut">2.49</span></div>
+    <code class="url">vbb.demo.hafas.cloud/api/fahrinfo/previous</code>
+    <p class="state"><span class="dot"></span><span class="state-text">checking …</span></p>
+    <p class="fact"></p>
+  </article>
+
+  <article class="sv s-wait"
+           data-label="GTFS-Realtime feed"
+           data-base="https://production.gtfsrt.vbb.de"
+           data-probe="/data"
+           data-method="HEAD"
+           data-nocache="header"
+           data-expect="200,204">
+    <div class="sv-head"><h3>GTFS-Realtime</h3><span class="badge b-mut">feed</span></div>
+    <code class="url">production.gtfsrt.vbb.de/data</code>
+    <p class="state"><span class="dot"></span><span class="state-text">checking …</span></p>
+    <p class="fact"></p>
+  </article>
+</div>
+
+<div class="prose">
+<noscript>
+  <div class="note info">
+    <p><strong>No live check without JavaScript.</strong> You can test availability yourself; <code>HTTP 200</code> with a WADL document is expected:</p>
+    <p><code>curl -i "https://vbb.hafas.cloud/api/fahrinfo/latest/datainfo?wadl"</code></p>
+  </div>
+</noscript>
+
+<div class="note info">
+  <p><strong>What the display means.</strong> Green means: the interface accepts requests and responds in the expected form. It says nothing about the quality of the information and nothing about your own access ID – a blocked or unapproved account can only be spotted with your own request using your ID (<a href="#fehler"><code>API_AUTH</code></a>).</p>
+  <p>Measurement is taken from <em>your</em> network. If everything here is red, the cause often lies in your own connection: firewall, proxy, content blocker or DNS. There is no entitlement to uninterrupted availability; plan for outages in your application (<a href="#praxis">Good practice</a>).</p>
+</div>
+</div>
+
+<h2 id="termine">Schedule</h2>
+<div class="prose">
+<p>Announced work on the interfaces and dates that affect your application. Short-term disruptions are not maintained here – the <a href="#status">availability display</a> is there for that.</p>
+<div class="note info"><p><strong>Nothing is currently announced.</strong> The move to the new system was completed on 30 November 2026. The list shows the completed items; new dates will be added here as soon as they are known.</p></div>
+</div>
+
+<ol class="tl" id="termine-liste">
+  <li class="ev" data-start="2026-11-19T12:00" data-end="2026-11-19T20:00">
+    <div class="ev-when"><b>Thu 19 Nov 2026</b><span>afternoon, several hours</span></div>
+    <div class="ev-body">
+      <h3>Load test on the new environment <span class="badge b-chg ev-state">announced</span></h3>
+      <p>On the afternoon of 19 November 2026, the new environment was subjected to a load test. The production system 2.52 was <strong>unavailable</strong> for several hours during that time. Timeouts and responses with a <code>5xx</code> status were to be expected.</p>
+      <dl class="kv">
+        <dt>Affected</dt><dd>Production system 2.52, <code>vbb.hafas.cloud</code></dd>
+        <dt>Not affected</dt><dd>Old interface 2.49 (<code>fahrinfo.vbb.de/restproxy</code>), GTFS timetable data and GTFS-Realtime feed</dd>
+        <dt>What to do</dt><dd>Move migration tests and acceptance work to another day. In your application, catch timeouts, <a href="#praxis">retry with backoff</a> and fall back on cached scheduled data instead of passing errors through.</dd>
+      </dl>
+    </div>
+  </li>
+
+  <li class="ev" data-start="2026-11-23T00:00" data-end="2026-11-23T23:59">
+    <div class="ev-when"><b>by Mon 23 Nov 2026</b><span>without prior notice</span></div>
+    <div class="ev-body">
+      <h3>Production system raised to 2.53 <span class="badge b-chg ev-state">announced</span></h3>
+      <p>On 19 November 2026 the production system still spoke dialect version 2.52 (server <code>2.52.2</code>), and on 23 November 2026 it answered with <code>dialectVersion 2.53</code> and server <code>2.53.1</code> – the same level as the demo system. <code>previous</code> there also changed from <code>2.49.2</code> to <code>2.49.5</code>. This removed the demo system's lead. We are not aware of an announcement date; the exact time lies between these two checks.</p>
+      <dl class="kv">
+        <dt>Affected</dt><dd>Applications that check <code>serverVersion</code> or <code>dialectVersion</code>, and clients that validate against <code>rest-2.52.xsd</code> – the production system no longer provides this schema, and the path answers with <code>404</code></dd>
+        <dt>What to do</dt><dd>Validate against <code>…/latest/xsd/rest-2.53.xsd</code>, extend version checks to 2.53 and do not treat future jumps as errors. Functionally there is nothing to do – see <a href="#changelog-253">changelog 2.52 → 2.53</a>.</dd>
+      </dl>
+    </div>
+  </li>
+
+  <li class="ev" data-start="2026-11-30T00:00" data-end="2026-11-30T23:59">
+    <div class="ev-when"><b>Mon 30 Nov 2026</b><span>all day</span></div>
+    <div class="ev-body">
+      <h3>Move to the new system <span class="badge b-chg ev-state">announced</span></h3>
+      <p>On this day, the previous interface <code>fahrinfo.vbb.de/restproxy/latest</code> (dialect 2.49) was replaced by <code>vbb.hafas.cloud/api/fahrinfo/latest</code> (dialect 2.53). The move also brought the two outstanding data feeds into service: <a href="#himsearch">disruption messages</a> and <a href="#auslastung">occupancy</a>.</p>
+      <p>The old base URL has not been switched off but <strong>redirected onto the new system</strong> (checked on 2 December 2026): <code>fahrinfo.vbb.de/restproxy/latest</code> answers with <code>serverVersion 2.53.2</code> and <code>dialectVersion 2.53</code>, <code>fahrinfo.vbb.de/restproxy/previous</code> with <code>2.49.7</code>, and the service overview there points to <code>vbb.hafas.cloud</code>. Paths with a version number such as <code>/restproxy/2.49/{service}</code>, which used to exist there, now answer with <code>404</code>. So anyone still querying the old base URL receives responses from the new system in the new dialect – without noticing.</p>
+      <dl class="kv">
+        <dt>Affected</dt><dd>All applications that still query <code>fahrinfo.vbb.de/restproxy</code> or expect dialect 2.49</dd>
+        <dt>What to do</dt><dd>Switch to <code>vbb.hafas.cloud/api/fahrinfo/latest</code> and bring your evaluation up to 2.53 – <a href="#migration">Checklist: from 2.49 to 2.53</a>, <a href="#changelog">changelog 2.49 → 2.52</a> and <a href="#changelog-253">changelog 2.52 → 2.53</a>. Do not build on the redirection of the old base URL: it is a grace period, not a guaranteed address.</dd>
+      </dl>
+    </div>
+  </li>
+
+  <li class="ev" data-start="2026-12-01T00:00" data-end="2026-12-02T23:59">
+    <div class="ev-when"><b>by Wed 2 Dec 2026</b><span>without prior notice</span></div>
+    <div class="ev-body">
+      <h3>New patch levels 2.53.2 and 2.49.7 <span class="badge b-chg ev-state">announced</span></h3>
+      <p>Under <code>latest</code>, both environments now report <code>serverVersion 2.53.2</code> instead of <code>2.53.1</code>, and under <code>previous</code> <code>2.49.7</code> instead of <code>2.49.5</code>. The dialect versions are unchanged (2.53 and 2.49 respectively), and so are the WADL descriptions and the schema <code>rest-2.53.xsd</code> – we are not aware of an announcement date. The same check also shows that the timetable period now starts on 28 November 2026.</p>
+      <dl class="kv">
+        <dt>Affected</dt><dd>Applications that compare <code>serverVersion</code> exactly instead of looking at the <code>dialectVersion</code></dd>
+        <dt>What to do</dt><dd>Base version checks on the dialect version and do not treat patch jumps as errors. Functionally there is nothing to do.</dd>
+      </dl>
+    </div>
+  </li>
+</ol>
+
+<div class="prose">
+<h3 class="sub" id="abgeschlossen">Past dates</h3>
+<p>Completed items stay in the list above for a while, greyed out, and are then removed. All four entries are completed: the load test on 19 November 2026, raising the production system to 2.53 by 23 November 2026, the move to the new system on 30 November 2026, and the patch levels 2.53.2 and 2.49.7 by 2 December 2026. There are currently no open items.</p>
+</div>
+
+<h2 id="melden">Report a problem</h2>
+<div class="prose">
+<p>If the interface responds above but your application still gets errors, report it to <a href="mailto:api@vbb.de">api@vbb.de</a>. The following help us investigate:</p>
+<ul>
+  <li>the full request URL <strong>without</strong> the <code>accessId</code>,</li>
+  <li>the time of the request including the time zone,</li>
+  <li>your <code>requestId</code> and the value of the response header <code>X-Request-ID</code>,</li>
+  <li><code>errorCode</code> and <code>errorText</code> from the response as well as the HTTP status,</li>
+  <li>whether the error occurs permanently or only intermittently.</li>
+</ul>
+<p>Please report errors in this documentation as an issue in the <a href="https://github.com/opendatavbb/hafas-api-doku">repository</a>.</p>
+</div>
+
+<h2 id="pruefung">How availability is checked</h2>
+<div class="prose">
+<p>For each card, your browser sends exactly one request to a resource that is <a href="#wadl">available without an access ID</a>: the WADL description of a service. <code>HTTP 200</code> with a WADL document is expected. This check sends no access ID and therefore leaves no failed sign-in attempts in the logs. The GTFS-Realtime feed is checked with <code>HEAD</code> so that the whole feed is not downloaded.</p>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>Display</th><th>Response</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><span class="badge b-new">available</span></td><td class="num">200 or 204 with WADL</td><td>The interface responds as expected.</td></tr>
+<tr><td><span class="badge b-chg">unexpected</span></td><td class="num">2xx without WADL, 3xx, 4xx</td><td>Something responds, but not the expected interface – often a portal, proxy or sign-in page inside your own network.</td></tr>
+<tr><td><span class="badge b-del">disruption</span></td><td class="num">5xx</td><td>The interface is reachable but cannot process the request.</td></tr>
+<tr><td><span class="badge b-del">unreachable</span></td><td class="num">no response</td><td>Connection refused, name resolution failed or timeout after 10 seconds.</td></tr>
+</tbody></table></div>
+<div class="prose">
+<p>Checks run when the page loads, on click and – as long as the tab is in the foreground – every 60 seconds. No data is transmitted to third parties, no cookies are set and no measurements are stored. The fact that the interface responds does not mean that the timetable calculation behind it works without errors; that cannot be checked without an access ID. The same checks on the command line – note that the GTFS-RT feed requires <a href="#gtfs-rt">a <code>User-Agent</code> of your own</a>:</p>
+</div>
+<div class="code"><div class="lbl">Checking with curl<button class="copy" type="button">Copy</button></div><pre>curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" "https://vbb.hafas.cloud/api/fahrinfo/latest/datainfo?wadl"
+curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" "https://vbb.demo.hafas.cloud/api/fahrinfo/latest/datainfo?wadl"
+curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" "https://vbb.hafas.cloud/api/fahrinfo/previous/datainfo?wadl"
+curl -sI -o /dev/null -w "%{http_code} %{time_total}s\n" -A "my-application/1.0 (contact@example.org)" "https://production.gtfsrt.vbb.de/data"</pre></div>
+
+<footer>
+  VBB Fahrinfo API, HAFAS ReST 2.53 · documentation as of 2 Dec 2026 · <a href="index.html" hreflang="de" lang="de">Deutsche Fassung</a> · Contact: <a href="mailto:api@vbb.de">api@vbb.de</a> · This documentation is published under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> (attribution: "VBB Fahrinfo API – documentation, VBB, CC BY 4.0"), the code examples under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. · The example responses come from live queries and are abridged; times and IDs change with the timetable.
+</footer>
+
+</div><!-- /col -->
+</main>
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var pre = btn.closest('.code').querySelector('pre');
+    var text = pre.innerText.replace(/\\\n/g, '').replace(/\n\s+&/g, '&');
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+    };
+    try {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } catch (e) { fallback(); }
+  });
+});
+</script>
+
+<script>
+/* Availability display: checks the interfaces from the reader's browser */
+(function () {
+  'use strict';
+
+  var TIMEOUT = 10000;     // abort a check after this many milliseconds
+  var INTERVAL = 60000;    // automatic repeat, only in the foreground
+  var SLOW = 2500;         // from here on the response time is reported as slow
+
+  var grid = document.getElementById('checks');
+  var summary = document.getElementById('summary');
+  var summaryText = document.getElementById('summary-text');
+  var button = document.getElementById('recheck');
+  if (!grid || !summary || !button) { return; }
+  var cards = [].slice.call(grid.querySelectorAll('.sv'));
+  var running = false;
+  var timer = null;
+
+  function setState(el, state) {
+    el.classList.remove('s-ok', 's-warn', 's-down', 's-wait');
+    el.classList.add('s-' + state);
+  }
+
+  function stamp() {
+    return (window.performance && performance.now) ? performance.now() : Date.now();
+  }
+
+  function time(ms) {
+    return ms < 1000 ? Math.round(ms) + ' ms' : (ms / 1000).toFixed(1) + ' s';
+  }
+
+  function clock(d) {
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+
+  function probe(card) {
+    var url = card.getAttribute('data-base') + card.getAttribute('data-probe');
+    var method = card.getAttribute('data-method') || 'GET';
+    var expect = (card.getAttribute('data-expect') || '200').split(',');
+    var contains = card.getAttribute('data-contains');
+    var stateText = card.querySelector('.state-text');
+    var fact = card.querySelector('.fact');
+    var started = stamp();
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var cut = setTimeout(function () { if (controller) { controller.abort(); } }, TIMEOUT);
+
+    setState(card, 'wait');
+    stateText.textContent = 'checking …';
+
+    // Fetch responses past the cache without triggering a CORS preflight:
+    // data-nocache="param" appends a timestamp (the HAFAS services ignore unknown
+    // parameters but do not allow Cache-Control in the preflight),
+    // data-nocache="header" uses cache: no-store (for endpoints that reject unknown
+    // parameters but do allow Cache-Control in the preflight).
+    var nocache = card.getAttribute('data-nocache') || 'param';
+    if (nocache === 'param') { url += (url.indexOf('?') > -1 ? '&' : '?') + '_=' + Date.now(); }
+
+    var options = { method: method, redirect: 'follow', referrerPolicy: 'no-referrer' };
+    if (nocache === 'header') { options.cache = 'no-store'; }
+    if (controller) { options.signal = controller.signal; }
+
+    return fetch(url, options).then(function (res) {
+      clearTimeout(cut);
+      var took = stamp() - started;
+      var code = String(res.status);
+      var shape = contains
+        ? res.text().then(function (t) { return t.indexOf(contains) > -1; }, function () { return false; })
+        : Promise.resolve(true);
+
+      return shape.then(function (valid) {
+        var parts = ['HTTP ' + code, time(took)];
+        if (contains && !valid) { parts.push('no WADL response'); }
+        parts.push('checked ' + clock(new Date()));
+        fact.textContent = parts.join(' · ');
+
+        if (expect.indexOf(code) > -1 && valid) {
+          setState(card, 'ok');
+          stateText.textContent = took > SLOW ? 'available, slow' : 'available';
+          return took > SLOW ? 'warn' : 'ok';
+        }
+        if (res.status >= 500) {
+          setState(card, 'down');
+          stateText.textContent = 'disruption';
+          return 'down';
+        }
+        setState(card, 'warn');
+        stateText.textContent = 'unexpected response';
+        return 'warn';
+      });
+    }, function (err) {
+      clearTimeout(cut);
+      var aborted = err && (err.name === 'AbortError');
+      setState(card, 'down');
+      stateText.textContent = aborted ? 'no response' : 'unreachable';
+      fact.textContent = (aborted ? 'timeout after ' + (TIMEOUT / 1000) + ' s' : 'connection failed')
+        + ' · checked ' + clock(new Date());
+      return 'down';
+    });
+  }
+
+  function maintenanceNow() {
+    var now = new Date();
+    var hit = null;
+    [].forEach.call(document.querySelectorAll('#termine-liste .ev'), function (ev) {
+      var start = new Date(ev.getAttribute('data-start'));
+      var end = new Date(ev.getAttribute('data-end'));
+      if (!isNaN(start) && !isNaN(end) && now >= start && now <= end) {
+        var h = ev.querySelector('h3');
+        hit = h ? h.textContent.replace(/\s+/g, ' ').replace(/\s*(announced|in progress|completed)\s*$/, '').trim() : 'Maintenance';
+      }
+    });
+    return hit;
+  }
+
+  function finish() {
+    running = false;
+    button.disabled = false;
+    grid.setAttribute('aria-busy', 'false');
+  }
+
+  function runAll() {
+    if (running) { return; }
+    running = true;
+    button.disabled = true;
+    grid.setAttribute('aria-busy', 'true');
+    setState(summary, 'wait');
+    summaryText.textContent = 'Checking …';
+
+    Promise.all(cards.map(probe)).then(function (results) {
+      var down = [], warn = [];
+      results.forEach(function (r, i) {
+        var label = cards[i].getAttribute('data-label');
+        if (r === 'down') { down.push(label); } else if (r === 'warn') { warn.push(label); }
+      });
+
+      var text;
+      if (down.length === cards.length) {
+        setState(summary, 'down');
+        text = 'No interface responds – please also check your own network connection';
+      } else if (down.length) {
+        setState(summary, 'down');
+        text = (down.length === 1 ? 'Disruption: ' : 'Disruptions: ') + down.join(', ');
+      } else if (warn.length) {
+        setState(summary, 'warn');
+        text = 'Noteworthy: ' + warn.join(', ');
+      } else {
+        setState(summary, 'ok');
+        text = 'All interfaces respond';
+      }
+
+      var m = maintenanceNow();
+      if (m) { text += ' · announced work is in progress right now: ' + m; }
+      summaryText.textContent = text;
+    }).then(finish, finish);
+  }
+
+  function schedule() {
+    clearInterval(timer);
+    timer = setInterval(function () {
+      if (!document.hidden) { runAll(); }
+    }, INTERVAL);
+  }
+
+  // Derive the state of each scheduled item from data-start / data-end
+  [].forEach.call(document.querySelectorAll('#termine-liste .ev'), function (ev) {
+    var badge = ev.querySelector('.ev-state');
+    if (!badge) { return; }
+    var now = new Date();
+    var start = new Date(ev.getAttribute('data-start'));
+    var end = new Date(ev.getAttribute('data-end'));
+    if (isNaN(start) || isNaN(end)) { return; }
+    if (now > end) {
+      badge.textContent = 'completed';
+      badge.className = 'badge b-mut ev-state';
+      ev.classList.add('ev-past');
+    } else if (now >= start) {
+      badge.textContent = 'in progress';
+      badge.className = 'badge b-del ev-state';
+    } else {
+      badge.textContent = 'announced';
+      badge.className = 'badge b-chg ev-state';
+    }
+  });
+
+  if (!('fetch' in window)) {
+    cards.forEach(function (card) {
+      setState(card, 'warn');
+      card.querySelector('.state-text').textContent = 'Browser too old for the check';
+    });
+    setState(summary, 'warn');
+    summaryText.textContent = 'This browser does not support the check';
+    button.disabled = true;
+    return;
+  }
+
+  var armed = false;
+  function start() {
+    if (armed) { return; }
+    armed = true;
+    runAll();
+    schedule();
+  }
+
+  button.addEventListener('click', function () { armed = true; runAll(); schedule(); });
+  document.addEventListener('visibilitychange', function () {
+    if (armed && !document.hidden) { runAll(); }
+  });
+
+  // Only check once the section is actually read: anyone who only reads the service
+  // descriptions does not trigger any requests to the interfaces.
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      var seen = false;
+      entries.forEach(function (e) { if (e.isIntersecting) { seen = true; } });
+      if (seen) { io.disconnect(); start(); }
+    }, { rootMargin: '300px' });
+    io.observe(grid);
+  } else {
+    start();
+  }
+})();
+</script>
+</body>
+</html>
