@@ -328,7 +328,7 @@ dl.kv dd { margin: 0; min-width: 0; }
 <tr><td>XML-Schema</td><td class="wrap"><code>…/latest/xsd/rest-2.53.xsd</code><br><code>…/previous/xsd/rest-2.49.xsd</code></td><td class="wrap"><code>…/latest/xsd/rest-2.53.xsd</code><br><code>…/previous/xsd/rest-2.49.xsd</code></td></tr>
 <tr><td>Zweck</td><td>Stabiler privater oder öffentlicher Betrieb</td><td>Entwicklung, Tests, Ausprobieren</td></tr>
 <tr><td>Zugangskennung</td><td colspan="2">Dieselbe <code>accessId</code>; sie wird je System freigeschaltet, siehe <a href="#zugang">Zugang beantragen</a>.</td></tr>
-<tr><td>Anfragelimits</td><td>Individuell vereinbart</td><td>Strenger als im Produktivsystem</td></tr>
+<tr><td>Anfragelimits</td><td>Je nach Nutzungsart, siehe <a href="#limits">Anfragelimits</a></td><td>Feste, knappe Limits für Tests</td></tr>
 <tr><td>Services</td><td colspan="2">In allen vier Kombinationen dieselben elf: <code>location.name</code>, <code>location.nearbystops</code>, <code>departureBoard</code>, <code>arrivalBoard</code>, <code>trip</code>, <code>recon</code>, <code>journeyDetail</code>, <code>gisroute</code>, <code>journeypos</code>, <code>himsearch</code>, <code>datainfo</code> – <code>datainfo</code> ist im Produktivsystem derzeit <a href="#bekannte-fehler">nicht freigeschaltet</a>.</td></tr>
 </tbody></table></div>
 <p>Stand der Versionsangaben: 02.12.2026. An diesem Tag sind alle vier Kombinationen erneut abgefragt worden. Beide Umgebungen antworten unter <code>latest</code> mit <code>dialectVersion 2.53</code> und <code>serverVersion 2.53.2</code>, unter <code>previous</code> mit <code>2.49</code> und <code>2.49.7</code>; die Patch-Stände sind zwischen den Umgebungen gleich. Gegenüber dem Stand vor dem Umzug sind die Patch-Nummern gestiegen (vorher <code>2.53.1</code> bzw. <code>2.49.5</code>), die Dialektversionen sind unverändert. Die Unterschiede zwischen 2.52 und 2.53 sind gering und im <a href="#changelog-253">Changelog 2.52 → 2.53</a> einzeln aufgeführt, die zwischen 2.49 und 2.52 im <a href="#changelog">Changelog 2.49 → 2.52</a>.</p>
@@ -391,7 +391,7 @@ dl.kv dd { margin: 0; min-width: 0; }
 <tr><td>Zweck</td><td>Entwicklung, Tests, Ausprobieren</td><td>Stabiler privater oder öffentlicher Betrieb</td></tr>
 <tr><td>Beantragung</td><td>E-Mail an <a href="mailto:api@vbb.de">api@vbb.de</a></td><td><a href="https://unternehmen.vbb.de/digitale-services/api/zugang-produktivsystem/">Formular auf unternehmen.vbb.de</a></td></tr>
 <tr><td>Bedingungen</td><td>Keine vorherige Zustimmung nötig</td><td>Zustimmung zu vier Bedingungen (siehe unten)</td></tr>
-<tr><td>Anfragelimits</td><td>Strenger als im Produktivsystem</td><td>Individuell vereinbart</td></tr>
+<tr><td>Anfragelimits</td><td>Feste, knappe Limits für Tests</td><td>Je nach Nutzungsart, siehe <a href="#limits">Anfragelimits</a></td></tr>
 </tbody></table></div>
 <h4>Demosystem</h4>
 <p>Für den Einstieg genügt eine E-Mail an <a href="mailto:api@vbb.de">api@vbb.de</a>. Sie erhalten von uns zeitnah eine Rückmeldunge und den Zugang zum Demosystem. Das Demosystem bietet dieselben Services wie das Produktivsystem, jedoch sind die Anfragelimits etwas strenger und der Versionsstand kann abweichen – derzeit sprechen beide Umgebungen unter <code>latest</code> die Version 2.53 (siehe <a href="#systeme">Systeme und Versionen</a>). Für den Betrieb einer Anwendung beantragen Sie anschließend den Zugang zum Produktivsystem.</p>
@@ -407,8 +407,48 @@ dl.kv dd { margin: 0; min-width: 0; }
 <tr><td>Datenquelle</td><td>Der VBB wird als Quelle der Fahrplandaten genannt, zum Beispiel in den AGB oder im Impressum Ihrer Anwendung.</td></tr>
 </tbody></table></div>
 <p>Maßgeblich ist der Wortlaut im Formular. Fragen zum Zugang richten Sie an <a href="mailto:api@vbb.de">api@vbb.de</a>.</p>
-<h3>Anfragelimits</h3>
-<p>Im Produktivsystem wird die zulässige Anzahl an Anfragen für jede Kennung individuell mit dem VBB vereinbart; im Demosystem gelten etwas strengere Limits. Teilen Sie bei der Beantragung mit, welche Services Sie nutzen wollen und mit wie vielen Anfragen pro Tag und in Spitzenzeiten Sie rechnen. Wenn sich Ihr Bedarf ändert, etwa durch einen neuen Einsatzzweck oder deutlich mehr Nutzer*innen, melden Sie sich bitte vorab unter <a href="mailto:api@vbb.de">api@vbb.de</a>.</p>
+<h3 id="limits">Anfragelimits</h3>
+<p>Für jede Kennung gelten Anfragelimits, und zwar <strong>je Service</strong> und jeweils <strong>je Stunde, Tag, Monat und Jahr</strong>. Wie hoch sie sind, richtet sich nach der Nutzungsart. Geben Sie bei der Beantragung an, wofür Sie die API einsetzen, welche Services Sie brauchen und mit wie vielen Anfragen Sie ungefähr rechnen; wir ordnen Ihre Kennung dann einer der folgenden Stufen zu. Die Werte sind eine erste Richtlinie und können sich ändern.</p>
+<div class="tbl"><table>
+<thead><tr><th>Stufe</th><th>Für wen</th><th>Beispiele</th></tr></thead>
+<tbody>
+<tr><td><strong>Demosystem</strong></td><td>Entwicklung und Tests, unabhängig von der späteren Nutzungsart.</td><td>Ausprobieren, Prototypen, automatisierte Tests in kleinem Umfang.</td></tr>
+<tr><td><strong>Privat</strong></td><td>Sie selbst und Ihr Haushalt. Die Anwendung ist nicht öffentlich zugänglich, es fließt kein Geld.</td><td>Abfahrtsmonitor im Flur, Smart-Home-Anbindung, Pendelwecker, eigene Skripte.</td></tr>
+<tr><td><strong>Öffentliche Anwendungen</strong></td><td>Alles, was über den eigenen Haushalt hinaus genutzt wird, ob kommerziell oder nicht.</td><td>Mobilitäts-Apps, Open-Source-Projekte, Websites und Portale, Vereine, Schulen und Hochschulen, Forschung, Infomonitore in Bibliothek, Hotel oder Firmenfoyer.</td></tr>
+</tbody></table></div>
+<p>Zulässige Anfragen <strong>pro Stunde</strong> je Service:</p>
+<div class="tbl"><table>
+<thead><tr><th>Service</th><th>Demosystem</th><th>Privat</th><th>Öffentliche Anwendungen</th></tr></thead>
+<tbody>
+<tr><td><code>departureBoard</code>, <code>arrivalBoard</code></td><td class="num">65</td><td class="num">300</td><td class="num">3.000</td></tr>
+<tr><td><code>location.name</code>, <code>location.nearbystops</code></td><td class="num">65</td><td class="num">300</td><td class="num">1.200</td></tr>
+<tr><td><code>trip</code>, <code>recon</code></td><td class="num">65</td><td class="num">60</td><td class="num">600</td></tr>
+<tr><td><code>journeyDetail</code></td><td class="num">65</td><td class="num">60</td><td class="num">600</td></tr>
+<tr><td><code>gisroute</code></td><td class="num">30</td><td class="num">30</td><td class="num">300</td></tr>
+<tr><td><code>journeypos</code></td><td class="num">65</td><td class="num">60</td><td class="num">300</td></tr>
+<tr><td><code>himsearch</code></td><td class="num">12</td><td class="num">30</td><td class="num">60</td></tr>
+<tr><td><code>datainfo</code></td><td class="num">5</td><td class="num">5</td><td class="num">5</td></tr>
+</tbody></table></div>
+<p>Sind mehrere Services in einer Zeile genannt, gilt der Wert für <strong>jeden</strong> davon einzeln. Die Limits für längere Zeiträume ergeben sich aus dem Stundenwert.</p>
+<div class="note">
+<p><strong>Mehr Bedarf?</strong> Wenn Ihre Anwendung trotz Caching und sparsamer Abfragen an die Grenzen ihrer Stufe stößt, etwa durch einen neuen Einsatzzweck oder deutlich mehr Nutzer*innen, melden Sie sich bitte <em>vorab</em> unter <a href="mailto:api@vbb.de">api@vbb.de</a>. Beschreiben Sie kurz Ihre Anwendung, die betroffenen Services und Ihre erwartete Anfragezahl je Tag und in Spitzenzeiten. Limits dürfen nicht umgangen werden, etwa indem eine Anwendung auf mehrere Kennungen verteilt wird.</p>
+</div>
+
+<h3 id="sparsam">Anfragen sparsam gestalten</h3>
+<p>Mit dem Antrag auf das Produktivsystem sagen Sie zu, Anfragen effizient zu stellen. Das schont die gemeinsame Infrastruktur, und Ihre Anwendung bleibt auch mit kleinem Kontingent zuverlässig. Ein paar Anregungen:</p>
+<div class="prose">
+<ul>
+  <li><strong>Nur abfragen, wenn jemand hinschaut.</strong> Ein Abfahrtsmonitor im Smart Home muss nicht rund um die Uhr laufen. Koppeln Sie die Abfragen an die Anwesenheit (jemand ist zu Hause, Bewegungsmelder, Display eingeschaltet) oder an feste Zeiten, etwa werktags von 6 bis 9 Uhr. Nachts und im Urlaub pausiert die Abfrage.</li>
+  <li><strong>Intervall an den Bedarf anpassen.</strong> Für eine Abfahrtstafel genügt eine Aktualisierung pro Minute. Fährt die nächste relevante Verbindung erst in 20 Minuten, reicht auch alle fünf Minuten.</li>
+  <li><strong>Ein Abruf für alle Geräte.</strong> Zeigen mehrere Displays, Apps oder Nutzer*innen dieselbe Haltestelle, rufen Sie die Daten einmal zentral ab und verteilen sie aus Ihrem Cache, statt dass jedes Gerät selbst fragt.</li>
+  <li><strong>Eine Anfrage statt vieler.</strong> Mit <code>type=DEP_STATION</code> holt <code>departureBoard</code> alle Steige einer Haltestelle auf einmal. Filtern Sie mit <code>lines</code>, <code>products</code> oder <code>direction</code> direkt in der Anfrage und begrenzen Sie mit <code>duration</code> und <code>maxJourneys</code>.</li>
+  <li><strong>Stammdaten nicht ständig neu holen.</strong> Haltestellen-IDs suchen Sie einmal bei der Einrichtung und speichern sie; <code>location.name</code> gehört nicht in jeden Abruf. <code>datainfo</code> genügt einmal am Tag, <code>himsearch</code> alle 5 bis 15 Minuten.</li>
+  <li><strong>Fehler nicht in Schleifen wiederholen.</strong> Bei Fehlern höchstens zweimal mit wachsendem Abstand neu versuchen (siehe <a href="#praxis">Gute Praxis</a>). Ein Skript, das bei jedem Fehler sofort neu anfragt, verbraucht sein Kontingent in Minuten.</li>
+  <li><strong>Netzweite Daten über GTFS-RT.</strong> Wer viele Haltestellen oder Fahrten gleichzeitig beobachten will, nutzt den <a href="#gtfs-rt">GTFS-RT-Feed</a> statt vieler Einzelabfragen.</li>
+</ul>
+</div>
+
+<h3>Fehlermeldungen zur Kennung</h3>
 <div class="tbl"><table>
 <thead><tr><th>Situation</th><th>HTTP</th><th>errorCode</th></tr></thead>
 <tbody>
@@ -1349,7 +1389,7 @@ Content-Type: application/json; charset=UTF-8
   <li><strong>IDs richtig speichern.</strong> Haltestellen über <code>mainMastExtId</code> oder DHID, nie über Namen oder den Lid-String. Referenzen (<code>JourneyDetailRef</code>, <code>ctxRecon</code>, <code>GisRef</code>, <code>scrF</code>/<code>scrB</code>) als undurchsichtige, kurzlebige Werte behandeln.</li>
   <li><strong>Tolerant parsen.</strong> Neue Felder können jederzeit hinzukommen, optionale Felder fehlen. Listen sind in JSON immer Arrays.</li>
   <li><strong>Wiederholungen mit Backoff.</strong> Bei 5xx-Antworten oder Timeouts höchstens zweimal mit wachsendem Abstand wiederholen, bei 4xx nicht.</li>
-  <li><strong>Vereinbarte Anfragelimits einhalten.</strong> Cachen und drosseln Sie so, dass Ihre Anwendung auch in Spitzenzeiten innerhalb der für Ihre Kennung vereinbarten Menge bleibt. Bei übermäßiger Belastung kann der VBB den Zugang vorübergehend deaktivieren.</li>
+  <li><strong>Anfragelimits einhalten.</strong> Cachen und drosseln Sie so, dass Ihre Anwendung auch in Spitzenzeiten innerhalb der <a href="#limits">Limits Ihrer Stufe</a> bleibt. Anregungen dazu stehen unter <a href="#sparsam">Anfragen sparsam gestalten</a>. Bei übermäßiger Belastung kann der VBB den Zugang vorübergehend deaktivieren.</li>
   <li><strong>Netzweite Echtzeit über GTFS-RT.</strong> Fragen Sie nicht viele Tafeln oder Fahrten in Schleifen ab, um ein Gesamtbild des Netzes zu bekommen. Dafür ist der <a href="#gtfs-rt">GTFS-RT-Feed</a> gedacht.</li>
   <li><strong><code>requestId</code> setzen</strong> und zusammen mit dem Response-Header <code>X-Request-ID</code> loggen. Geben Sie bei Supportanfragen an <a href="mailto:api@vbb.de">api@vbb.de</a> beide Werte, die vollständige Anfrage-URL ohne <code>accessId</code> und den Zeitpunkt an.</li>
   <li><strong>Quellenangabe.</strong> Nennen Sie den VBB als Quelle der Fahrplandaten, zum Beispiel in den AGB oder im Impressum Ihrer Anwendung. Das ist eine der <a href="#zugang">Bedingungen für den Zugang zum Produktivsystem</a>.</li>

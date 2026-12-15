@@ -328,7 +328,7 @@ dl.kv dd { margin: 0; min-width: 0; }
 <tr><td>XML schema</td><td class="wrap"><code>…/latest/xsd/rest-2.53.xsd</code><br><code>…/previous/xsd/rest-2.49.xsd</code></td><td class="wrap"><code>…/latest/xsd/rest-2.53.xsd</code><br><code>…/previous/xsd/rest-2.49.xsd</code></td></tr>
 <tr><td>Purpose</td><td>Stable private or public operation</td><td>Development, testing, experimenting</td></tr>
 <tr><td>Access ID</td><td colspan="2">The same <code>accessId</code>; it is enabled per system, see <a href="#zugang">Requesting access</a>.</td></tr>
-<tr><td>Request limits</td><td>Agreed individually</td><td>Stricter than in the production system</td></tr>
+<tr><td>Request limits</td><td>Depending on the type of use, see <a href="#limits">Request limits</a></td><td>Fixed, tight limits for testing</td></tr>
 <tr><td>Services</td><td colspan="2">The same eleven in all four combinations: <code>location.name</code>, <code>location.nearbystops</code>, <code>departureBoard</code>, <code>arrivalBoard</code>, <code>trip</code>, <code>recon</code>, <code>journeyDetail</code>, <code>gisroute</code>, <code>journeypos</code>, <code>himsearch</code>, <code>datainfo</code> – <code>datainfo</code> is currently <a href="#bekannte-fehler">not enabled</a> in the production system.</td></tr>
 </tbody></table></div>
 <p>Version information as of 2 December 2026. On that day, all four combinations were queried again. Under <code>latest</code>, both environments answer with <code>dialectVersion 2.53</code> and <code>serverVersion 2.53.2</code>, under <code>previous</code> with <code>2.49</code> and <code>2.49.7</code>; the patch levels are identical across environments. Compared with the state before the move, the patch numbers have gone up (previously <code>2.53.1</code> and <code>2.49.5</code>), while the dialect versions are unchanged. The differences between 2.52 and 2.53 are small and listed individually in the <a href="#changelog-253">changelog 2.52 → 2.53</a>, those between 2.49 and 2.52 in the <a href="#changelog">changelog 2.49 → 2.52</a>.</p>
@@ -391,7 +391,7 @@ dl.kv dd { margin: 0; min-width: 0; }
 <tr><td>Purpose</td><td>Development, testing, experimenting</td><td>Stable private or public operation</td></tr>
 <tr><td>How to apply</td><td>Email to <a href="mailto:api@vbb.de">api@vbb.de</a></td><td><a href="https://unternehmen.vbb.de/digitale-services/api/zugang-produktivsystem/">Form on unternehmen.vbb.de</a></td></tr>
 <tr><td>Conditions</td><td>No prior agreement required</td><td>Agreement to four conditions (see below)</td></tr>
-<tr><td>Request limits</td><td>Stricter than in the production system</td><td>Agreed individually</td></tr>
+<tr><td>Request limits</td><td>Fixed, tight limits for testing</td><td>Depending on the type of use, see <a href="#limits">Request limits</a></td></tr>
 </tbody></table></div>
 <h4>Demo system</h4>
 <p>To get started, an email to <a href="mailto:api@vbb.de">api@vbb.de</a> is enough. We will get back to you promptly with access to the demo system. The demo system offers the same services as the production system, but request limits are somewhat stricter and the version level may differ – at present both environments speak version 2.53 under <code>latest</code> (see <a href="#systeme">Systems and versions</a>). To operate an application, apply for access to the production system afterwards.</p>
@@ -407,8 +407,48 @@ dl.kv dd { margin: 0; min-width: 0; }
 <tr><td>Attribution</td><td>VBB is to be named as the source of the timetable data, for example in your application's terms of use or imprint.</td></tr>
 </tbody></table></div>
 <p>The wording in the form is authoritative. Please direct questions about access to <a href="mailto:api@vbb.de">api@vbb.de</a>.</p>
-<h3>Request limits</h3>
-<p>In the production system, the permitted number of requests is agreed individually with VBB for each access ID; in the demo system, somewhat stricter limits apply. When applying, tell us which services you intend to use and how many requests per day and at peak times you expect. If your needs change – for instance through a new use case or substantially more users – please contact <a href="mailto:api@vbb.de">api@vbb.de</a> beforehand.</p>
+<h3 id="limits">Request limits</h3>
+<p>Request limits apply to every access ID, <strong>per service</strong> and in each case <strong>per hour, day, month and year</strong>. How high they are depends on the type of use. When applying, tell us what you use the API for, which services you need and roughly how many requests you expect; we will then assign your access ID to one of the following tiers. The values are an initial guideline and may change.</p>
+<div class="tbl"><table>
+<thead><tr><th>Tier</th><th>Who it is for</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td><strong>Demo system</strong></td><td>Development and testing, regardless of the later type of use.</td><td>Experimenting, prototypes, small-scale automated tests.</td></tr>
+<tr><td><strong>Private</strong></td><td>You and your household. The application is not publicly accessible and no money changes hands.</td><td>Departure monitor in the hallway, smart home integration, commuter alarm, your own scripts.</td></tr>
+<tr><td><strong>Public applications</strong></td><td>Anything used beyond your own household, whether commercial or not.</td><td>Mobility apps, open-source projects, websites and portals, clubs and associations, schools and universities, research, information displays in a library, hotel or company lobby.</td></tr>
+</tbody></table></div>
+<p>Permitted requests <strong>per hour</strong> for each service:</p>
+<div class="tbl"><table>
+<thead><tr><th>Service</th><th>Demo system</th><th>Private</th><th>Public applications</th></tr></thead>
+<tbody>
+<tr><td><code>departureBoard</code>, <code>arrivalBoard</code></td><td class="num">65</td><td class="num">300</td><td class="num">1,200</td></tr>
+<tr><td><code>location.name</code>, <code>location.nearbystops</code></td><td class="num">65</td><td class="num">300</td><td class="num">1,200</td></tr>
+<tr><td><code>trip</code>, <code>recon</code></td><td class="num">65</td><td class="num">60</td><td class="num">600</td></tr>
+<tr><td><code>journeyDetail</code></td><td class="num">65</td><td class="num">60</td><td class="num">600</td></tr>
+<tr><td><code>gisroute</code></td><td class="num">30</td><td class="num">30</td><td class="num">300</td></tr>
+<tr><td><code>journeypos</code></td><td class="num">65</td><td class="num">60</td><td class="num">300</td></tr>
+<tr><td><code>himsearch</code></td><td class="num">12</td><td class="num">30</td><td class="num">60</td></tr>
+<tr><td><code>datainfo</code></td><td class="num">5</td><td class="num">5</td><td class="num">5</td></tr>
+</tbody></table></div>
+<p>Where a row names several services, the value applies to <strong>each</strong> of them separately. The limits for longer periods are derived from the hourly value: 12 times that value per day, 20 times the daily value per month and 10 times the monthly value per year. For 120 requests per hour, that makes 1,440 per day, 28,800 per month and 288,000 per year. This covers short peaks, such as in the morning before work, but not continuous operation at the hourly limit.</p>
+<div class="note">
+<p><strong>Need more?</strong> If your application reaches the limits of its tier despite caching and economical requests, for instance through a new use case or substantially more users, please contact <a href="mailto:api@vbb.de">api@vbb.de</a> <em>beforehand</em>. Briefly describe your application, the services concerned and the number of requests you expect per day and at peak times. Limits must not be circumvented, for example by spreading one application across several access IDs.</p>
+</div>
+
+<h3 id="sparsam">Making requests economically</h3>
+<p>When you apply for the production system, you agree to make requests efficiently. This eases the load on the shared infrastructure, and your application stays reliable even with a small quota. A few suggestions:</p>
+<div class="prose">
+<ul>
+  <li><strong>Only request data when someone is looking.</strong> A departure monitor in a smart home does not need to run around the clock. Tie the requests to presence (someone is at home, motion sensor, display switched on) or to fixed times, such as 6 to 9 a.m. on weekdays. Pause them at night and while you are on holiday.</li>
+  <li><strong>Match the interval to the need.</strong> For a departure board, one update per minute is enough. If the next relevant service does not leave for another 20 minutes, every five minutes will do.</li>
+  <li><strong>One request for all devices.</strong> If several displays, apps or users show the same stop, retrieve the data once centrally and distribute it from your cache instead of having every device ask for itself.</li>
+  <li><strong>One request instead of many.</strong> With <code>type=DEP_STATION</code>, <code>departureBoard</code> returns all platforms of a stop at once. Filter directly in the request with <code>lines</code>, <code>products</code> or <code>direction</code>, and limit the result with <code>duration</code> and <code>maxJourneys</code>.</li>
+  <li><strong>Do not keep fetching master data.</strong> Look up stop IDs once during setup and store them; <code>location.name</code> does not belong in every retrieval. Once a day is enough for <code>datainfo</code>, and every 5 to 15 minutes for <code>himsearch</code>.</li>
+  <li><strong>Do not retry errors in a loop.</strong> After an error, retry at most twice with increasing intervals (see <a href="#praxis">Good practice</a>). A script that immediately retries after every error uses up its quota within minutes.</li>
+  <li><strong>Network-wide data via GTFS-RT.</strong> If you want to monitor many stops or journeys at the same time, use the <a href="#gtfs-rt">GTFS-RT feed</a> instead of many individual requests.</li>
+</ul>
+</div>
+
+<h3>Error messages relating to the access ID</h3>
 <div class="tbl"><table>
 <thead><tr><th>Situation</th><th>HTTP</th><th>errorCode</th></tr></thead>
 <tbody>
@@ -1349,7 +1389,7 @@ Content-Type: application/json; charset=UTF-8
   <li><strong>Store IDs correctly.</strong> Stops via <code>mainMastExtId</code> or DHID, never via names or the LID string. Treat references (<code>JourneyDetailRef</code>, <code>ctxRecon</code>, <code>GisRef</code>, <code>scrF</code>/<code>scrB</code>) as opaque, short-lived values.</li>
   <li><strong>Parse tolerantly.</strong> New fields may be added at any time, optional fields may be missing. In JSON, lists are always arrays.</li>
   <li><strong>Retry with backoff.</strong> On 5xx responses or timeouts, retry at most twice with increasing intervals; on 4xx, do not retry.</li>
-  <li><strong>Stay within the agreed request limits.</strong> Cache and throttle so that your application stays within the volume agreed for your access ID even at peak times. In the event of excessive load, VBB may deactivate access temporarily.</li>
+  <li><strong>Stay within the request limits.</strong> Cache and throttle so that your application stays within the <a href="#limits">limits of your tier</a> even at peak times. Suggestions can be found under <a href="#sparsam">Making requests economically</a>. In the event of excessive load, VBB may deactivate access temporarily.</li>
   <li><strong>Network-wide real-time data via GTFS-RT.</strong> Do not query many boards or journeys in loops to obtain an overall picture of the network. The <a href="#gtfs-rt">GTFS-RT feed</a> is there for that.</li>
   <li><strong>Set <code>requestId</code></strong> and log it together with the response header <code>X-Request-ID</code>. In support requests to <a href="mailto:api@vbb.de">api@vbb.de</a>, quote both values, the full request URL without the <code>accessId</code> and the time.</li>
   <li><strong>Attribution.</strong> Name VBB as the source of the timetable data, for example in your application's terms of use or imprint. This is one of the <a href="#zugang">conditions for access to the production system</a>.</li>
